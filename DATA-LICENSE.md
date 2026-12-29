@@ -44,7 +44,7 @@ Dental codes (D codes) belong to the Code on Dental Procedures and Nomenclature 
 
 ## CMS files
 
-Files written by the Centers for Medicare & Medicaid Services are works of the US Government and are not subject to copyright in the United States (17 U.S.C. 105). The values taken from them here are: Medicare payment amounts, MUE values and adjudication indicators, NCCI edit pairs with their modifier indicators, effective dates and CMS's edit rationale labels, OPPS status indicators and APC group titles, and hospital type and ownership.
+Files written by the Centers for Medicare & Medicaid Services are works of the US Government and are not subject to copyright in the United States (17 U.S.C. 105). The values taken from them here are: Medicare payment amounts, MUE values and adjudication indicators, NCCI edit pairs with their modifier indicators, effective dates and CMS's edit rationale labels, OPPS status indicators and APC numbers, and hospital type and ownership.
 
 ## Hospital machine-readable files
 

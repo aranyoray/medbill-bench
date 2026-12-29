@@ -107,7 +107,7 @@ CMS_FILES = [
     ("mue_2026q4_dme", "mue_2026q4", "medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip",
      CMS + "medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip",
      "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive",
-     "Medicare NCCI MUE Table, DME Supplier Services", "2026 Q4 (effective 2026-10-01)", GOV_LICENCE_PLAIN),
+     "Medicare NCCI MUE Table, DME Supplier Services", "2026 Q4 (effective 2026-10-01)", GOV_LICENCE),
     ("pfs_rvu26d", None, "rvu26d-updated-08-26-2026.zip", CMS + "rvu26d-updated-08-26-2026.zip",
      "https://www.cms.gov/medicare/payment/fee-schedules/physician/pfs-relative-value-files/rvu26d",
      "Medicare Physician Fee Schedule Relative Value File RVU26D (October 2026 release)",
@@ -338,12 +338,17 @@ def money(s: str):
 
 
 def load_opps() -> tuple[dict, dict]:
-    apc_titles = {}
+    """Addendum B rate per code, and Addendum A rate per APC (used only to cross-check B).
+
+    APC group titles are not kept: the title of a single-code APC can repeat that code's descriptor.
+    """
+    apc_rates = {}
     text = zip_member("October-2026-OPPS-Addendum.zip", (".txt",)).decode("latin-1")
     for row in csv.reader(io.StringIO(text), delimiter="\t"):
-        if len(row) > 2 and re.match(r"^\d{4}$", row[0].strip()):
-            title = clean_text(row[1])
-            apc_titles[row[0].strip()] = None if title and WORD_FILTER in title.lower() else title
+        if len(row) > 4 and re.match(r"^\d{4}$", row[0].strip()):
+            rate = money(row[4])
+            if rate:
+                apc_rates[row[0].strip()] = round(rate, 3)
     out = {}
     text = zip_member("October-2026-OPPS-Addendum-B.zip", (".txt",)).decode("latin-1")
     for row in csv.reader(io.StringIO(text), delimiter="\t"):
@@ -354,8 +359,8 @@ def load_opps() -> tuple[dict, dict]:
             continue
         rate = money(row[5])
         out[code] = {"si": row[2].strip() or None, "apc": row[3].strip() or None,
-                     "rate": round(rate, 2) if rate else None}
-    return out, apc_titles
+                     "rate": round(rate, 3) if rate else None}     # drug rates are published to three decimals
+    return out, apc_rates
 
 
 def load_hcpcs_names() -> tuple[dict, int]:
@@ -522,7 +527,7 @@ def stage_assemble(from_archive: bool = False) -> None:
     mue = load_mue()
     pfs = load_pfs()
     clfs = load_clfs()
-    opps, apc_titles = load_opps()
+    opps, apc_rates = load_opps()
     l2_names, l2_withheld = load_hcpcs_names()
     print(f"  ptp pairs {len(ptp)}, mue codes {len(mue)}, pfs {len(pfs)}, clfs {len(clfs)}, opps {len(opps)}, "
           f"level II names {len(l2_names)}", flush=True)
@@ -589,7 +594,13 @@ def stage_assemble(from_archive: bool = False) -> None:
                    "dme": m["dme"][0] if "dme" in m else None,
                    "adjudication_indicator": mai, "source_id": "mue_2026q4" if m else None}
         n_pairs = len(bundles_all.get(code, ())) + len(into_all.get(code, ()))
-        if cash["n"] >= MIN_HOSPITALS_FOR_FAIR:
+        is_drug = code[0] == "J" or opps.get(code, {}).get("si") in ("G", "K")
+        if is_drug:
+            # hospitals price drugs per vial, mL or package, not per HCPCS billing unit
+            fair = (None, None, None)
+            basis = (f"not published: drug code (J series or OPPS status G or K), hospital prices are not "
+                     f"per billing unit; cash_price n={cash['n']} hospitals")
+        elif cash["n"] >= MIN_HOSPITALS_FOR_FAIR:
             fair = (cash["p10"], cash["p50"], cash["p90"])
             basis = f"cash_price p10/p50/p90, n={cash['n']} hospitals"
         else:
@@ -657,10 +668,10 @@ def stage_assemble(from_archive: bool = False) -> None:
     rate_codes = sorted(set(c for c in clfs if clfs[c]) | set(c for c in opps if opps[c]["rate"] or opps[c]["si"])
                         | set(c for c in pfs if pfs[c]["amount"]))
     plain_csv(DATA / "medicare_rates.csv",
-              ["code", "clfs_rate", "opps_payment_rate", "opps_status_indicator", "opps_apc", "opps_apc_title",
+              ["code", "clfs_rate", "opps_payment_rate", "opps_status_indicator", "opps_apc",
                "pfs_amount", "pfs_setting", "pfs_total_rvu", "pfs_conversion_factor", "pfs_status"],
               ([c, clfs.get(c), opps.get(c, {}).get("rate"), opps.get(c, {}).get("si"), opps.get(c, {}).get("apc"),
-                apc_titles.get(opps.get(c, {}).get("apc") or ""), pfs.get(c, {}).get("amount"),
+                pfs.get(c, {}).get("amount"),
                 pfs.get(c, {}).get("setting"), pfs.get(c, {}).get("total_rvu"), pfs.get(c, {}).get("conversion_factor"),
                 pfs.get(c, {}).get("status")] for c in rate_codes))
 
@@ -719,7 +730,8 @@ def stage_assemble(from_archive: bool = False) -> None:
                     "publisher": "Individual hospitals, listed in data/hospitals.json",
                     "url": "data/hospitals.json", "landing_page": "https://github.com/CMSgov/hospital-price-transparency",
                     "retrieved_utc": retr[-1] if retr else None,
-                    "version_or_quarter": f"files live between {retr[0][:10]} and {retr[-1][:10]}" if retr else None,
+                    "version_or_quarter": (f"files live on {retr[0][:10]}" if retr[0][:10] == retr[-1][:10] else
+                                           f"files live between {retr[0][:10]} and {retr[-1][:10]}") if retr else None,
                     "sha256": hashlib.sha256("".join(sorted(h["sha256"] for h in hospitals)).encode()).hexdigest(),
                     "licence": mrf_licence, "members": [h["source_id"] for h in hospitals],
                     "sha256_note": "sha256 of the sorted member sha256 strings joined together"})
@@ -756,6 +768,8 @@ def stage_assemble(from_archive: bool = False) -> None:
         "codes_with_gross_charge": sum(1 for r in records if r["gross_charge"]["n"]),
         "codes_with_negotiated": sum(1 for r in records if r["negotiated"]["n"]),
         "codes_with_fair_range": sum(1 for r in records if r["fair_typical"] is not None),
+        "codes_without_fair_range_too_few_hospitals": sum(1 for r in records if "minimum is" in r["fair_basis"]),
+        "codes_without_fair_range_drug_rule": sum(1 for r in records if "drug code" in r["fair_basis"]),
         "codes_with_medicare_amount": sum(1 for r in records if r["medicare"]["amount"] is not None),
         "codes_with_medicare_amount_by_basis": {b: sum(1 for r in records if r["medicare"]["basis"] == b)
                                                 for b in ("CLFS", "OPPS", "PFS")},
@@ -777,6 +791,11 @@ def stage_assemble(from_archive: bool = False) -> None:
         "mrf_retrieved_utc_range": [retr[0], retr[-1]] if retr else None,
         "mrf_last_updated_on_range": [updated[0], updated[-1]] if updated else None,
         "medicare_year": MEDICARE_YEAR,
+        "opps_addendum_a_cross_check": {
+            "codes_with_rate_and_apc_in_addendum_a": sum(1 for v in opps.values() if v["rate"] and v["apc"] in apc_rates),
+            "codes_where_addendum_b_rate_equals_addendum_a_apc_rate": sum(
+                1 for v in opps.values() if v["rate"] and v["apc"] in apc_rates and abs(apc_rates[v["apc"]] - v["rate"]) < 0.0005),
+        },
         "ncci_quarter": "2026Q4",
         "min_hospitals_for_fair_range": MIN_HOSPITALS_FOR_FAIR,
         "mrf_codes_seen_but_not_in_cms_reference": len(unknown_codes),
@@ -948,7 +967,9 @@ def write_carereceipt(by_code: dict, ptp: dict, mue: dict) -> None:
             f_lo, f_typ, f_hi = lo, typ, hi
             no_price.append(code)
             n = r["cash_price"]["n"] if r else 0
-            note.append(f"UNSOURCED price: {n} sampled hospitals, previous hand-built range kept")
+            why = "drug code, hospital prices are not per billing unit" if r and "drug code" in r["fair_basis"] \
+                else f"{n} sampled hospitals"
+            note.append(f"UNSOURCED price: {why}, previous hand-built range kept")
         m = mue.get(code, {})
         chosen = next((m[k][0] for k in ("outpatient_hospital", "practitioner", "dme") if k in m and m[k][0] >= 1), None)
         if chosen is None:

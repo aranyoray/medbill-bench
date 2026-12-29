@@ -35,7 +35,7 @@ All CMS reference files are the 2026 fourth quarter releases, the ones in force 
 | `short_name` (HCPCS Level II only) | CMS alpha-numeric HCPCS file, October 2026 | `hcpcs_level2_2026oct` |
 | hospital `ccn`, type, ownership | CMS Hospital General Information | `cms_hospital_general_information` |
 
-OPPS Addendum A (`opps_addendum_a_2026oct`) supplies the APC group titles in `data/medicare_rates.csv`.
+OPPS Addendum A (`opps_addendum_a_2026oct`) gives the payment rate of each APC. It is used only to cross-check Addendum B: `stats.json` reports for how many codes the Addendum B rate equals the Addendum A rate of the code's APC. APC group titles are not published, because the title of a single-code APC can repeat that code's descriptor.
 
 `sources.json` holds one entry per file. The ids `ncci_ptp_2026q4`, `mue_2026q4` and `hpt_mrf_sample_2026` are group entries that list their member files; their `sha256` is the SHA-256 of the members' hashes, sorted and joined.
 
@@ -52,6 +52,8 @@ One source was checked and rejected. The Federal Register table of 70 CMS-specif
 **Selection.** For each site that answers, the first two distinct file URLs in its `cms-hpt.txt` are queued, so one health system contributes at most two hospitals. The queue takes the first site of every state, then the second site of every state, and so on, and only then moves to second locations, so that an early stop still leaves a spread of states.
 
 **Limits.** A file is skipped when it is larger than the size limit as served, when its download runs past the download time limit, or when download and parsing together run past the per-file time limit. The build machine had about 3 MB/s of bandwidth, and the limits were tuned during the run: the size limit was 350 MB for the first few files, then 250 MB, then 150 MB; the download time limit was 600 seconds, then 1,500 seconds; the per-file limit was 1,500 seconds, then 2,400 seconds. Each record in `data/mrf_skips.json` states the limit that stopped it. Files stopped by the 600 second limit were tried again under the longer one. Sampling stops at 150 parsed hospitals or at 22 GB of downloads, whichever comes first. Each file is hashed while it downloads, parsed, and deleted.
+
+**Passes.** The main pass ran the queue until 150 hospitals had parsed. A second pass retried, once, the first location of the 38 sites whose first attempt had ended in a dropped connection, a timeout, or one of two parser gaps that were fixed during the run (a UTF-8 byte order mark at the head of a JSON file, and a zip archive served with gzip transfer encoding). A third pass raised the size limit to 400 MB for the first location of four sites of one investor-owned hospital system (`wesleymc.com`, `alaskaregional.com`, `memorialhealth.com`, `mountainstar.com`), whose files are all larger than 150 MB, because the main pass had kept few investor-owned hospitals. The commands are `scripts/mrf.py --only-sites=... --retry-reason=... --max-per-site=1` and the same with `MEDBILL_MAX_MB=400` and `--retry-sites=...`.
 
 **Formats.** Files must follow the CMS template (CSV tall, CSV wide or JSON; template versions 2.x and 3.x; plain, gzip or zip). Files in any other layout are skipped and logged.
 
@@ -99,7 +101,10 @@ for q = 0.10, 0.50 and 0.90 (linear interpolation between order statistics, Hynd
 
 ## 7. fair_low, fair_typical, fair_high
 
-    if cash_price.n >= 10:
+    if code is a drug code:
+        fair_low = fair_typical = fair_high = null
+        fair_basis = "not published: drug code (J series or OPPS status G or K), hospital prices are not per billing unit; cash_price n=<n> hospitals"
+    else if cash_price.n >= 10:
         fair_low     = cash_price.p10
         fair_typical = cash_price.p50
         fair_high    = cash_price.p90
@@ -107,6 +112,8 @@ for q = 0.10, 0.50 and 0.90 (linear interpolation between order statistics, Hynd
     else:
         fair_low = fair_typical = fair_high = null
         fair_basis = "not published: cash_price n=<n> hospitals, minimum is 10"
+
+A drug code is an HCPCS code in the J series, or any code whose OPPS status indicator in Addendum B is G or K (separately payable drugs and biologicals). Hospitals price drugs per vial, millilitre or package, and the rows that survive section 4 for these codes do not say which, so their cash prices spread over several orders of magnitude and no range is published. The three distributions for drug codes are still in the record as observed.
 
 The rule is the same for every code. There is no fallback to negotiated rates or gross charges and no manual adjustment. The threshold is the constant `MIN_HOSPITALS_FOR_FAIR` in `scripts/build.py`.
 
@@ -117,7 +124,7 @@ What the number means: it is the range of prices these hospitals publish for pat
 One amount per code, taken from the first of these that has a rate above zero:
 
 1. **CLFS**: the `RATE` column of the 2026 Q4 file, row with no modifier.
-2. **OPPS**: the national unadjusted `Payment Rate` in Addendum B, October 2026.
+2. **OPPS**: the national unadjusted `Payment Rate` in Addendum B, October 2026, kept to the three decimals CMS publishes for drugs.
 3. **PFS**: for codes with status A, R or T in the RVU26D non-QPP file, row with no modifier,
 
        amount = total RVU * conversion factor
@@ -200,6 +207,6 @@ Stages: `cms` downloads the reference files, `discover` reads `cms-hpt.txt` on e
 - Hospital files are retrieved in December 2026 and carry their own `last_updated_on` dates; the range is in `stats.json`.
 - Gross charges and cash prices are list prices. They are not what was paid.
 - Rows with modifiers are dropped, so professional-component and technical-component prices are not separated out.
-- Drug codes have few or no price observations because drug rows are dropped (section 4).
+- Drug rows are dropped (section 4) and no fair range is published for drug codes (section 7). A code that is sold in different units by different hospitals and is caught by neither rule can still carry a wide range.
 - Medicare amounts are national and unadjusted.
 - NCCI and MUE are Medicare claim edits. Other payers may edit differently.

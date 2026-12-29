@@ -3,7 +3,7 @@
 //
 // fairLow, fairTypical, fairHigh: 10th, 50th and 90th percentile of the discounted cash
 //   price across sampled hospitals (one value per hospital), published only when at
-//   least 10 hospitals list the code. Sample: 31 hospital machine-readable files.
+//   least 10 hospitals list the code. Sample: 184 hospital machine-readable files.
 // maxUnits: CMS Medically Unlikely Edit, 2026 Q4. Outpatient hospital table first,
 //   then practitioner, then DME; a value of 0 is passed over.
 // partOf: CMS NCCI procedure-to-procedure edits, 2026 Q4. The column 1 code, among the
@@ -32,78 +32,78 @@ export interface Procedure {
 }
 
 export const PROCEDURES: Procedure[] = [
-  { code: "36415", name: "Blood draw (venipuncture)", category: "Lab", fairLow: 7.52, fairTypical: 19.25, fairHigh: 49.26, maxUnits: 2 },
-  { code: "81003", name: "Urinalysis, automated", category: "Lab", fairLow: 7, fairTypical: 15.2, fairHigh: 72.38, maxUnits: 2 },
-  { code: "83036", name: "Hemoglobin A1c", category: "Lab", fairLow: 20.7, fairTypical: 43.2, fairHigh: 136.08, maxUnits: 1 },
-  { code: "85025", name: "Complete blood count with differential", category: "Lab", fairLow: 18.83, fairTypical: 43.01, fairHigh: 119.92, maxUnits: 4 },
-  { code: "85027", name: "Complete blood count, automated", category: "Lab", fairLow: 15.57, fairTypical: 43.2, fairHigh: 130.8, maxUnits: 4, partOf: "85025" },
-  { code: "80053", name: "Comprehensive metabolic panel", category: "Lab", fairLow: 26.5, fairTypical: 93.35, fairHigh: 372.8, maxUnits: 1 },
-  { code: "80048", name: "Basic metabolic panel", category: "Lab", fairLow: 20.43, fairTypical: 55.17, fairHigh: 298.24, maxUnits: 2, partOf: "80053" },
-  { code: "82565", name: "Creatinine, blood", category: "Lab", fairLow: 6.22, fairTypical: 24.7, fairHigh: 90.43, maxUnits: 2, partOf: "80053" },
-  { code: "84520", name: "Urea nitrogen (BUN)", category: "Lab", fairLow: 4.66, fairTypical: 27.6, fairHigh: 98.45, maxUnits: 2, partOf: "80053" },
-  { code: "82947", name: "Glucose, quantitative", category: "Lab", fairLow: 9.43, fairTypical: 30, fairHigh: 104.38, maxUnits: 5, partOf: "80053" },
-  { code: "84443", name: "Thyroid stimulating hormone (TSH)", category: "Lab", fairLow: 23.51, fairTypical: 74.16, fairHigh: 320, maxUnits: 4 },
-  { code: "80061", name: "Lipid panel", category: "Lab", fairLow: 19.14, fairTypical: 57, fairHigh: 218.6, maxUnits: 1 },
-  { code: "82465", name: "Cholesterol, total", category: "Lab", fairLow: 8.28, fairTypical: 24.7, fairHigh: 108.8, maxUnits: 1, partOf: "80061" },
-  { code: "84478", name: "Triglycerides", category: "Lab", fairLow: 6.07, fairTypical: 31.38, fairHigh: 135.37, maxUnits: 1, partOf: "80061" },
-  { code: "83718", name: "HDL cholesterol", category: "Lab", fairLow: 22.53, fairTypical: 47.25, fairHigh: 134.89, maxUnits: 1, partOf: "80061" },
-  { code: "87804", name: "Influenza rapid test", category: "Lab", fairLow: 26.07, fairTypical: 53, fairHigh: 108.2, maxUnits: 3 },
-  { code: "87635", name: "SARS-CoV-2 amplified probe", category: "Lab", fairLow: 37.63, fairTypical: 121.55, fairHigh: 225.7, maxUnits: 2 },
-  { code: "88305", name: "Tissue pathology exam", category: "Lab", fairLow: 55.94, fairTypical: 174.6, fairHigh: 596.41, maxUnits: 16 },
-  { code: "93000", name: "Electrocardiogram, complete", category: "Diagnostic", fairLow: 30, fairTypical: 55, fairHigh: 120, maxUnits: 3 },  // UNSOURCED price: 4 sampled hospitals, previous hand-built range kept
-  { code: "93005", name: "Electrocardiogram, tracing only", category: "Diagnostic", fairLow: 33.01, fairTypical: 195.94, fairHigh: 456.2, maxUnits: 5, partOf: "93000" },
-  { code: "93010", name: "Electrocardiogram, interpretation only", category: "Diagnostic", fairLow: 12, fairTypical: 25, fairHigh: 55, maxUnits: 5, partOf: "93000" },  // UNSOURCED price: 7 sampled hospitals, previous hand-built range kept
-  { code: "93306", name: "Echocardiogram, complete with Doppler", category: "Diagnostic", fairLow: 340.7, fairTypical: 1183.28, fairHigh: 4429.75, maxUnits: 1 },
-  { code: "94010", name: "Spirometry", category: "Diagnostic", fairLow: 97.72, fairTypical: 280, fairHigh: 649.15, maxUnits: 1 },
-  { code: "95810", name: "Sleep study, attended", category: "Diagnostic", fairLow: 1142.82, fairTypical: 2895.2, fairHigh: 5964, maxUnits: 1 },
-  { code: "71046", name: "Chest X-ray, 2 views", category: "Imaging", fairLow: 89.34, fairTypical: 202.6, fairHigh: 555.1, maxUnits: 3 },
-  { code: "73030", name: "Shoulder X-ray", category: "Imaging", fairLow: 100.4, fairTypical: 201.35, fairHigh: 590.72, maxUnits: 4 },
-  { code: "73630", name: "Foot X-ray, complete", category: "Imaging", fairLow: 122.47, fairTypical: 199.5, fairHigh: 546.08, maxUnits: 3 },
-  { code: "77067", name: "Screening mammogram, bilateral", category: "Imaging", fairLow: 106.6, fairTypical: 266.7, fairHigh: 704.4, maxUnits: 1 },
-  { code: "76700", name: "Abdominal ultrasound, complete", category: "Imaging", fairLow: 267.88, fairTypical: 569.75, fairHigh: 1887.76, maxUnits: 1 },
-  { code: "76805", name: "Obstetric ultrasound", category: "Imaging", fairLow: 185.13, fairTypical: 466.95, fairHigh: 974.97, maxUnits: 1 },
-  { code: "70450", name: "CT head, no contrast", category: "Imaging", fairLow: 96.12, fairTypical: 889.99, fairHigh: 2763.55, maxUnits: 3 },
-  { code: "74177", name: "CT abdomen and pelvis with contrast", category: "Imaging", fairLow: 311.71, fairTypical: 1994.36, fairHigh: 5627.66, maxUnits: 2 },
-  { code: "71250", name: "CT chest, no contrast", category: "Imaging", fairLow: 133.11, fairTypical: 772.66, fairHigh: 2649.78, maxUnits: 2 },
-  { code: "72148", name: "MRI lumbar spine, no contrast", category: "Imaging", fairLow: 366.24, fairTypical: 1196.8, fairHigh: 4046.7, maxUnits: 1 },
-  { code: "70553", name: "MRI brain, with and without contrast", category: "Imaging", fairLow: 699.3, fairTypical: 1738.44, fairHigh: 4796.48, maxUnits: 2 },
-  { code: "73721", name: "MRI lower extremity joint", category: "Imaging", fairLow: 347.42, fairTypical: 1580.7, fairHigh: 3794.4, maxUnits: 3 },
-  { code: "99202", name: "Office visit, new patient (straightforward)", category: "Visit", fairLow: 62.1, fairTypical: 204.75, fairHigh: 513, maxUnits: 1, partOf: "99205" },
-  { code: "99203", name: "Office visit, new patient (low)", category: "Visit", fairLow: 74.79, fairTypical: 269.06, fairHigh: 685.07, maxUnits: 1, partOf: "99205" },
-  { code: "99204", name: "Office visit, new patient (moderate)", category: "Visit", fairLow: 108.58, fairTypical: 317.61, fairHigh: 711.8, maxUnits: 1, partOf: "99205" },
-  { code: "99205", name: "Office visit, new patient (high)", category: "Visit", fairLow: 127.77, fairTypical: 346.39, fairHigh: 915.75, maxUnits: 1 },
-  { code: "99212", name: "Office visit, established (straightforward)", category: "Visit", fairLow: 67.2, fairTypical: 173.57, fairHigh: 349.3, maxUnits: 2 },
-  { code: "99213", name: "Office visit, established (low)", category: "Visit", fairLow: 83.84, fairTypical: 215.23, fairHigh: 329.3, maxUnits: 2 },
-  { code: "99214", name: "Office visit, established (moderate)", category: "Visit", fairLow: 96.61, fairTypical: 246, fairHigh: 431.2, maxUnits: 2 },
-  { code: "99215", name: "Office visit, established (high)", category: "Visit", fairLow: 98.04, fairTypical: 297.5, fairHigh: 634.2, maxUnits: 2 },
-  { code: "99395", name: "Preventive visit, established 18 to 39", category: "Visit", fairLow: 58.28, fairTypical: 194.99, fairHigh: 530, maxUnits: 1 },  // UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
-  { code: "99396", name: "Preventive visit, established 40 to 64", category: "Visit", fairLow: 103.14, fairTypical: 193.69, fairHigh: 557.9, maxUnits: 1 },  // UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
-  { code: "99281", name: "Emergency visit, minor", category: "Emergency", fairLow: 85.47, fairTypical: 279.5, fairHigh: 660.04, maxUnits: 2 },
-  { code: "99282", name: "Emergency visit, low", category: "Emergency", fairLow: 140.21, fairTypical: 421.02, fairHigh: 1440.6, maxUnits: 2 },
-  { code: "99283", name: "Emergency visit, moderate", category: "Emergency", fairLow: 245.24, fairTypical: 643.5, fairHigh: 2131.1, maxUnits: 2 },
-  { code: "99284", name: "Emergency visit, high", category: "Emergency", fairLow: 470.5, fairTypical: 994.95, fairHigh: 3672.14, maxUnits: 2 },
-  { code: "99285", name: "Emergency visit, highest severity", category: "Emergency", fairLow: 584.16, fairTypical: 1492.7, fairHigh: 6782.49, maxUnits: 2 },
-  { code: "99051", name: "After-hours service", category: "Emergency", fairLow: 15, fairTypical: 35, fairHigh: 80, maxUnits: 1 },  // UNSOURCED price: 1 sampled hospitals, previous hand-built range kept
-  { code: "45378", name: "Colonoscopy, diagnostic", category: "Procedure", fairLow: 1266.5, fairTypical: 2308.5, fairHigh: 3553.49, maxUnits: 1, partOf: "45380" },
-  { code: "45380", name: "Colonoscopy with biopsy", category: "Procedure", fairLow: 1105.02, fairTypical: 2958.15, fairHigh: 3802.82, maxUnits: 1 },
-  { code: "43239", name: "Upper GI endoscopy with biopsy", category: "Procedure", fairLow: 1061.15, fairTypical: 2229.1, fairHigh: 3636, maxUnits: 1 },
-  { code: "12001", name: "Simple wound repair", category: "Procedure", fairLow: 221.03, fairTypical: 455, fairHigh: 1605.1, maxUnits: 1 },
-  { code: "20610", name: "Large joint injection", category: "Procedure", fairLow: 265.3, fairTypical: 620.1, fairHigh: 2928.12, maxUnits: 2 },
-  { code: "29881", name: "Knee arthroscopy with meniscectomy", category: "Procedure", fairLow: 2600, fairTypical: 4500, fairHigh: 8500, maxUnits: 1 },  // UNSOURCED price: 7 sampled hospitals, previous hand-built range kept
-  { code: "66984", name: "Cataract surgery with lens insert", category: "Procedure", fairLow: 1800, fairTypical: 3000, fairHigh: 5600, maxUnits: 1 },  // UNSOURCED price: 6 sampled hospitals, previous hand-built range kept
-  { code: "59400", name: "Obstetric care, vaginal delivery (global)", category: "Procedure", fairLow: 3000, fairTypical: 5200, fairHigh: 9500, maxUnits: 1 },  // UNSOURCED price: 4 sampled hospitals, previous hand-built range kept
-  { code: "59510", name: "Obstetric care, caesarean (global)", category: "Procedure", fairLow: 4200, fairTypical: 7200, fairHigh: 13000, maxUnits: 1 },  // UNSOURCED price: 4 sampled hospitals, previous hand-built range kept
+  { code: "36415", name: "Blood draw (venipuncture)", category: "Lab", fairLow: 7.97, fairTypical: 18.75, fairHigh: 49.54, maxUnits: 2 },
+  { code: "81003", name: "Urinalysis, automated", category: "Lab", fairLow: 6.49, fairTypical: 24.6, fairHigh: 83.31, maxUnits: 2 },
+  { code: "83036", name: "Hemoglobin A1c", category: "Lab", fairLow: 21.47, fairTypical: 55.08, fairHigh: 170.7, maxUnits: 1 },
+  { code: "85025", name: "Complete blood count with differential", category: "Lab", fairLow: 17.98, fairTypical: 54.7, fairHigh: 153.53, maxUnits: 4 },
+  { code: "85027", name: "Complete blood count, automated", category: "Lab", fairLow: 16.2, fairTypical: 46.23, fairHigh: 139.25, maxUnits: 4, partOf: "85025" },
+  { code: "80053", name: "Comprehensive metabolic panel", category: "Lab", fairLow: 26.43, fairTypical: 97.56, fairHigh: 311.03, maxUnits: 1 },
+  { code: "80048", name: "Basic metabolic panel", category: "Lab", fairLow: 22.45, fairTypical: 78.25, fairHigh: 251.72, maxUnits: 2, partOf: "80053" },
+  { code: "82565", name: "Creatinine, blood", category: "Lab", fairLow: 10.86, fairTypical: 35, fairHigh: 112.07, maxUnits: 2, partOf: "80053" },
+  { code: "84520", name: "Urea nitrogen (BUN)", category: "Lab", fairLow: 7.45, fairTypical: 33.6, fairHigh: 83.14, maxUnits: 2, partOf: "80053" },
+  { code: "82947", name: "Glucose, quantitative", category: "Lab", fairLow: 10.71, fairTypical: 30, fairHigh: 88.5, maxUnits: 5, partOf: "80053" },
+  { code: "84443", name: "Thyroid stimulating hormone (TSH)", category: "Lab", fairLow: 28.8, fairTypical: 83.73, fairHigh: 238.85, maxUnits: 4 },
+  { code: "80061", name: "Lipid panel", category: "Lab", fairLow: 23.16, fairTypical: 74.35, fairHigh: 277.49, maxUnits: 1 },
+  { code: "82465", name: "Cholesterol, total", category: "Lab", fairLow: 10.76, fairTypical: 30.54, fairHigh: 91.11, maxUnits: 1, partOf: "80061" },
+  { code: "84478", name: "Triglycerides", category: "Lab", fairLow: 8.49, fairTypical: 39.88, fairHigh: 104.6, maxUnits: 1, partOf: "80061" },
+  { code: "83718", name: "HDL cholesterol", category: "Lab", fairLow: 18.01, fairTypical: 48.16, fairHigh: 133.31, maxUnits: 1, partOf: "80061" },
+  { code: "87804", name: "Influenza rapid test", category: "Lab", fairLow: 21.11, fairTypical: 57.86, fairHigh: 158.9, maxUnits: 3 },
+  { code: "87635", name: "SARS-CoV-2 amplified probe", category: "Lab", fairLow: 48.94, fairTypical: 112.5, fairHigh: 224.81, maxUnits: 2 },
+  { code: "88305", name: "Tissue pathology exam", category: "Lab", fairLow: 67.42, fairTypical: 187.8, fairHigh: 479, maxUnits: 16 },
+  { code: "93000", name: "Electrocardiogram, complete", category: "Diagnostic", fairLow: 25.96, fairTypical: 92, fairHigh: 216.92, maxUnits: 3 },
+  { code: "93005", name: "Electrocardiogram, tracing only", category: "Diagnostic", fairLow: 70.87, fairTypical: 182.65, fairHigh: 479.98, maxUnits: 5, partOf: "93000" },
+  { code: "93010", name: "Electrocardiogram, interpretation only", category: "Diagnostic", fairLow: 12.8, fairTypical: 30.24, fairHigh: 61.8, maxUnits: 5, partOf: "93000" },
+  { code: "93306", name: "Echocardiogram, complete with Doppler", category: "Diagnostic", fairLow: 487, fairTypical: 1606, fairHigh: 3666.4, maxUnits: 1 },
+  { code: "94010", name: "Spirometry", category: "Diagnostic", fairLow: 101.84, fairTypical: 255.05, fairHigh: 634.25, maxUnits: 1 },
+  { code: "95810", name: "Sleep study, attended", category: "Diagnostic", fairLow: 1151.07, fairTypical: 2802.47, fairHigh: 6256.26, maxUnits: 1 },
+  { code: "71046", name: "Chest X-ray, 2 views", category: "Imaging", fairLow: 105.52, fairTypical: 236.6, fairHigh: 569.96, maxUnits: 3 },
+  { code: "73030", name: "Shoulder X-ray", category: "Imaging", fairLow: 101.58, fairTypical: 274.12, fairHigh: 553.5, maxUnits: 4 },
+  { code: "73630", name: "Foot X-ray, complete", category: "Imaging", fairLow: 114.21, fairTypical: 279.65, fairHigh: 569.85, maxUnits: 3 },
+  { code: "77067", name: "Screening mammogram, bilateral", category: "Imaging", fairLow: 117, fairTypical: 266.7, fairHigh: 622, maxUnits: 1 },
+  { code: "76700", name: "Abdominal ultrasound, complete", category: "Imaging", fairLow: 299.58, fairTypical: 621.75, fairHigh: 1575.16, maxUnits: 1 },
+  { code: "76805", name: "Obstetric ultrasound", category: "Imaging", fairLow: 204.49, fairTypical: 531.27, fairHigh: 1179.7, maxUnits: 1 },
+  { code: "70450", name: "CT head, no contrast", category: "Imaging", fairLow: 326.57, fairTypical: 999.05, fairHigh: 2609.46, maxUnits: 3 },
+  { code: "74177", name: "CT abdomen and pelvis with contrast", category: "Imaging", fairLow: 772.71, fairTypical: 2354.6, fairHigh: 5480.41, maxUnits: 2 },
+  { code: "71250", name: "CT chest, no contrast", category: "Imaging", fairLow: 284.5, fairTypical: 1087.75, fairHigh: 2670.39, maxUnits: 2 },
+  { code: "72148", name: "MRI lumbar spine, no contrast", category: "Imaging", fairLow: 526.62, fairTypical: 1627.5, fairHigh: 4308.21, maxUnits: 1 },
+  { code: "70553", name: "MRI brain, with and without contrast", category: "Imaging", fairLow: 760.77, fairTypical: 2310.06, fairHigh: 6034.32, maxUnits: 2 },
+  { code: "73721", name: "MRI lower extremity joint", category: "Imaging", fairLow: 474.88, fairTypical: 1595, fairHigh: 3944.2, maxUnits: 3 },
+  { code: "99202", name: "Office visit, new patient (straightforward)", category: "Visit", fairLow: 57.64, fairTypical: 136.5, fairHigh: 384.49, maxUnits: 1, partOf: "99205" },
+  { code: "99203", name: "Office visit, new patient (low)", category: "Visit", fairLow: 74.49, fairTypical: 184.85, fairHigh: 471.2, maxUnits: 1, partOf: "99205" },
+  { code: "99204", name: "Office visit, new patient (moderate)", category: "Visit", fairLow: 97.08, fairTypical: 256.54, fairHigh: 629.55, maxUnits: 1, partOf: "99205" },
+  { code: "99205", name: "Office visit, new patient (high)", category: "Visit", fairLow: 136.2, fairTypical: 320.7, fairHigh: 807.92, maxUnits: 1 },
+  { code: "99212", name: "Office visit, established (straightforward)", category: "Visit", fairLow: 42.69, fairTypical: 125, fairHigh: 319.8, maxUnits: 2 },
+  { code: "99213", name: "Office visit, established (low)", category: "Visit", fairLow: 63.38, fairTypical: 169.96, fairHigh: 379.53, maxUnits: 2 },
+  { code: "99214", name: "Office visit, established (moderate)", category: "Visit", fairLow: 84.42, fairTypical: 190.35, fairHigh: 505.14, maxUnits: 2 },
+  { code: "99215", name: "Office visit, established (high)", category: "Visit", fairLow: 100.75, fairTypical: 262.65, fairHigh: 657.52, maxUnits: 2 },
+  { code: "99395", name: "Preventive visit, established 18 to 39", category: "Visit", fairLow: 61.8, fairTypical: 149, fairHigh: 323.55, maxUnits: 1 },  // UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
+  { code: "99396", name: "Preventive visit, established 40 to 64", category: "Visit", fairLow: 75.09, fairTypical: 155, fairHigh: 344.5, maxUnits: 1 },  // UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
+  { code: "99281", name: "Emergency visit, minor", category: "Emergency", fairLow: 68.18, fairTypical: 213.01, fairHigh: 501.1, maxUnits: 2 },
+  { code: "99282", name: "Emergency visit, low", category: "Emergency", fairLow: 125.3, fairTypical: 370, fairHigh: 960.4, maxUnits: 2 },
+  { code: "99283", name: "Emergency visit, moderate", category: "Emergency", fairLow: 226.69, fairTypical: 630, fairHigh: 1632.96, maxUnits: 2 },
+  { code: "99284", name: "Emergency visit, high", category: "Emergency", fairLow: 348.54, fairTypical: 1010.25, fairHigh: 2644.79, maxUnits: 2 },
+  { code: "99285", name: "Emergency visit, highest severity", category: "Emergency", fairLow: 456.24, fairTypical: 1445.23, fairHigh: 3849.3, maxUnits: 2 },
+  { code: "99051", name: "After-hours service", category: "Emergency", fairLow: 15, fairTypical: 35, fairHigh: 80, maxUnits: 1 },  // UNSOURCED price: 6 sampled hospitals, previous hand-built range kept
+  { code: "45378", name: "Colonoscopy, diagnostic", category: "Procedure", fairLow: 496.39, fairTypical: 1443.91, fairHigh: 3747.79, maxUnits: 1, partOf: "45380" },
+  { code: "45380", name: "Colonoscopy with biopsy", category: "Procedure", fairLow: 488.67, fairTypical: 1583.1, fairHigh: 4706.15, maxUnits: 1 },
+  { code: "43239", name: "Upper GI endoscopy with biopsy", category: "Procedure", fairLow: 405, fairTypical: 1501.5, fairHigh: 3764.69, maxUnits: 1 },
+  { code: "12001", name: "Simple wound repair", category: "Procedure", fairLow: 153.26, fairTypical: 302.22, fairHigh: 691.92, maxUnits: 1 },
+  { code: "20610", name: "Large joint injection", category: "Procedure", fairLow: 183.4, fairTypical: 500.8, fairHigh: 1510, maxUnits: 2 },
+  { code: "29881", name: "Knee arthroscopy with meniscectomy", category: "Procedure", fairLow: 839.8, fairTypical: 2313.38, fairHigh: 10692, maxUnits: 1 },
+  { code: "66984", name: "Cataract surgery with lens insert", category: "Procedure", fairLow: 961.35, fairTypical: 2217.36, fairHigh: 7550.19, maxUnits: 1 },
+  { code: "59400", name: "Obstetric care, vaginal delivery (global)", category: "Procedure", fairLow: 2416.78, fairTypical: 4452.05, fairHigh: 6669.82, maxUnits: 1 },
+  { code: "59510", name: "Obstetric care, caesarean (global)", category: "Procedure", fairLow: 2566, fairTypical: 4659, fairHigh: 8398.7, maxUnits: 1 },
   { code: "00810", name: "Anesthesia for lower GI endoscopy", category: "Anesthesia", fairLow: 200, fairTypical: 420, fairHigh: 900, maxUnits: 1 },  // code is not in any 2026 CMS reference file used by medbill-bench; UNSOURCED price: 0 sampled hospitals, previous hand-built range kept; UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
-  { code: "01967", name: "Anesthesia for labour (epidural)", category: "Anesthesia", fairLow: 400, fairTypical: 800, fairHigh: 1700, maxUnits: 1 },  // UNSOURCED price: 0 sampled hospitals, previous hand-built range kept; UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
-  { code: "99070", name: "Supplies and materials", category: "Facility", fairLow: 5, fairTypical: 25, fairHigh: 90, maxUnits: 1 },  // UNSOURCED price: 2 sampled hospitals, previous hand-built range kept
-  { code: "G0463", name: "Hospital outpatient clinic visit (facility fee)", category: "Facility", fairLow: 102.65, fairTypical: 249.21, fairHigh: 435.13, maxUnits: 4 },
-  { code: "J1885", name: "Ketorolac injection, 15 mg", category: "Drug", fairLow: 2, fairTypical: 6, fairHigh: 18, maxUnits: 8 },  // UNSOURCED price: 6 sampled hospitals, previous hand-built range kept
-  { code: "J3301", name: "Triamcinolone injection, 10 mg", category: "Drug", fairLow: 3, fairTypical: 9, fairHigh: 25, maxUnits: 16 },  // UNSOURCED price: 6 sampled hospitals, previous hand-built range kept
-  { code: "96372", name: "Therapeutic injection, subcutaneous/IM", category: "Procedure", fairLow: 67.31, fairTypical: 128.54, fairHigh: 348.33, maxUnits: 5 },
+  { code: "01967", name: "Anesthesia for labour (epidural)", category: "Anesthesia", fairLow: 400, fairTypical: 800, fairHigh: 1700, maxUnits: 1 },  // UNSOURCED price: 5 sampled hospitals, previous hand-built range kept; UNSOURCED maxUnits: no CMS MUE of 1 or more, previous value kept
+  { code: "99070", name: "Supplies and materials", category: "Facility", fairLow: 4.21, fairTypical: 26.2, fairHigh: 189.41, maxUnits: 1 },
+  { code: "G0463", name: "Hospital outpatient clinic visit (facility fee)", category: "Facility", fairLow: 52.57, fairTypical: 147.4, fairHigh: 302.29, maxUnits: 4 },
+  { code: "J1885", name: "Ketorolac injection, 15 mg", category: "Drug", fairLow: 2, fairTypical: 6, fairHigh: 18, maxUnits: 8 },  // UNSOURCED price: drug code, hospital prices are not per billing unit, previous hand-built range kept
+  { code: "J3301", name: "Triamcinolone injection, 10 mg", category: "Drug", fairLow: 3, fairTypical: 9, fairHigh: 25, maxUnits: 16 },  // UNSOURCED price: drug code, hospital prices are not per billing unit, previous hand-built range kept
+  { code: "96372", name: "Therapeutic injection, subcutaneous/IM", category: "Procedure", fairLow: 55.51, fairTypical: 109.8, fairHigh: 272.2, maxUnits: 5 },
 ];
 
 /** Codes whose fair price range is still the previous hand-built value. */
-export const UNSOURCED_PRICE_CODES: string[] = ["93000", "93010", "99051", "29881", "66984", "59400", "59510", "00810", "01967", "99070", "J1885", "J3301"];
+export const UNSOURCED_PRICE_CODES: string[] = ["99051", "00810", "01967", "J1885", "J3301"];
 
 /** Codes whose maxUnits is still the previous hand-built value. */
 export const UNSOURCED_MAX_UNITS_CODES: string[] = ["99395", "99396", "00810", "01967"];
