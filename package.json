@@ -1,0 +1,28 @@
+{
+  "name": "medbill-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MedBill Bench: an open benchmark of US medical billing codes with Medicare reference amounts, hospital price distributions, MUE limits and NCCI bundling relationships, compiled from public CMS files.",
+  "license": "MIT",
+  "scripts": {
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "dev": "node scripts/prepare-data.mjs && next dev",
+    "build": "node scripts/prepare-data.mjs && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "3.15.5",
+    "marked": "18.4.5",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  }
+}

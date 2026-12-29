@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fixture-fee-schedule",
+    "title": "Fixture fee schedule file",
+    "publisher": "Fixture publisher",
+    "url": "https://example.org/fixture-source-1",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "version_or_quarter": "fixture",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "licence": "Fixture"
+  },
+  {
+    "id": "fixture-hospital-files",
+    "title": "Fixture hospital price files",
+    "publisher": "Fixture publisher",
+    "url": "https://example.org/fixture-source-2",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "version_or_quarter": "fixture",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "licence": "Fixture"
+  },
+  {
+    "id": "fixture-unit-limits",
+    "title": "Fixture unit limit file",
+    "publisher": "Fixture publisher",
+    "url": "https://example.org/fixture-source-3",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "version_or_quarter": "fixture",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "licence": "Fixture"
+  },
+  {
+    "id": "fixture-edit-pairs",
+    "title": "Fixture edit pair file",
+    "publisher": "Fixture publisher",
+    "url": "https://example.org/fixture-source-4",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "version_or_quarter": "fixture",
+    "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "licence": "Fixture"
+  }
+]

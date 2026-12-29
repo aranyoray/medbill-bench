@@ -1,0 +1,11 @@
+{
+  "fixture": true,
+  "codes": 240,
+  "codes_with_medicare_amount": 212,
+  "codes_with_cash_price": 114,
+  "codes_with_gross_charge": 144,
+  "codes_with_negotiated_rate": 128,
+  "codes_with_mue": 192,
+  "hospitals_sampled": 6,
+  "sources": 4
+}

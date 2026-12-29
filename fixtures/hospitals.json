@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Fixture hospital 1",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000001",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-1.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 1000
+  },
+  {
+    "name": "Fixture hospital 2",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000002",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-2.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 2000
+  },
+  {
+    "name": "Fixture hospital 3",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000003",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-3.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 3000
+  },
+  {
+    "name": "Fixture hospital 4",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000004",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-4.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 4000
+  },
+  {
+    "name": "Fixture hospital 5",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000005",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-5.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 5000
+  },
+  {
+    "name": "Fixture hospital 6",
+    "city": "Fixture city",
+    "state": "ZZ",
+    "ccn": "000006",
+    "npi": null,
+    "mrf_url": "https://example.org/fixture-hospital-6.json",
+    "retrieved_utc": "2026-12-29T00:00:00Z",
+    "rows_used": 6000
+  }
+]

@@ -1,0 +1,241 @@
+code,code_system,short_name,category,medicare_amount,medicare_basis,medicare_year,cash_n,cash_p10,cash_p50,cash_p90,gross_n,gross_p50,negotiated_n,negotiated_p50,mue_practitioner,mue_outpatient_hospital,ptp_pair_count,fair_low,fair_typical,fair_high
+FX001,FIXTURE-2,Fixture record 001,Fixture group D,454.31,Fixture basis,2026,21,645.29,964.98,1587.54,33,2637.56,394,723.37,,,4,477.03,681.47,1090.35
+FX002,FIXTURE-1,Fixture record 002,Fixture group E,,,,22,533.74,810.28,1844.18,23,1631.8,387,578.24,3,2,4,404.77,578.24,925.18
+FX003,FIXTURE-2,Fixture record 003,Fixture group C,631,Fixture basis,2026,,,,,,,,,3,3,5,662.55,946.5,1514.4
+FX004,FIXTURE-2,Fixture record 004,Fixture group A,2185.34,Fixture basis,2026,35,3028.36,4932.01,7330.04,3,8515.27,60,4601.11,4,1,4,2294.61,3278.01,5244.82
+FX005,FIXTURE-2,Fixture record 005,Fixture group B,39.07,Fixture basis,2026,,,,,,,,,4,1,3,41.03,58.61,93.78
+FX006,FIXTURE-1,Fixture record 006,Fixture group A,17.73,Fixture basis,2026,,,,,,,,,3,3,0,18.62,26.6,42.56
+FX007,FIXTURE-1,Fixture record 007,Fixture group C,11.83,Fixture basis,2026,30,19.74,29.06,49.78,37,48.99,63,23.92,3,3,0,12.43,17.75,28.4
+FX008,FIXTURE-2,Fixture record 008,Fixture group A,,,,,,,,,,,,2,4,0,,,
+FX009,FIXTURE-1,Fixture record 009,Fixture group D,9.9,Fixture basis,2026,,,,,,,,,3,3,0,10.4,14.85,23.76
+FX010,FIXTURE-1,Fixture record 010,Fixture group D,372.08,Fixture basis,2026,,,,,19,1851.21,66,781.19,,,0,390.68,558.12,892.99
+FX011,FIXTURE-2,Fixture record 011,Fixture group E,253.16,Fixture basis,2026,23,376.86,638.54,1351.33,23,1089.55,352,379.22,2,2,11,265.82,379.74,607.58
+FX012,FIXTURE-1,Fixture record 012,Fixture group C,,,,23,6285.07,10745.22,18978.6,14,31190.83,309,10128.48,4,1,0,7089.94,10128.48,16205.57
+FX013,FIXTURE-1,Fixture record 013,Fixture group E,91.78,Fixture basis,2026,29,166.86,238.59,474.13,24,531.39,,,4,2,0,96.37,137.67,220.27
+FX014,FIXTURE-2,Fixture record 014,Fixture group D,1370,Fixture basis,2026,,,,,,,,,4,4,0,1438.5,2055,3288
+FX015,FIXTURE-1,Fixture record 015,Fixture group A,147.3,Fixture basis,2026,6,171.56,322.23,641.22,23,856.67,259,265.18,1,4,3,154.67,220.95,353.52
+FX016,FIXTURE-1,Fixture record 016,Fixture group A,,,,17,1493.16,2490.55,4959.14,10,4016.77,54,2089.91,1,2,0,1462.94,2089.91,3343.86
+FX017,FIXTURE-2,Fixture record 017,Fixture group A,468.1,Fixture basis,2026,,,,,,,,,3,4,0,491.5,702.15,1123.44
+FX018,FIXTURE-1,Fixture record 018,Fixture group E,2576.9,Fixture basis,2026,16,4391.18,7634.82,16854.61,5,10755.16,383,5557.95,1,4,0,2705.75,3865.35,6184.56
+FX019,FIXTURE-1,Fixture record 019,Fixture group D,290.49,Fixture basis,2026,,,,,,,,,4,3,11,305.02,435.74,697.18
+FX020,FIXTURE-1,Fixture record 020,Fixture group D,1569.51,Fixture basis,2026,,,,,,,,,2,3,7,1647.99,2354.27,3766.83
+FX021,FIXTURE-2,Fixture record 021,Fixture group C,531.52,Fixture basis,2026,20,647.36,1200.83,2896.78,7,2009.84,33,1159.39,3,4,0,558.1,797.28,1275.65
+FX022,FIXTURE-1,Fixture record 022,Fixture group C,655.41,Fixture basis,2026,,,,,,,,,2,1,0,688.18,983.12,1572.99
+FX023,FIXTURE-1,Fixture record 023,Fixture group C,82.23,Fixture basis,2026,,,,,,,,,,,7,86.34,123.35,197.36
+FX024,FIXTURE-2,Fixture record 024,Fixture group E,2381.13,Fixture basis,2026,40,4813.57,6912.43,13623.31,22,9132.29,107,3694.31,4,3,3,2500.19,3571.7,5714.72
+FX025,FIXTURE-1,Fixture record 025,Fixture group E,125.31,Fixture basis,2026,32,175.43,244.35,370.68,21,640.84,261,177.57,,,2,131.58,187.97,300.75
+FX026,FIXTURE-2,Fixture record 026,Fixture group A,327.39,Fixture basis,2026,12,559.17,822.06,1692.9,35,1686.55,290,546.62,,,0,343.76,491.09,785.74
+FX027,FIXTURE-1,Fixture record 027,Fixture group D,15,Fixture basis,2026,,,,,,,,,2,1,0,15.75,22.5,36
+FX028,FIXTURE-2,Fixture record 028,Fixture group E,1357.03,Fixture basis,2026,,,,,,,,,,,0,1424.89,2035.55,3256.88
+FX029,FIXTURE-1,Fixture record 029,Fixture group D,900.53,Fixture basis,2026,,,,,,,,,1,4,5,945.56,1350.8,2161.28
+FX030,FIXTURE-1,Fixture record 030,Fixture group C,344.28,Fixture basis,2026,,,,,,,,,1,1,10,361.49,516.42,826.27
+FX031,FIXTURE-1,Fixture record 031,Fixture group E,,,,39,902.22,1332.13,2390.79,28,2267.01,,,4,2,9,,,
+FX032,FIXTURE-2,Fixture record 032,Fixture group E,,,,16,3468.45,5712.37,13286.14,7,8978.65,291,2997.88,3,4,8,2098.52,2997.88,4796.61
+FX033,FIXTURE-2,Fixture record 033,Fixture group A,1591.45,Fixture basis,2026,37,1904.26,2884.92,6494.71,3,6738.49,30,2641.49,4,4,10,1671.03,2387.18,3819.49
+FX034,FIXTURE-1,Fixture record 034,Fixture group A,110.03,Fixture basis,2026,,,,,38,460.9,76,220.44,,,2,115.54,165.05,264.08
+FX035,FIXTURE-2,Fixture record 035,Fixture group A,4019.24,Fixture basis,2026,3,5255.96,8467.1,16097.13,20,18391.17,303,8599.35,1,2,0,4220.2,6028.86,9646.18
+FX036,FIXTURE-2,Fixture record 036,Fixture group C,50.43,Fixture basis,2026,,,,,10,267.18,269,110.12,2,1,9,52.96,75.65,121.04
+FX037,FIXTURE-2,Fixture record 037,Fixture group B,,,,22,3751.91,7048,15882.6,9,8645.19,227,3448.83,3,1,10,2414.18,3448.83,5518.13
+FX038,FIXTURE-2,Fixture record 038,Fixture group B,2550.71,Fixture basis,2026,31,4297,6024.84,11815.03,21,11621.79,223,4617.34,3,1,0,2678.25,3826.07,6121.71
+FX039,FIXTURE-2,Fixture record 039,Fixture group C,648.05,Fixture basis,2026,13,702.04,1345.67,2929.39,21,3126.95,302,1500.73,2,1,10,680.46,972.08,1555.33
+FX040,FIXTURE-1,Fixture record 040,Fixture group B,26.08,Fixture basis,2026,,,,,,,,,1,2,2,27.38,39.12,62.59
+FX041,FIXTURE-2,Fixture record 041,Fixture group B,5923.74,Fixture basis,2026,,,,,,,,,4,3,0,6219.93,8885.61,14216.98
+FX042,FIXTURE-2,Fixture record 042,Fixture group B,12.29,Fixture basis,2026,34,25.5,33.56,66.61,4,63.53,32,18.99,4,4,8,12.9,18.43,29.49
+FX043,FIXTURE-1,Fixture record 043,Fixture group E,25.04,Fixture basis,2026,,,,,,,,,,,7,26.29,37.56,60.1
+FX044,FIXTURE-2,Fixture record 044,Fixture group A,563.89,Fixture basis,2026,23,586.59,1033.08,1567,39,2743.53,81,1321.41,1,4,13,592.09,845.84,1353.34
+FX045,FIXTURE-2,Fixture record 045,Fixture group B,1793.48,Fixture basis,2026,41,2321.96,4079.81,7703.12,39,10664.69,45,3953.51,4,2,0,1883.15,2690.22,4304.35
+FX046,FIXTURE-1,Fixture record 046,Fixture group D,,,,,,,,,,,,1,1,0,,,
+FX047,FIXTURE-1,Fixture record 047,Fixture group C,,,,20,1199.84,1958.92,4390.96,42,4503.19,261,1965.44,,,0,1375.81,1965.44,3144.7
+FX048,FIXTURE-2,Fixture record 048,Fixture group B,7636.24,Fixture basis,2026,33,8787.79,13779.89,25257.85,18,46404.37,393,15139.49,3,2,13,8018.05,11454.36,18326.98
+FX049,FIXTURE-2,Fixture record 049,Fixture group C,461.82,Fixture basis,2026,42,546.72,899.35,1402.56,39,2813.32,295,982.61,2,3,4,484.91,692.73,1108.37
+FX050,FIXTURE-2,Fixture record 050,Fixture group A,238.24,Fixture basis,2026,21,410.15,616.13,1435.53,8,1435.21,260,458.5,2,4,4,250.15,357.36,571.78
+FX051,FIXTURE-2,Fixture record 051,Fixture group C,11,Fixture basis,2026,,,,,10,64.59,95,23.83,1,3,4,11.55,16.5,26.4
+FX052,FIXTURE-1,Fixture record 052,Fixture group A,7.5,Fixture basis,2026,15,7.93,14.8,29.92,22,39.45,,,2,4,0,7.87,11.25,18
+FX053,FIXTURE-1,Fixture record 053,Fixture group A,1094.02,Fixture basis,2026,,,,,33,5775.3,,,3,1,0,1148.72,1641.03,2625.65
+FX054,FIXTURE-2,Fixture record 054,Fixture group E,347.37,Fixture basis,2026,,,,,,,,,3,4,10,364.74,521.06,833.7
+FX055,FIXTURE-1,Fixture record 055,Fixture group D,,,,36,306.72,575.91,1387.33,38,901.51,372,434.5,3,4,14,304.15,434.5,695.2
+FX056,FIXTURE-1,Fixture record 056,Fixture group B,5291.86,Fixture basis,2026,8,7344.77,11310.61,27475.55,23,23297.32,304,10963.82,4,4,0,5556.45,7937.79,12700.46
+FX057,FIXTURE-2,Fixture record 057,Fixture group D,24.42,Fixture basis,2026,42,39.03,52.44,118.43,30,153.58,118,57.43,1,2,3,25.64,36.63,58.61
+FX058,FIXTURE-1,Fixture record 058,Fixture group A,48.37,Fixture basis,2026,40,60.54,88.84,164.81,21,187.42,104,113.69,1,2,0,50.79,72.55,116.08
+FX059,FIXTURE-2,Fixture record 059,Fixture group D,308.56,Fixture basis,2026,,,,,,,,,4,3,2,323.99,462.84,740.54
+FX060,FIXTURE-1,Fixture record 060,Fixture group B,,,,,,,,33,22633.73,146,8115.98,2,3,7,5681.19,8115.98,12985.57
+FX061,FIXTURE-1,Fixture record 061,Fixture group D,5656.67,Fixture basis,2026,22,6378.45,11123.2,22325.52,33,34355.73,254,11789.19,1,1,2,5939.51,8485.01,13576.02
+FX062,FIXTURE-2,Fixture record 062,Fixture group A,81.58,Fixture basis,2026,,,,,,,,,,,0,85.66,122.37,195.79
+FX063,FIXTURE-1,Fixture record 063,Fixture group C,508.19,Fixture basis,2026,,,,,,,,,,,2,533.6,762.29,1219.66
+FX064,FIXTURE-2,Fixture record 064,Fixture group A,21.61,Fixture basis,2026,,,,,,,,,3,3,5,22.69,32.42,51.87
+FX065,FIXTURE-1,Fixture record 065,Fixture group A,34.81,Fixture basis,2026,34,63.38,97.64,171.9,15,165.27,250,68.48,1,1,0,36.55,52.22,83.55
+FX066,FIXTURE-1,Fixture record 066,Fixture group C,2729.29,Fixture basis,2026,40,4794.57,7002.55,13453.17,21,10327.63,388,5954.25,3,4,1,2865.76,4093.94,6550.3
+FX067,FIXTURE-2,Fixture record 067,Fixture group E,1222.95,Fixture basis,2026,6,2027.24,3726.55,6108.99,4,7151.46,320,1981.51,2,4,0,1284.1,1834.43,2935.09
+FX068,FIXTURE-2,Fixture record 068,Fixture group D,13.08,Fixture basis,2026,32,27.77,39.98,80.32,30,47.31,,,4,3,0,13.73,19.62,31.39
+FX069,FIXTURE-1,Fixture record 069,Fixture group B,,,,,,,,36,203.66,370,74.5,,,4,52.15,74.5,119.2
+FX070,FIXTURE-2,Fixture record 070,Fixture group E,5212.38,Fixture basis,2026,4,8464.59,12989.2,26626.21,9,31730.26,64,7327.68,4,3,0,5473,7818.57,12509.71
+FX071,FIXTURE-2,Fixture record 071,Fixture group D,595.35,Fixture basis,2026,,,,,,,,,1,1,11,625.12,893.03,1428.85
+FX072,FIXTURE-1,Fixture record 072,Fixture group B,2444.77,Fixture basis,2026,,,,,,,,,4,1,9,2567.01,3667.16,5867.46
+FX073,FIXTURE-2,Fixture record 073,Fixture group E,89.8,Fixture basis,2026,,,,,29,337.03,,,2,3,0,94.29,134.7,215.52
+FX074,FIXTURE-2,Fixture record 074,Fixture group E,986.4,Fixture basis,2026,22,1555.89,2789.24,6766.29,9,5401.3,215,1852.25,1,4,2,1035.72,1479.6,2367.36
+FX075,FIXTURE-1,Fixture record 075,Fixture group A,7.69,Fixture basis,2026,16,9.36,17.33,29.65,15,46.02,263,17.81,2,4,2,8.08,11.54,18.46
+FX076,FIXTURE-2,Fixture record 076,Fixture group E,,,,,,,,,,,,3,2,1,,,
+FX077,FIXTURE-2,Fixture record 077,Fixture group C,1783.22,Fixture basis,2026,,,,,,,,,1,1,4,1872.38,2674.83,4279.73
+FX078,FIXTURE-1,Fixture record 078,Fixture group C,2727.34,Fixture basis,2026,11,5906.45,8085.16,16510.04,15,11767.25,167,4057.64,4,1,2,2863.71,4091.01,6545.62
+FX079,FIXTURE-2,Fixture record 079,Fixture group A,11.26,Fixture basis,2026,,,,,5,57.95,186,19.19,4,1,3,11.82,16.89,27.02
+FX080,FIXTURE-1,Fixture record 080,Fixture group B,800.32,Fixture basis,2026,,,,,,,,,2,1,8,840.34,1200.48,1920.77
+FX081,FIXTURE-2,Fixture record 081,Fixture group C,70.33,Fixture basis,2026,,,,,,,,,3,4,6,73.85,105.5,168.8
+FX082,FIXTURE-1,Fixture record 082,Fixture group C,55.05,Fixture basis,2026,,,,,,,,,4,1,2,57.8,82.57,132.11
+FX083,FIXTURE-1,Fixture record 083,Fixture group C,154.13,Fixture basis,2026,,,,,,,,,1,4,10,161.84,231.2,369.92
+FX084,FIXTURE-1,Fixture record 084,Fixture group E,654.72,Fixture basis,2026,,,,,22,2862.49,197,924.9,,,1,687.46,982.08,1571.33
+FX085,FIXTURE-1,Fixture record 085,Fixture group D,33.69,Fixture basis,2026,16,49.18,68.33,142.33,35,145.73,316,60.45,,,0,35.38,50.54,80.86
+FX086,FIXTURE-2,Fixture record 086,Fixture group C,,,,36,36.26,52.13,92.73,12,95.36,363,39.37,3,1,0,27.56,39.37,62.99
+FX087,FIXTURE-2,Fixture record 087,Fixture group C,,,,,,,,,,,,,,0,,,
+FX088,FIXTURE-2,Fixture record 088,Fixture group A,912.82,Fixture basis,2026,,,,,33,4148.6,320,1656.9,4,4,0,958.46,1369.23,2190.77
+FX089,FIXTURE-1,Fixture record 089,Fixture group D,177.33,Fixture basis,2026,41,266.4,497.47,882.52,40,717,290,395.74,3,1,1,186.2,266,425.6
+FX090,FIXTURE-2,Fixture record 090,Fixture group C,157.42,Fixture basis,2026,30,264.76,413.97,838.81,32,916.88,131,271.92,,,2,165.29,236.13,377.81
+FX091,FIXTURE-1,Fixture record 091,Fixture group D,2469.69,Fixture basis,2026,31,3474.59,6483.58,12426.17,10,15314.92,12,4518.18,,,13,2593.18,3704.54,5927.26
+FX092,FIXTURE-1,Fixture record 092,Fixture group E,50.49,Fixture basis,2026,,,,,,,,,1,1,2,53.02,75.74,121.18
+FX093,FIXTURE-2,Fixture record 093,Fixture group B,1183.54,Fixture basis,2026,23,1695.31,2987.8,5627.64,22,5961.47,110,1930.16,3,2,10,1242.72,1775.31,2840.5
+FX094,FIXTURE-1,Fixture record 094,Fixture group A,381.18,Fixture basis,2026,25,529.65,763.21,1542.51,15,1830.3,168,822.63,2,2,1,400.24,571.77,914.83
+FX095,FIXTURE-1,Fixture record 095,Fixture group C,54.9,Fixture basis,2026,,,,,36,276.34,130,128.29,,,0,57.64,82.35,131.76
+FX096,FIXTURE-1,Fixture record 096,Fixture group A,16.81,Fixture basis,2026,,,,,,,,,4,2,8,17.65,25.21,40.34
+FX097,FIXTURE-2,Fixture record 097,Fixture group C,54.48,Fixture basis,2026,,,,,19,219.15,27,121.63,,,10,57.2,81.72,130.75
+FX098,FIXTURE-1,Fixture record 098,Fixture group D,549.68,Fixture basis,2026,,,,,,,,,4,4,0,577.16,824.52,1319.23
+FX099,FIXTURE-2,Fixture record 099,Fixture group C,687.61,Fixture basis,2026,,,,,12,3672.1,359,1441.32,1,4,4,721.99,1031.42,1650.27
+FX100,FIXTURE-2,Fixture record 100,Fixture group B,7413.25,Fixture basis,2026,33,10227.41,17402.88,42084.27,25,46430.93,250,12268.75,1,1,0,7783.92,11119.88,17791.81
+FX101,FIXTURE-2,Fixture record 101,Fixture group A,167.02,Fixture basis,2026,6,274.85,464.43,1022.98,31,719.81,208,260.38,1,4,3,175.37,250.53,400.85
+FX102,FIXTURE-1,Fixture record 102,Fixture group D,,,,,,,,,,,,2,4,13,,,
+FX103,FIXTURE-2,Fixture record 103,Fixture group C,434.82,Fixture basis,2026,,,,,5,2049.25,342,725.01,,,4,456.56,652.23,1043.57
+FX104,FIXTURE-1,Fixture record 104,Fixture group B,95.65,Fixture basis,2026,,,,,,,,,,,10,100.44,143.48,229.57
+FX105,FIXTURE-2,Fixture record 105,Fixture group B,26.16,Fixture basis,2026,35,38.78,70.76,152.83,28,156.29,297,50.29,4,4,4,27.47,39.24,62.78
+FX106,FIXTURE-2,Fixture record 106,Fixture group A,697.02,Fixture basis,2026,13,1370.43,2018.89,3010.47,33,3394.02,347,1567.37,,,3,731.87,1045.53,1672.85
+FX107,FIXTURE-2,Fixture record 107,Fixture group C,,,,30,20.42,34.8,64.37,3,86.77,110,40.11,3,2,0,28.08,40.11,64.18
+FX108,FIXTURE-1,Fixture record 108,Fixture group A,9.01,Fixture basis,2026,,,,,35,55.55,171,12.57,3,4,0,9.46,13.52,21.63
+FX109,FIXTURE-2,Fixture record 109,Fixture group A,929.06,Fixture basis,2026,25,1279.07,2214.84,5358.96,11,4860.08,108,1280.88,2,4,0,975.51,1393.59,2229.74
+FX110,FIXTURE-2,Fixture record 110,Fixture group D,395.67,Fixture basis,2026,24,794.76,1108.36,2027.89,18,2096.54,178,763.08,1,2,11,415.46,593.51,949.62
+FX111,FIXTURE-1,Fixture record 111,Fixture group E,,,,,,,,25,24576.14,319,6677.27,2,4,3,4674.09,6677.27,10683.63
+FX112,FIXTURE-1,Fixture record 112,Fixture group E,443.22,Fixture basis,2026,38,642.93,1229.4,2089.83,24,2242.12,153,743.49,2,4,0,465.38,664.83,1063.73
+FX113,FIXTURE-1,Fixture record 113,Fixture group E,782.29,Fixture basis,2026,,,,,,,,,3,4,13,821.41,1173.44,1877.5
+FX114,FIXTURE-2,Fixture record 114,Fixture group B,63.47,Fixture basis,2026,,,,,,,,,1,1,11,66.65,95.21,152.34
+FX115,FIXTURE-2,Fixture record 115,Fixture group E,,,,,,,,,,,,4,2,0,,,
+FX116,FIXTURE-2,Fixture record 116,Fixture group B,130.43,Fixture basis,2026,,,,,,,,,3,4,4,136.95,195.65,313.04
+FX117,FIXTURE-1,Fixture record 117,Fixture group E,682.13,Fixture basis,2026,5,1193.59,1640.66,3245.52,39,3907.35,353,1028.98,3,3,0,716.24,1023.2,1637.12
+FX118,FIXTURE-2,Fixture record 118,Fixture group E,,,,,,,,,,,,2,4,6,,,
+FX119,FIXTURE-1,Fixture record 119,Fixture group C,937.51,Fixture basis,2026,13,1397.88,2089.64,4511.42,6,3824.7,135,1495.72,,,1,984.39,1406.27,2250.03
+FX120,FIXTURE-1,Fixture record 120,Fixture group E,59.19,Fixture basis,2026,4,86.66,115.61,177.7,6,332.49,236,125.28,4,2,5,62.15,88.79,142.06
+FX121,FIXTURE-2,Fixture record 121,Fixture group E,39.45,Fixture basis,2026,6,75.62,108.02,188.25,6,163.73,312,92.29,2,2,2,41.43,59.18,94.69
+FX122,FIXTURE-2,Fixture record 122,Fixture group D,,,,20,5104.85,9550.06,17644.28,11,18787.64,289,5409.32,2,1,0,3786.52,5409.32,8654.91
+FX123,FIXTURE-1,Fixture record 123,Fixture group E,39.18,Fixture basis,2026,12,54.04,74.66,150.18,12,244.59,,,3,4,2,41.14,58.77,94.03
+FX124,FIXTURE-1,Fixture record 124,Fixture group E,199.26,Fixture basis,2026,,,,,38,1222.1,209,361.56,4,4,0,209.22,298.89,478.22
+FX125,FIXTURE-1,Fixture record 125,Fixture group D,123.34,Fixture basis,2026,,,,,32,678.03,53,248.23,,,3,129.51,185.01,296.02
+FX126,FIXTURE-1,Fixture record 126,Fixture group B,7807.84,Fixture basis,2026,11,10325.06,16990.15,32707.2,38,42692,,,2,1,0,8198.23,11711.76,18738.82
+FX127,FIXTURE-1,Fixture record 127,Fixture group A,99.54,Fixture basis,2026,,,,,,,,,,,0,104.52,149.31,238.9
+FX128,FIXTURE-1,Fixture record 128,Fixture group C,4271.12,Fixture basis,2026,,,,,22,20676.78,208,5813.31,3,2,9,4484.68,6406.68,10250.69
+FX129,FIXTURE-1,Fixture record 129,Fixture group E,9.81,Fixture basis,2026,4,14.98,27.81,58.52,5,36.11,146,17.29,4,4,2,10.3,14.72,23.55
+FX130,FIXTURE-1,Fixture record 130,Fixture group D,,,,23,39.78,53.41,96.55,14,87.28,69,42.03,3,4,0,29.42,42.03,67.25
+FX131,FIXTURE-2,Fixture record 131,Fixture group B,1831.98,Fixture basis,2026,8,3817.81,5065.51,12035.09,4,11406.11,374,3581.97,2,4,1,1923.58,2747.97,4396.75
+FX132,FIXTURE-2,Fixture record 132,Fixture group B,20.42,Fixture basis,2026,3,26.71,38.22,61.24,24,91.73,302,46.24,3,1,0,21.44,30.63,49.01
+FX133,FIXTURE-2,Fixture record 133,Fixture group D,4047.14,Fixture basis,2026,,,,,,,,,2,2,0,4249.5,6070.71,9713.14
+FX134,FIXTURE-2,Fixture record 134,Fixture group D,1060.57,Fixture basis,2026,,,,,,,,,,,3,1113.6,1590.86,2545.38
+FX135,FIXTURE-1,Fixture record 135,Fixture group A,1524.8,Fixture basis,2026,29,2940.11,4049.64,6421.1,17,8993.19,,,4,1,0,1601.04,2287.2,3659.52
+FX136,FIXTURE-1,Fixture record 136,Fixture group B,597.8,Fixture basis,2026,8,1195.08,1572.63,3533.61,15,3673,333,1150.06,2,2,0,627.69,896.7,1434.72
+FX137,FIXTURE-1,Fixture record 137,Fixture group B,559.67,Fixture basis,2026,,,,,,,,,,,9,587.65,839.5,1343.2
+FX138,FIXTURE-2,Fixture record 138,Fixture group D,18.44,Fixture basis,2026,,,,,,,,,,,2,19.36,27.66,44.26
+FX139,FIXTURE-1,Fixture record 139,Fixture group E,9.67,Fixture basis,2026,30,17.59,23.6,49.57,27,47.42,,,2,2,12,10.16,14.51,23.22
+FX140,FIXTURE-2,Fixture record 140,Fixture group B,7.47,Fixture basis,2026,,,,,,,,,4,4,5,7.85,11.21,17.94
+FX141,FIXTURE-2,Fixture record 141,Fixture group C,55.9,Fixture basis,2026,,,,,,,,,1,4,0,58.69,83.85,134.16
+FX142,FIXTURE-2,Fixture record 142,Fixture group B,1142.81,Fixture basis,2026,,,,,,,,,1,4,0,1199.95,1714.22,2742.75
+FX143,FIXTURE-1,Fixture record 143,Fixture group E,99.01,Fixture basis,2026,10,192.04,284.57,437.54,13,512.22,119,222.93,2,3,1,103.96,148.52,237.63
+FX144,FIXTURE-2,Fixture record 144,Fixture group B,3845.49,Fixture basis,2026,,,,,,,,,4,2,0,4037.77,5768.24,9229.18
+FX145,FIXTURE-1,Fixture record 145,Fixture group B,26.69,Fixture basis,2026,,,,,,,,,1,2,2,28.03,40.04,64.06
+FX146,FIXTURE-2,Fixture record 146,Fixture group B,4154.21,Fixture basis,2026,,,,,,,,,3,2,4,4361.92,6231.32,9970.11
+FX147,FIXTURE-2,Fixture record 147,Fixture group A,36.98,Fixture basis,2026,,,,,,,,,2,2,0,38.83,55.47,88.75
+FX148,FIXTURE-2,Fixture record 148,Fixture group E,3118.94,Fixture basis,2026,,,,,,,,,,,1,3274.89,4678.41,7485.46
+FX149,FIXTURE-2,Fixture record 149,Fixture group A,980.78,Fixture basis,2026,20,1078.61,1766.13,3991.32,12,3888.52,240,1385.92,,,6,1029.82,1471.17,2353.87
+FX150,FIXTURE-2,Fixture record 150,Fixture group A,280.75,Fixture basis,2026,8,395.55,639.6,1536.72,7,1454.14,277,479.97,2,4,0,294.79,421.13,673.81
+FX151,FIXTURE-1,Fixture record 151,Fixture group D,73.05,Fixture basis,2026,,,,,,,,,4,3,0,76.7,109.57,175.31
+FX152,FIXTURE-2,Fixture record 152,Fixture group D,12.3,Fixture basis,2026,,,,,,,,,,,0,12.92,18.45,29.52
+FX153,FIXTURE-1,Fixture record 153,Fixture group B,130.69,Fixture basis,2026,,,,,39,483.62,210,186.88,3,4,1,137.23,196.04,313.66
+FX154,FIXTURE-1,Fixture record 154,Fixture group B,15.41,Fixture basis,2026,,,,,,,,,2,3,10,16.18,23.12,36.99
+FX155,FIXTURE-2,Fixture record 155,Fixture group C,242.74,Fixture basis,2026,21,415.88,635.31,1227.8,22,1093.49,,,3,4,2,254.88,364.11,582.58
+FX156,FIXTURE-2,Fixture record 156,Fixture group C,24.93,Fixture basis,2026,,,,,,,,,2,3,4,26.17,37.39,59.82
+FX157,FIXTURE-1,Fixture record 157,Fixture group C,579.78,Fixture basis,2026,,,,,18,2460.16,309,1235.82,3,4,1,608.77,869.67,1391.47
+FX158,FIXTURE-2,Fixture record 158,Fixture group D,26.35,Fixture basis,2026,26,32.56,51.97,117.57,14,123.54,300,60.92,2,4,0,27.67,39.53,63.25
+FX159,FIXTURE-1,Fixture record 159,Fixture group E,2229.32,Fixture basis,2026,,,,,19,10852.27,221,5067.24,3,3,1,2340.79,3343.98,5350.37
+FX160,FIXTURE-1,Fixture record 160,Fixture group C,5669.69,Fixture basis,2026,,,,,26,20574.63,276,7806.66,,,9,5953.18,8504.54,13607.26
+FX161,FIXTURE-1,Fixture record 161,Fixture group E,2530.5,Fixture basis,2026,,,,,,,,,3,4,0,2657.02,3795.75,6073.2
+FX162,FIXTURE-2,Fixture record 162,Fixture group D,,,,,,,,,,,,,,0,,,
+FX163,FIXTURE-1,Fixture record 163,Fixture group A,100.14,Fixture basis,2026,31,134.15,257.03,626.07,10,561.89,154,223.97,,,3,105.15,150.21,240.34
+FX164,FIXTURE-1,Fixture record 164,Fixture group E,52.12,Fixture basis,2026,,,,,,,,,3,1,0,54.73,78.18,125.09
+FX165,FIXTURE-1,Fixture record 165,Fixture group B,151.64,Fixture basis,2026,,,,,,,,,1,1,2,159.22,227.46,363.94
+FX166,FIXTURE-2,Fixture record 166,Fixture group B,14.18,Fixture basis,2026,12,25.33,35.61,76.16,5,81.67,132,28.93,1,1,0,14.89,21.27,34.03
+FX167,FIXTURE-1,Fixture record 167,Fixture group A,4882.1,Fixture basis,2026,,,,,,,,,1,1,1,5126.2,7323.15,11717.04
+FX168,FIXTURE-1,Fixture record 168,Fixture group B,11.94,Fixture basis,2026,12,22.42,35.57,76.73,21,70.64,117,18.06,1,2,1,12.54,17.91,28.66
+FX169,FIXTURE-1,Fixture record 169,Fixture group D,988.18,Fixture basis,2026,,,,,,,,,2,3,0,1037.59,1482.27,2371.63
+FX170,FIXTURE-1,Fixture record 170,Fixture group D,680.98,Fixture basis,2026,9,1239.37,1794.48,3798.92,9,2973.7,360,970.98,2,2,2,715.03,1021.47,1634.35
+FX171,FIXTURE-2,Fixture record 171,Fixture group E,32.32,Fixture basis,2026,,,,,,,,,2,2,0,33.94,48.48,77.57
+FX172,FIXTURE-1,Fixture record 172,Fixture group D,1105.96,Fixture basis,2026,,,,,,,,,2,1,1,1161.26,1658.94,2654.3
+FX173,FIXTURE-2,Fixture record 173,Fixture group C,198.89,Fixture basis,2026,25,422.47,581.27,1218.19,24,796.27,140,429.51,3,3,13,208.83,298.33,477.33
+FX174,FIXTURE-1,Fixture record 174,Fixture group C,358.12,Fixture basis,2026,,,,,,,,,3,2,4,376.03,537.18,859.49
+FX175,FIXTURE-1,Fixture record 175,Fixture group B,143.24,Fixture basis,2026,25,226.37,370.03,776.96,37,735.81,14,240.68,,,12,150.4,214.86,343.78
+FX176,FIXTURE-2,Fixture record 176,Fixture group B,2390.88,Fixture basis,2026,,,,,,,,,1,2,8,2510.42,3586.32,5738.11
+FX177,FIXTURE-2,Fixture record 177,Fixture group B,7914.95,Fixture basis,2026,8,10439.88,20010.69,46938.99,11,39074.83,180,16373.3,3,2,0,8310.7,11872.43,18995.89
+FX178,FIXTURE-2,Fixture record 178,Fixture group D,50.08,Fixture basis,2026,,,,,15,273.71,,,3,3,3,52.58,75.12,120.19
+FX179,FIXTURE-1,Fixture record 179,Fixture group A,14.65,Fixture basis,2026,16,23.44,43.75,102.58,15,85.78,14,29.15,4,4,4,15.39,21.98,35.17
+FX180,FIXTURE-2,Fixture record 180,Fixture group B,20.29,Fixture basis,2026,19,26.46,37.42,84.63,37,98.07,277,38.73,,,9,21.31,30.44,48.7
+FX181,FIXTURE-1,Fixture record 181,Fixture group B,4954.09,Fixture basis,2026,,,,,,,,,4,1,9,5201.8,7431.14,11889.82
+FX182,FIXTURE-2,Fixture record 182,Fixture group E,5152.82,Fixture basis,2026,,,,,,,,,2,3,0,5410.46,7729.23,12366.77
+FX183,FIXTURE-2,Fixture record 183,Fixture group A,25.94,Fixture basis,2026,25,45.19,76.86,173.62,24,117.31,133,58.63,3,3,4,27.24,38.91,62.26
+FX184,FIXTURE-2,Fixture record 184,Fixture group B,,,,,,,,25,7918.58,134,1997.37,4,4,9,1398.16,1997.37,3195.79
+FX185,FIXTURE-1,Fixture record 185,Fixture group C,,,,,,,,,,,,1,4,0,,,
+FX186,FIXTURE-1,Fixture record 186,Fixture group E,4221.2,Fixture basis,2026,,,,,,,,,4,4,10,4432.26,6331.8,10130.88
+FX187,FIXTURE-2,Fixture record 187,Fixture group C,173.39,Fixture basis,2026,,,,,42,756.05,111,348.4,3,1,0,182.06,260.08,416.13
+FX188,FIXTURE-2,Fixture record 188,Fixture group C,23.97,Fixture basis,2026,,,,,,,,,,,0,25.17,35.96,57.54
+FX189,FIXTURE-1,Fixture record 189,Fixture group C,3820.69,Fixture basis,2026,3,6725.63,9145.39,18499.85,23,19700.42,204,7141.22,4,1,0,4011.73,5731.04,9169.66
+FX190,FIXTURE-1,Fixture record 190,Fixture group D,,,,,,,,,,,,3,1,8,,,
+FX191,FIXTURE-1,Fixture record 191,Fixture group C,8.14,Fixture basis,2026,,,,,,,,,,,3,8.55,12.21,19.54
+FX192,FIXTURE-1,Fixture record 192,Fixture group E,87.76,Fixture basis,2026,34,147.89,238.24,542.81,33,386.63,298,194.2,2,4,1,92.15,131.64,210.62
+FX193,FIXTURE-1,Fixture record 193,Fixture group E,1059.36,Fixture basis,2026,,,,,,,,,,,3,1112.33,1589.04,2542.46
+FX194,FIXTURE-1,Fixture record 194,Fixture group E,577.6,Fixture basis,2026,,,,,,,,,1,4,4,606.48,866.4,1386.24
+FX195,FIXTURE-1,Fixture record 195,Fixture group D,7.57,Fixture basis,2026,,,,,,,,,3,3,7,7.95,11.36,18.18
+FX196,FIXTURE-2,Fixture record 196,Fixture group E,194.25,Fixture basis,2026,13,264.41,452.2,890.79,14,1100.51,168,336.11,4,4,0,203.97,291.38,466.21
+FX197,FIXTURE-2,Fixture record 197,Fixture group C,82.08,Fixture basis,2026,24,114.62,152.85,356.84,34,431.17,,,1,2,0,86.18,123.12,196.99
+FX198,FIXTURE-1,Fixture record 198,Fixture group B,2134.34,Fixture basis,2026,,,,,,,,,,,1,2241.06,3201.51,5122.42
+FX199,FIXTURE-1,Fixture record 199,Fixture group D,281.09,Fixture basis,2026,26,274.07,516.15,810.99,15,1135.31,40,384.88,,,0,295.15,421.64,674.62
+FX200,FIXTURE-1,Fixture record 200,Fixture group B,2315.98,Fixture basis,2026,,,,,,,,,2,1,0,2431.78,3473.97,5558.35
+FX201,FIXTURE-1,Fixture record 201,Fixture group D,874.31,Fixture basis,2026,4,1351.94,2521.34,4406.78,21,3479.57,169,1306.3,1,4,4,918.03,1311.47,2098.35
+FX202,FIXTURE-2,Fixture record 202,Fixture group A,22.46,Fixture basis,2026,13,42.25,68.8,148.21,4,90.61,21,31.73,2,3,2,23.58,33.69,53.9
+FX203,FIXTURE-2,Fixture record 203,Fixture group B,312.04,Fixture basis,2026,26,374.95,708.28,1314.77,13,1539.48,78,707.84,4,4,0,327.64,468.06,748.9
+FX204,FIXTURE-1,Fixture record 204,Fixture group E,131.74,Fixture basis,2026,10,193.51,329.15,793.53,28,717.65,305,253.44,1,2,0,138.33,197.61,316.18
+FX205,FIXTURE-1,Fixture record 205,Fixture group A,16.87,Fixture basis,2026,41,28.63,38.93,84.7,23,99.18,393,23.99,3,2,7,17.72,25.31,40.5
+FX206,FIXTURE-2,Fixture record 206,Fixture group B,1166.08,Fixture basis,2026,11,2185.89,3209.04,6463.91,36,7298.57,108,2577.12,1,3,0,1224.38,1749.12,2798.59
+FX207,FIXTURE-1,Fixture record 207,Fixture group D,387.5,Fixture basis,2026,,,,,,,,,,,0,406.88,581.25,930
+FX208,FIXTURE-2,Fixture record 208,Fixture group A,495.33,Fixture basis,2026,,,,,,,,,3,3,0,520.1,743,1188.8
+FX209,FIXTURE-2,Fixture record 209,Fixture group A,5013.6,Fixture basis,2026,,,,,,,,,1,2,0,5264.28,7520.4,12032.64
+FX210,FIXTURE-2,Fixture record 210,Fixture group A,4453,Fixture basis,2026,9,8612.7,12145.7,23005.14,9,24417.71,116,6874.24,2,1,0,4675.65,6679.5,10687.2
+FX211,FIXTURE-2,Fixture record 211,Fixture group D,627.61,Fixture basis,2026,,,,,,,,,2,4,1,658.99,941.42,1506.27
+FX212,FIXTURE-2,Fixture record 212,Fixture group B,306.6,Fixture basis,2026,,,,,41,1422.47,45,525.63,,,4,321.93,459.9,735.84
+FX213,FIXTURE-1,Fixture record 213,Fixture group D,198.68,Fixture basis,2026,40,270.35,459.62,953.12,41,1160.62,,,2,1,0,208.61,298.02,476.83
+FX214,FIXTURE-2,Fixture record 214,Fixture group B,1362.71,Fixture basis,2026,,,,,,,,,4,1,0,1430.85,2044.07,3270.51
+FX215,FIXTURE-1,Fixture record 215,Fixture group A,,,,,,,,,,,,3,4,0,,,
+FX216,FIXTURE-2,Fixture record 216,Fixture group B,,,,28,16.7,24.86,46.19,16,49.75,,,1,1,2,,,
+FX217,FIXTURE-1,Fixture record 217,Fixture group B,6708.85,Fixture basis,2026,25,10432.35,16804.59,32819.71,16,29576.6,238,13580.66,,,9,7044.3,10063.28,16101.25
+FX218,FIXTURE-1,Fixture record 218,Fixture group A,1313.41,Fixture basis,2026,,,,,,,,,3,1,5,1379.08,1970.12,3152.19
+FX219,FIXTURE-1,Fixture record 219,Fixture group D,103.41,Fixture basis,2026,24,156.31,298.48,617.83,13,399.26,14,183.86,,,7,108.58,155.12,248.19
+FX220,FIXTURE-2,Fixture record 220,Fixture group A,794.13,Fixture basis,2026,,,,,,,,,3,1,2,833.84,1191.2,1905.92
+FX221,FIXTURE-1,Fixture record 221,Fixture group C,2255.21,Fixture basis,2026,26,2640.18,4048.3,6861.72,38,11618.06,,,,,2,2367.97,3382.82,5412.51
+FX222,FIXTURE-2,Fixture record 222,Fixture group B,58.78,Fixture basis,2026,42,84.97,122.31,286.55,31,271.46,358,82.85,2,3,0,61.72,88.17,141.07
+FX223,FIXTURE-2,Fixture record 223,Fixture group E,124.79,Fixture basis,2026,,,,,21,566.71,291,203.91,1,1,0,131.03,187.19,299.5
+FX224,FIXTURE-1,Fixture record 224,Fixture group E,994.08,Fixture basis,2026,24,1897.18,2700.26,4203.21,40,4581.82,250,2207.22,2,2,0,1043.78,1491.12,2385.79
+FX225,FIXTURE-1,Fixture record 225,Fixture group D,30.72,Fixture basis,2026,,,,,,,,,,,3,32.26,46.08,73.73
+FX226,FIXTURE-2,Fixture record 226,Fixture group C,30.89,Fixture basis,2026,7,56.75,94.09,159.7,41,186.51,319,53.5,3,3,0,32.44,46.34,74.14
+FX227,FIXTURE-2,Fixture record 227,Fixture group D,219.29,Fixture basis,2026,3,336.27,501.21,1023.14,33,952.01,394,451.5,4,2,0,230.26,328.94,526.3
+FX228,FIXTURE-1,Fixture record 228,Fixture group C,7459.67,Fixture basis,2026,,,,,,,,,4,3,0,7832.66,11189.51,17903.22
+FX229,FIXTURE-1,Fixture record 229,Fixture group C,2755.37,Fixture basis,2026,35,3705.04,5806.7,12761.78,24,14094.94,27,4996.74,,,5,2893.14,4133.06,6612.9
+FX230,FIXTURE-1,Fixture record 230,Fixture group E,714.27,Fixture basis,2026,,,,,,,,,3,2,0,749.99,1071.41,1714.26
+FX231,FIXTURE-1,Fixture record 231,Fixture group B,81.49,Fixture basis,2026,32,98.11,181.76,279.94,41,478.21,96,114.95,2,4,0,85.56,122.23,195.57
+FX232,FIXTURE-1,Fixture record 232,Fixture group B,2268.9,Fixture basis,2026,12,2767.27,4466.29,9521,5,8246.57,139,4692.35,1,3,1,2382.34,3403.35,5445.36
+FX233,FIXTURE-2,Fixture record 233,Fixture group C,5902.36,Fixture basis,2026,17,7158.05,13126.72,30465.58,3,33099.8,114,13659.25,1,4,9,6197.48,8853.54,14165.66
+FX234,FIXTURE-1,Fixture record 234,Fixture group C,1495.79,Fixture basis,2026,,,,,30,7026.9,150,3399.72,3,1,0,1570.58,2243.69,3589.9
+FX235,FIXTURE-2,Fixture record 235,Fixture group B,416.75,Fixture basis,2026,7,395.34,744.06,1435.39,4,2576.9,356,871.8,2,4,3,437.59,625.13,1000.21
+FX236,FIXTURE-2,Fixture record 236,Fixture group D,388.81,Fixture basis,2026,42,553.04,964.57,2082.35,33,1926.78,155,805.17,4,2,2,408.25,583.22,933.15
+FX237,FIXTURE-2,Fixture record 237,Fixture group A,222.08,Fixture basis,2026,,,,,,,,,2,3,3,233.18,333.12,532.99
+FX238,FIXTURE-1,Fixture record 238,Fixture group B,1223.45,Fixture basis,2026,,,,,,,,,4,1,0,1284.63,1835.18,2936.29
+FX239,FIXTURE-1,Fixture record 239,Fixture group D,1558.05,Fixture basis,2026,21,2117.82,3201.42,5121.03,20,6976.96,356,3675.41,3,1,0,1635.95,2337.07,3739.31
+FX240,FIXTURE-1,Fixture record 240,Fixture group B,8.97,Fixture basis,2026,,,,,,,,,4,1,2,9.42,13.46,21.54
