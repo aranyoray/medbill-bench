@@ -17,9 +17,29 @@ For each code the benchmark records:
 
 Site and API: https://medbill-bench.vercel.app
 
+The counts for the current build (codes, hospitals sampled, coverage of each
+field) are in `data/stats.json` and on the site's overview page.
+
 It is meant for research on medical bill auditing: checking whether a charged
 amount is far from reference prices, whether a line exceeds the units Medicare
 allows, and whether two codes billed together should have been one.
+
+## Sources
+
+Every value comes from one of these public files. `data/sources.json` lists each
+one with its URL, retrieval time and SHA-256 hash.
+
+- Medicare Physician Fee Schedule Relative Value File, RVU26D (CMS)
+- Medicare Clinical Laboratory Fee Schedule, 26CLABQ4 (CMS)
+- Hospital OPPS Addendum A and Addendum B, October 2026 (CMS)
+- HCPCS Level II Alpha-Numeric File, October 2026 (CMS)
+- Medicare NCCI Procedure-to-Procedure edits, practitioner and hospital
+  outpatient tables, 2026 Q4 (CMS)
+- Medicare NCCI Medically Unlikely Edits, practitioner, outpatient hospital and
+  DME tables, 2026 Q4 (CMS)
+- CMS Hospital General Information, used to identify the sampled hospitals
+- Hospital price transparency machine-readable files that hospitals publish
+  under 45 CFR 180.50, one per sampled hospital, listed in `data/hospitals.json`
 
 ## Files
 

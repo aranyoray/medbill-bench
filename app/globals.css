@@ -1082,6 +1082,10 @@ main {
   transform: none;
 }
 
+.tick.crowded {
+  display: none;
+}
+
 .tick.last {
   transform: translateX(-100%);
 }

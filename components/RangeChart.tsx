@@ -7,7 +7,7 @@
 // renders on the server and reflows without measuring.
 
 import { useMemo, useState } from "react";
-import { int, isNum, usd, usdTick } from "@/lib/format";
+import { int, isNum, usd, usdTable, usdTick } from "@/lib/format";
 
 export interface RangeRow {
   key: string;
@@ -94,6 +94,18 @@ export function RangeChart({ rows, reference, title }: Props) {
   // Labels dropped when the plot is narrow. A log axis keeps every second
   // tick counting back from the top one; a linear axis keeps both ends and
   // an exact midpoint.
+  // A log axis can start on a step that sits close to the next decade, such
+  // as $5 beside $10. Working from the right, a label that would land within
+  // 12% of the plot width of the label kept after it is left out; its
+  // gridline stays.
+  const crowded = new Set<number>();
+  let keptAt = 100;
+  for (let i = ticks.length - 2; i >= 0; i--) {
+    const at = pos(ticks[i]);
+    if (keptAt - at < 12) crowded.add(i);
+    else keptAt = at;
+  }
+
   const minorTick = (i: number): boolean => {
     const last = ticks.length - 1;
     if (scale === "log") return (last - i) % 2 === 1;
@@ -124,7 +136,7 @@ export function RangeChart({ rows, reference, title }: Props) {
               className="ref-label"
               style={refPos > 55 ? { right: `${100 - refPos}%`, paddingRight: 6 } : { left: `${refPos}%`, paddingLeft: 6 }}
             >
-              {reference.label} <b>{usd(reference.value)}</b>
+              {reference.label} <b>{usdTable(reference.value)}</b>
             </span>
           </div>
           <span />
@@ -225,7 +237,7 @@ export function RangeChart({ rows, reference, title }: Props) {
               <div className="chart-value">
                 {isNum(r.p50) ? (
                   <>
-                    {usd(r.p50)} <small>{r.kind === "range" ? "typical" : "median"}</small>
+                    {usdTable(r.p50)} <small>{r.kind === "range" ? "typical" : "median"}</small>
                   </>
                 ) : (
                   <small>no median</small>
@@ -242,7 +254,7 @@ export function RangeChart({ rows, reference, title }: Props) {
           {ticks.map((t, i) => (
             <span
               key={t}
-              className={`tick${i === 0 ? " first" : i === ticks.length - 1 ? " last" : ""}${minorTick(i) ? " minor" : ""}`}
+              className={`tick${i === 0 ? " first" : i === ticks.length - 1 ? " last" : ""}${minorTick(i) ? " minor" : ""}${crowded.has(i) ? " crowded" : ""}`}
               style={{ left: `${pos(t)}%` }}
             >
               {usdTick(t)}
