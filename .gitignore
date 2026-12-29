@@ -1,0 +1,19 @@
+.venv/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+
+# site: dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+tsconfig.tsbuildinfo
+.vercel/
+.env*
+
+# site: written by scripts/prepare-data.mjs on every build
+generated/
+public/api/
+public/downloads/
