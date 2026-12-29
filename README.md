@@ -30,6 +30,13 @@ allows, and whether two codes billed together should have been one.
 | `data/sources.json` | Every source file: id, title, publisher, URL, retrieval time (UTC), version or quarter, SHA-256, licence. |
 | `data/hospitals.json` | The sampled hospitals: name, city, state, CCN or NPI, price file URL, retrieval time, rows used. |
 | `data/stats.json` | Counts and coverage. |
+| `data/medicare_rates.csv` | Medicare rates per code from each fee schedule (CLFS, OPPS, PFS) before one is chosen as the reference amount. |
+| `data/mue_values.csv` | MUE value and adjudication indicator per code for practitioner, outpatient hospital and DME supplier claims. |
+| `data/ncci_ptp_pairs.csv.gz` | Every active NCCI procedure-to-procedure pair with modifier indicators and effective dates. |
+| `data/hospital_prices.csv.gz` | One row per hospital file and code: median gross charge, cash price and negotiated rate. The archive a rebuild can start from. |
+| `data/sampling_frame_results.csv` | The hospital sampling frame and what each site returned. |
+| `data/mrf_skips.json` | Hospital price files that were attempted and not used, with the reason. |
+| `data/carereceipt_procedures.ts` | TypeScript drop-in: a typed `PROCEDURES` table for the CareReceipt bill-checking engine. |
 | `METHODOLOGY.md` | How every value is compiled and derived. |
 
 ## Record schema
@@ -47,7 +54,7 @@ source files do not cover the code.
 | `medicare.basis` | string | Which fee schedule or payment rule the amount comes from. |
 | `medicare.source_id` | string | Id of the source file in `sources.json`. |
 | `medicare.year` | number | Payment year of the source file. |
-| `cash_price` | object | Discounted cash prices across the sampled hospital files: `n`, `min`, `p10`, `p50`, `p90`, `max`. |
+| `cash_price` | object | Discounted cash prices across the sampled hospitals, one value per hospital: `n` (hospitals), `min`, `p10`, `p50`, `p90`, `max`. |
 | `gross_charge` | object | Gross (chargemaster) charges, same six fields. |
 | `negotiated` | object | Payer-negotiated rates, same six fields. |
 | `mue.practitioner` | number | Medically Unlikely Edit unit limit, practitioner claims. |
@@ -55,11 +62,11 @@ source files do not cover the code.
 | `mue.dme` | number | MUE unit limit, durable medical equipment supplier claims. |
 | `mue.adjudication_indicator` | string | MUE adjudication indicator. |
 | `mue.source_id` | string | Id of the source file in `sources.json`. |
-| `bundled_into` | array | Codes this code is a component of under the NCCI procedure-to-procedure edits. |
-| `bundles` | array | Codes that are components of this code. |
-| `ptp_pair_count` | number | Number of procedure-to-procedure edit pairs involving the code. |
-| `fair_low`, `fair_typical`, `fair_high` | number | Derived reference range, US dollars. |
-| `fair_basis` | string | The rule used to derive the fair range. |
+| `bundled_into` | array | Codes this code is a component of under the NCCI procedure-to-procedure edits. At most 25 are listed. |
+| `bundles` | array | Codes that are components of this code. At most 25 are listed. |
+| `ptp_pair_count` | number | Number of active procedure-to-procedure edit pairs involving the code. The full pair table is `data/ncci_ptp_pairs.csv.gz`. |
+| `fair_low`, `fair_typical`, `fair_high` | number | Derived reference range, US dollars. Published only when enough hospitals list the code. |
+| `fair_basis` | string | The rule used to derive the fair range, or the reason it is not published. |
 | `provenance` | array | The source files that contributed to the record. |
 
 `METHODOLOGY.md` defines each field precisely.
@@ -78,7 +85,8 @@ from a notebook or a browser. There are no keys and no rate limits.
 | `/api/v1/sources.json` | Source files with hashes |
 | `/api/v1/hospitals.json` | Sampled hospitals |
 | `/api/v1/index.json` | Compact table of headline columns |
-| `/downloads/medbill-bench.ts` | TypeScript drop-in: a typed `PROCEDURES` array and a lookup by code |
+| `/downloads/carereceipt_procedures.ts` | The TypeScript drop-in |
+| `/downloads/[file]` | Each supporting table in `data/`, under its own file name |
 
 ```bash
 curl https://medbill-bench.vercel.app/api/v1/code/99213.json
@@ -96,9 +104,33 @@ flat = pd.read_csv(f"{BASE}/benchmark.csv")
 
 ### The dataset
 
-The dataset is compiled from the files listed in `data/sources.json`. Each entry
-gives the download URL, the retrieval time and the SHA-256 hash of the bytes that
-were used, so a rebuild can confirm it starts from the same input.
+The pipeline is plain Python (3.10 or newer) with three packages.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install requests ijson openpyxl
+
+.venv/bin/python scripts/build.py            # every stage, resuming where it stopped
+.venv/bin/python scripts/build.py cms        # 1. download the CMS reference files
+.venv/bin/python scripts/build.py discover   # 2. read cms-hpt.txt on each sampled hospital site
+.venv/bin/python scripts/build.py mrf        # 3. stream hospital price files into per-hospital extracts
+.venv/bin/python scripts/build.py assemble   # 4. write everything under data/
+```
+
+To reproduce the published numbers exactly, without the network:
+
+```bash
+.venv/bin/python scripts/build.py assemble --from-archive
+```
+
+This rebuilds `data/` from the archived per-hospital medians in
+`data/hospital_prices.csv.gz`. Hospital price files change over time, so a run
+from scratch samples whatever is live on that day. Every stage keeps its
+downloads and extracts under `work/` and skips finished work on the next run;
+delete `work/` to start from zero.
+
+`data/sources.json` gives the download URL, the retrieval time and the SHA-256
+hash of every input file, so a rebuild can confirm it starts from the same bytes.
 `METHODOLOGY.md` describes every step from the raw files to `data/benchmark.json`.
 
 ### The site
@@ -114,7 +146,7 @@ npm run build    # production build
 Both commands first run `scripts/prepare-data.mjs`, which reads `data/` and writes:
 
 - `public/api/v1/` the static JSON API, one file per code
-- `public/downloads/medbill-bench.ts` the TypeScript drop-in
+- `public/downloads/` the TypeScript drop-in and the supporting tables
 - `generated/` lookup files the pages read while rendering
 
 These three folders are build output and are not committed. If
@@ -132,6 +164,7 @@ Layout:
 app/                     pages: overview, browse, code/[code], sources, methodology, download
 components/              navigation, range chart, copy button
 lib/                     data readers, formatting, markdown
+scripts/build.py         the dataset pipeline (with common.py, discover.py, mrf.py)
 scripts/prepare-data.mjs data/ to public/api and generated/
 scripts/make-fixtures.mjs placeholder records for development
 site.config.ts           name, URLs, citation and licence text

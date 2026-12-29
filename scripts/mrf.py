@@ -40,12 +40,13 @@ import requests
 
 from common import EXTRACTS, TMP, UA, WORK, read_json, utc_now, write_json
 
-MAX_FILE_BYTES = 350 * 1024 * 1024       # skip any MRF larger than this as served
+MAX_FILE_BYTES = 150 * 1024 * 1024       # skip any MRF larger than this as served
 TOTAL_BYTE_BUDGET = 22 * 1024 ** 3       # stop sampling before 25 GB of downloads
 TARGET_HOSPITALS = 150                   # stop once this many files parse
 MAX_PER_DOMAIN = 2                       # at most two locations per health system site
 PARSE_TIMEOUT_S = 1500
-WORKERS = 5
+DOWNLOAD_TIMEOUT_S = 600                 # give up on a file that is still downloading after this
+WORKERS = 16
 
 STATUS_DIR = WORK / "mrf_status"
 DISCOVERY = WORK / "discovery.json"
@@ -231,8 +232,15 @@ def parse_csv(text_stream, acc: Acc) -> dict:
     return meta
 
 
+def skip_bom(bin_stream):
+    """Position a binary stream after a UTF-8 byte order mark, if it has one."""
+    if bin_stream.read(3) != b"\xef\xbb\xbf":
+        bin_stream.seek(0)
+    return bin_stream
+
+
 def parse_json(bin_stream, acc: Acc) -> dict:
-    for item in ijson.items(bin_stream, "standard_charge_information.item", use_float=True):
+    for item in ijson.items(skip_bom(bin_stream), "standard_charge_information.item", use_float=True):
         acc.rows_read += 1
         if not isinstance(item, dict) or item.get("drug_information"):
             continue
@@ -394,10 +402,14 @@ def download(url: str, dest: Path) -> dict:
         if cl and cl.isdigit() and int(cl) > MAX_FILE_BYTES:
             info["declared_bytes"] = int(cl)
             raise Skip(f"file too large: {int(cl) / 1e6:.0f} MB declared, limit {MAX_FILE_BYTES / 1e6:.0f} MB")
+        t0 = time.time()
         with open(dest, "wb") as f:
-            for chunk in r.raw.stream(1 << 20, decode_content=False):
+            for chunk in r.raw.stream(1 << 18, decode_content=False):
                 if not chunk:
                     continue
+                if time.time() - t0 > DOWNLOAD_TIMEOUT_S:
+                    info["bytes"] += len(chunk)
+                    raise Skip(f"download too slow: not finished after {DOWNLOAD_TIMEOUT_S} s")
                 info["bytes"] += len(chunk)
                 if info["bytes"] > MAX_FILE_BYTES:
                     raise Skip(f"file too large: passed {MAX_FILE_BYTES / 1e6:.0f} MB while streaming")

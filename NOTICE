@@ -1,0 +1,28 @@
+medbill-bench
+An open benchmark of US medical procedure prices and coding edits.
+
+Licence: CC0 1.0 Universal for the compiled facts, the scripts and the
+documentation. See LICENSE for the legal text and DATA-LICENSE.md for the
+full statement of third-party rights.
+
+CPT(R) is a registered trademark of the American Medical Association.
+CPT codes, descriptions and other data are copyright American Medical
+Association. All rights reserved.
+
+This dataset includes CPT code numbers as identifiers only. It includes
+no CPT descriptors of any kind (long, short or consumer friendly). Users
+who need CPT descriptors must license them from the American Medical
+Association. The AMA has not reviewed or endorsed this dataset.
+
+Dental codes (D codes) are part of CDT, copyright American Dental
+Association. No CDT descriptors are included.
+
+HCPCS Level II codes and short descriptions are maintained by the Centers
+for Medicare & Medicaid Services and are in the public domain.
+
+Source files from the Centers for Medicare & Medicaid Services are works
+of the US Government (17 U.S.C. 105). Hospital standard charge files are
+published by each hospital under 45 CFR 180.50. Every source file is
+listed with its URL, retrieval time and SHA-256 in data/sources.json.
+
+Nothing here is medical, billing or legal advice.

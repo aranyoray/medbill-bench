@@ -1,0 +1,338 @@
+[
+ {
+  "site": "alaskaregional.com",
+  "listed_name": "ALASKA REGIONAL HOSPITAL",
+  "mrf_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/61-1000033_ALASKA-REGIONAL-HOSPITAL_standardcharges.json?si=dpx-pt-json-access-policy&spr=https&sv=2026-02-06&sr=c&sig=ks%2BgfAjyEHlZmeP2PYJ%2f9NpMuCoRStjTb2bhIy9Y6LM%3D",
+  "retrieved_utc": "2026-12-29T14:27:36Z",
+  "bytes_read": 0,
+  "reason": "file too large: 237 MB declared, limit 157 MB"
+ },
+ {
+  "site": "atlantichealth.org",
+  "listed_name": "Overlook Medical Center",
+  "mrf_url": "https://www.atlantichealth.org/content/dam/ahs/insurance/price-transparency/52-1958352_overlook-medical-center_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:31:01Z",
+  "bytes_read": 0,
+  "reason": "file too large: 860 MB declared, limit 157 MB"
+ },
+ {
+  "site": "baptist-health.com",
+  "listed_name": "Baptist Health Medical Center-Little Rock",
+  "mrf_url": "https://app-bhns01saas32d4fp001.cms.optimizely.com/globalassets/documents/hospital-charges/710236856_bhmc-lr_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:38Z",
+  "bytes_read": 7294408,
+  "reason": "no usable CPT or HCPCS priced rows after filters"
+ },
+ {
+  "site": "baptisthealth.net",
+  "listed_name": "Baptist Hospital",
+  "mrf_url": "https://baptisthealth.net/-/media/Documents/Patient-Resources/Patient-Pricing/Apr-2026/590910342_baptist-hospital-of-miami_standardcharges.zip",
+  "retrieved_utc": "2026-12-29T14:28:06Z",
+  "bytes_read": 2097152,
+  "reason": "unexpected error: ProtocolError: (\"Connection broken: ConnectionResetError(54, 'Connection reset by peer')\", ConnectionResetError(54, 'Connection reset b"
+ },
+ {
+  "site": "bayhealth.org",
+  "listed_name": "Bayhealth Medical Center Kent Campus",
+  "mrf_url": "https://www.bayhealth.org/-/media/files/patients-and-visitors/billing-financial-aid/price-transparency/2026/510064318bayhealthmedicalcenterkentcampusstandardcharges.json",
+  "retrieved_utc": "2026-12-29T14:27:44Z",
+  "bytes_read": 29438161,
+  "reason": "malformed file: IncompleteJSONError: lexical error: invalid char in json text. ﻿{\"hospital_name\":\"Bayhealth"
+ },
+ {
+  "site": "cheyenneregional.org",
+  "listed_name": "Cheyenne Regional Medical Center",
+  "mrf_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10177/836000194_memorial-hospital-of-laramie-county_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:38Z",
+  "bytes_read": 0,
+  "reason": "file too large: 276 MB declared, limit 157 MB"
+ },
+ {
+  "site": "denverhealth.org",
+  "listed_name": "Denver Health Medical Center",
+  "mrf_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7840/841343242_denver-health-and-hospital-authority_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:36Z",
+  "bytes_read": 0,
+  "reason": "file too large: 201 MB declared, limit 157 MB"
+ },
+ {
+  "site": "eskenazihealth.edu",
+  "listed_name": "Eskenazi Health",
+  "mrf_url": "https://www.eskenazihealth.edu/356005697_eskenazihealth_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:22:26Z",
+  "bytes_read": 1721580,
+  "reason": "unexpected error: ProtocolError: ('Connection broken: IncompleteRead(1721580 bytes read, 22064026 more expected)', IncompleteRead(1721580 bytes read, 220"
+ },
+ {
+  "site": "foundationhealth.org",
+  "listed_name": "FAIRBANKS MEMORIAL HOSPITAL",
+  "mrf_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbFMHFAIRBANKSAK&type=CDMWithoutLabel&fileType=CSV",
+  "retrieved_utc": "2026-12-29T14:27:38Z",
+  "bytes_read": 0,
+  "reason": "HTTP 403"
+ },
+ {
+  "site": "franciscanhealth.org",
+  "listed_name": "Franciscan Health Carmel",
+  "mrf_url": "https://images.franciscanhealth.org/pdfs/enterprise/price_transparency/350913537_franciscan-health-carmel_standardcharges.zip",
+  "retrieved_utc": "2026-12-29T14:28:48Z",
+  "bytes_read": 0,
+  "reason": "download failed: ConnectTimeout"
+ },
+ {
+  "site": "hackensackmeridianhealth.org",
+  "listed_name": "Bayshore Medical Center",
+  "mrf_url": "https://www.hackensackmeridianhealth.org/-/media/Project/HMH/HMH/Public/Files/CDM/20270101/Bayshore Medical Center/221487576-1760994412_hmh-hospitals-corporation_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:26:01Z",
+  "bytes_read": 0,
+  "reason": "file too large: 2695 MB declared, limit 262 MB"
+ },
+ {
+  "site": "hawaiipacifichealth.org",
+  "listed_name": null,
+  "mrf_url": "https://hph.pt.panaceainc.com/MRFDownload/hph/kapiolani/990177350_Kapiolani-Medical-Center-for-Women-and-Children_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:28:21Z",
+  "bytes_read": 0,
+  "reason": "file too large: 277 MB declared, limit 157 MB"
+ },
+ {
+  "site": "healthcare.utah.edu",
+  "listed_name": "University of Utah Hospital",
+  "mrf_url": "https://md.utah.edu/pricing/876000525_UNIVERSITY-OF-UTAH-HOSPITAL-AND-CLINICS_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:14Z",
+  "bytes_read": 0,
+  "reason": "file too large: 33724 MB declared, limit 262 MB"
+ },
+ {
+  "site": "healthonecares.com",
+  "listed_name": "HCA HealthONE AURORA",
+  "mrf_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/84-1321373_HCA-HEALTHONE-AURORA_standardcharges.json?si=dpx-pt-json-access-policy&spr=https&sv=2026-02-06&sr=c&sig=ks%2BgfAjyEHlZmeP2PYJ%2f9NpMuCoRStjTb2bhIy9Y6LM%3D",
+  "retrieved_utc": "2026-12-29T14:27:42Z",
+  "bytes_read": 0,
+  "reason": "file too large: 515 MB declared, limit 157 MB"
+ },
+ {
+  "site": "henryford.com",
+  "listed_name": "Henry Ford Hospital",
+  "mrf_url": "https://www.henryford.com/-/media/files/henry-ford/patients-visitors/price-transparency-06-26/381357020-1134144801_henry-ford-health-system_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:29:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 1298 MB declared, limit 157 MB"
+ },
+ {
+  "site": "kansashealthsystem.com",
+  "listed_name": "University of Kansas Hospital",
+  "mrf_url": "https://ukhspricetransparency.blob.core.windows.net/ukhs-price-transparency/48-1201402_TheUniversityOfKansasHealthSystemKansasCityCampus_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:22:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 25792 MB declared, limit 262 MB"
+ },
+ {
+  "site": "massgeneralbrigham.org",
+  "listed_name": "Brigham and Women’s Faulkner Hospital",
+  "mrf_url": "https://www.massgeneralbrigham.org/price-transparency/042768256_Brigham-and-Womens-Faulkner-Hospital_StandardCharges.zip",
+  "retrieved_utc": "2026-12-29T14:22:28Z",
+  "bytes_read": 997328,
+  "reason": "no CMS template header row (description, code|1) in the first 16 rows"
+ },
+ {
+  "site": "monument.health",
+  "listed_name": "Monument Health Rapid City Hospital Inc - Monument Health Rapid City Hospital",
+  "mrf_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbRapidCitySD&type=CDMWithoutLabel&fileType=CSV",
+  "retrieved_utc": "2026-12-29T14:27:02Z",
+  "bytes_read": 0,
+  "reason": "HTTP 403"
+ },
+ {
+  "site": "nebraskamed.com",
+  "listed_name": "Nebraska Medical Center",
+  "mrf_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbTNMCOMAHANE&type=CDMWithoutLabel&fileType=CSV",
+  "retrieved_utc": "2026-12-29T14:25:37Z",
+  "bytes_read": 0,
+  "reason": "HTTP 403"
+ },
+ {
+  "site": "nm.org",
+  "listed_name": "Northwestern Memorial Hospital",
+  "mrf_url": "https://www.nm.org/site_data/370960170_northwestern-memorial-hospital_standardcharges.json",
+  "retrieved_utc": "2026-12-29T14:22:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 5020 MB declared, limit 262 MB"
+ },
+ {
+  "site": "nyulangone.org",
+  "listed_name": "NYU Langone Tisch Hospital",
+  "mrf_url": "https://standard-charges-prod.s3.amazonaws.com/pricing_files/133971298-1801992631_nyu-langone-tisch_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:26:06Z",
+  "bytes_read": 0,
+  "reason": "file too large: 482 MB declared, limit 262 MB"
+ },
+ {
+  "site": "ochsner.org",
+  "listed_name": "Ochsner Medical Center - (This file encompasses multiple facilities, including OMC - Jeff Hwy, OMC - Baptist, OMC - Clearview, Ochsner Hospital for Orthopedics & Sports Medicine, and OMC - West Bank Campus)",
+  "mrf_url": "https://ochsner-craft.s3.amazonaws.com/core/720502505_ochsner-clinic-foundation_standardcharges.csv.csv",
+  "retrieved_utc": "2026-12-29T14:22:28Z",
+  "bytes_read": 0,
+  "reason": "file too large: 1323 MB declared, limit 262 MB"
+ },
+ {
+  "site": "pennmedicine.org",
+  "listed_name": "The Hospital of the University of Pennsylvania",
+  "mrf_url": "https://tupa-q-001.sitecorecontenthub.cloud/api/public/content/231352685_the-trustees-of-the-university-of-pennsylvania-dba-the-hospital-of-the-univer_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:26:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 1202 MB declared, limit 262 MB"
+ },
+ {
+  "site": "phs.org",
+  "listed_name": "Presbyterian Hospital",
+  "mrf_url": "https://onbaseext.phs.org/PEL/DisplayDocument?ContentID=PEL_00954557",
+  "retrieved_utc": "2026-12-29T14:31:03Z",
+  "bytes_read": 0,
+  "reason": "download failed: ConnectTimeout"
+ },
+ {
+  "site": "providence.org",
+  "listed_name": "Providence Alaska Medical Center",
+  "mrf_url": "https://pricetransparency.providence.org/alaska/live/920016429_providence-alaska-medical-center_standardcharges.json",
+  "retrieved_utc": "2026-12-29T14:32:05Z",
+  "bytes_read": 0,
+  "reason": "file too large: 185 MB declared, limit 157 MB"
+ },
+ {
+  "site": "renown.org",
+  "listed_name": "Renown Rehab Hospital",
+  "mrf_url": "https://renown.pt.panaceainc.com/MRFDownload/renown/rehabilitation-hospital",
+  "retrieved_utc": "2026-12-29T14:31:07Z",
+  "bytes_read": 0,
+  "reason": "file too large: 162 MB declared, limit 157 MB"
+ },
+ {
+  "site": "saintalphonsus.org",
+  "listed_name": "Saint Alphonsus Regional Medical Center",
+  "mrf_url": "https://hpt.trinity-health.org/820200895_saint-alphonsus-regional-medical-center-boise_standardcharges.zip",
+  "retrieved_utc": "2026-12-29T14:28:29Z",
+  "bytes_read": 0,
+  "reason": "file too large: 283 MB declared, limit 157 MB"
+ },
+ {
+  "site": "saintfrancis.com",
+  "listed_name": "Saint Francis Hospital",
+  "mrf_url": "https://saintfrancis.com/finance/sfh-cms-hpt",
+  "retrieved_utc": "2026-12-29T14:26:09Z",
+  "bytes_read": 34889316,
+  "reason": "malformed file: IncompleteJSONError: lexical error: invalid char in json text. ﻿{\"hospital_name\":\"Saint Fran"
+ },
+ {
+  "site": "stlukesonline.org",
+  "listed_name": "St. Luke's Boise Standard Charges",
+  "mrf_url": "https://assets.slhs.org/download/assets/820161600_St-Lukes-Regional-Medical-Center-LTD_standardcharges.csv/58d75b022a1e11f1b53a0a82e5b91713",
+  "retrieved_utc": "2026-12-29T14:22:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 481 MB declared, limit 262 MB"
+ },
+ {
+  "site": "uchicagomedicine.org",
+  "listed_name": "University of Chicago Medical Center",
+  "mrf_url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/files/pricing-transparency/2026/363488183_the-university-of-chicago-medical-center_standardcharges.json",
+  "retrieved_utc": "2026-12-29T14:28:31Z",
+  "bytes_read": 42386565,
+  "reason": "malformed file: IncompleteJSONError: lexical error: invalid char in json text. ﻿{\"hospital_name\":\"The Univer"
+ },
+ {
+  "site": "uclahealth.org",
+  "listed_name": "Ronald Reagan UCLA Medical Center",
+  "mrf_url": "https://www.uclahealth.org/sites/default/files/cms-hpt/956006143_ronald-reagan-ucla-medical-center_standardcharges.json",
+  "retrieved_utc": "2026-12-29T14:18:34Z",
+  "bytes_read": 366950776,
+  "reason": "file too large: passed 367 MB while streaming"
+ },
+ {
+  "site": "ucsfhealth.org",
+  "listed_name": "UCSF Parnassus",
+  "mrf_url": "https://app.box.com/index.php?rm=box_download_shared_file&shared_name=ldckxfm5nm9wah74gqi7fdhe6mrtpg5e&file_id=f_1959275070690",
+  "retrieved_utc": "2026-12-29T14:27:39Z",
+  "bytes_read": 90990822,
+  "reason": "malformed file: IncompleteJSONError: lexical error: invalid char in json text. ﻿{\"hospital_name\":\"Ucsf Medic"
+ },
+ {
+  "site": "uhhospitals.org",
+  "listed_name": "University Hospitals Ahuja Medical Center",
+  "mrf_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7890/264827222-1609189604_university-hospitals-health-system_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:26:07Z",
+  "bytes_read": 0,
+  "reason": "file too large: 3552 MB declared, limit 262 MB"
+ },
+ {
+  "site": "uihc.org",
+  "listed_name": "UNIVERSITY OF IOWA HEALTH CARE MEDICAL CENTER",
+  "mrf_url": "https://www.healthcare.uiowa.edu/marcom/uihc/billing/426004813-1376544320_state-university-of-iowa_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:22:26Z",
+  "bytes_read": 0,
+  "reason": "file too large: 1597 MB declared, limit 262 MB"
+ },
+ {
+  "site": "umcsn.com",
+  "listed_name": "University Medical Center of Southern Nevada",
+  "mrf_url": "https://mrfs.hyvehealthcare.com/UMCSouthernNevada/886000436_university-medical-center-of-southern-nevada_standardcharges.json",
+  "retrieved_utc": "2026-12-29T14:26:04Z",
+  "bytes_read": 0,
+  "reason": "file too large: 2557 MB declared, limit 262 MB"
+ },
+ {
+  "site": "unchealth.org",
+  "listed_name": "Appalachian Regional Behavioral Healthcare",
+  "mrf_url": "https://rca.elevatepfs.com/ptapp/#5eebc2921c494f962f03b1cdb4ba9634ff4c6d8c9d4cd1c83da7daf68addcb6d",
+  "retrieved_utc": "2026-12-29T14:30:33Z",
+  "bytes_read": 37923,
+  "reason": "URL returned an HTML page, not a machine-readable file"
+ },
+ {
+  "site": "unitypoint.org",
+  "listed_name": "UnityPoint Health - Allen Hospital",
+  "mrf_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7942/420698265_allen-memorial-hospital-corporation_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:28:24Z",
+  "bytes_read": 0,
+  "reason": "file too large: 170 MB declared, limit 157 MB"
+ },
+ {
+  "site": "unmhealth.org",
+  "listed_name": "University of New Mexico Hospital",
+  "mrf_url": "https://unmhealth.org/patients-visitors/_files/856003005_university-of-new-mexico-hospital_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:26:03Z",
+  "bytes_read": 0,
+  "reason": "file too large: 480 MB declared, limit 262 MB"
+ },
+ {
+  "site": "utswmed.org",
+  "listed_name": "William P Clements Jr University Hospital",
+  "mrf_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10906/753175630_the-university-of-texas-southwestern-medical-center-at-dallas_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:12Z",
+  "bytes_read": 0,
+  "reason": "file too large: 1484 MB declared, limit 262 MB"
+ },
+ {
+  "site": "uwhealth.org",
+  "listed_name": "University Hospital",
+  "mrf_url": "https://bynder.uwhealth.org/m/35d806d784d4cdbd/original/391835630_University-of-Wisconsin-Hospital-and-Clinics-Authority_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:36Z",
+  "bytes_read": 0,
+  "reason": "file too large: 166 MB declared, limit 157 MB"
+ },
+ {
+  "site": "vumc.org",
+  "listed_name": "Vanderbilt University Medical Center",
+  "mrf_url": "https://finance.vumc.org/assets/pub/pt/352528741_vanderbilt-university-medical-center_standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:36Z",
+  "bytes_read": 0,
+  "reason": "file too large: 203 MB declared, limit 157 MB"
+ },
+ {
+  "site": "wvumedicine.org",
+  "listed_name": "West Virginia University Hospitals",
+  "mrf_url": "https://wvumedicine.org/wp-content/uploads/2026/10/550643304_West-Virginia-University-Hospitals-Inc._standardcharges.csv",
+  "retrieved_utc": "2026-12-29T14:27:37Z",
+  "bytes_read": 0,
+  "reason": "file too large: 253 MB declared, limit 157 MB"
+ }
+]
