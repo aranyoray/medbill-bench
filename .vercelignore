@@ -1,0 +1,13 @@
+# Uploaded to Vercel: the site source plus data/ and fixtures/.
+# Everything below is local tooling, raw downloads or build output.
+.venv
+work
+__pycache__
+*.pyc
+.next
+node_modules
+generated
+public/api
+public/downloads
+tsconfig.tsbuildinfo
+.DS_Store

@@ -14,7 +14,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const ROOT = process.cwd();
-const DATA = path.join(ROOT, "data");
+const DATA = process.env.MEDBILL_DATA_DIR ? path.resolve(process.env.MEDBILL_DATA_DIR) : path.join(ROOT, "data");
 const FIXTURES = path.join(ROOT, "fixtures");
 const API = path.join(ROOT, "public", "api", "v1");
 const DOWNLOADS = path.join(ROOT, "public", "downloads");

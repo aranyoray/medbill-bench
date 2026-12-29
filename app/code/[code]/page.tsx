@@ -55,15 +55,19 @@ function RelatedList({ entries, names }: { entries: Related[]; names: Record<str
       </li>
     );
   };
+  // Long lists open on request, and very long ones stop at 500 on the page;
+  // the JSON record always carries the complete list.
   const first = entries.slice(0, 30);
-  const rest = entries.slice(30);
+  const rest = entries.slice(30, 500);
+  const beyond = entries.length - 500;
   return (
     <>
       <ul className="rel-list">{first.map(item)}</ul>
       {rest.length > 0 && (
         <details className="more">
-          <summary>Show the other {int(rest.length)}</summary>
+          <summary>Show {int(rest.length)} more</summary>
           <ul className="rel-list">{rest.map((e, i) => item(e, i + 30))}</ul>
+          {beyond > 0 && <p className="note">The remaining {int(beyond)} are in the JSON record linked at the foot of this page.</p>}
         </details>
       )}
     </>
@@ -277,7 +281,7 @@ export default async function CodePage({ params }: Params) {
               </div>
               <div className="field">
                 <dt>Adjudication indicator</dt>
-                <dd>{mue.adjudication_indicator ?? <None />}</dd>
+                <dd className={String(mue.adjudication_indicator ?? "").length > 3 ? "text" : undefined}>{mue.adjudication_indicator ?? <None />}</dd>
               </div>
               <div className="field wide">
                 <dt>Source file</dt>

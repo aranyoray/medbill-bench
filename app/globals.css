@@ -1188,6 +1188,7 @@ main {
   display: grid;
   grid-template-columns: var(--cols);
   column-gap: 12px;
+  padding-right: 8px;
   background: var(--paper);
   border-bottom: 1px solid var(--ink);
 }
@@ -1255,6 +1256,7 @@ main {
   column-gap: 12px;
   align-items: center;
   height: 36px;
+  padding-right: 8px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1323,10 +1325,6 @@ main {
   text-overflow: clip;
 }
 
-.grid-row > :last-child,
-.grid-head > :last-child button {
-  padding-right: 8px;
-}
 
 .grid-row .m-label {
   display: none;
