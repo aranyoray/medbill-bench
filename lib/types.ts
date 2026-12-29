@@ -58,6 +58,13 @@ export interface Source {
   sha256?: string | null;
   licence?: string | null;
   license?: string | null;
+  landing_page?: string | null;
+  file_name?: string | null;
+  bytes?: number | string | null;
+  // A file that belongs to a group names it here; the group entry lists its members.
+  group?: string | null;
+  members?: string[] | null;
+  sha256_note?: string | null;
 }
 
 export interface Hospital {
@@ -69,6 +76,14 @@ export interface Hospital {
   mrf_url?: string | null;
   retrieved_utc?: string | null;
   rows_used?: number | null;
+  source_id?: string | null;
+  sha256?: string | null;
+  bytes?: number | null;
+  listed_name?: string | null;
+  mrf_last_updated_on?: string | null;
+  codes_with_prices?: number | null;
+  hospital_type?: string | null;
+  ownership?: string | null;
 }
 
 // One row of /api/v1/index.json, in column order.
@@ -116,6 +131,7 @@ export interface Meta {
   prerender: string[];
   notice: string | null;
   noticeFrom: string | null;
-  files: { json: FileInfo; csv: FileInfo; ts: FileInfo; index: FileInfo };
+  files: { json: FileInfo; csv: FileInfo; ts: FileInfo & { name: string; shipped: boolean }; index: FileInfo };
+  extras: (FileInfo & { name: string })[];
   firstRows: IndexRow[];
 }

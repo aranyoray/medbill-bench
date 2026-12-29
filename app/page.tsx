@@ -14,13 +14,15 @@ function flattenStats(stats: Record<string, unknown>): { label: string; value: s
     if (typeof v === "boolean") return v ? "yes" : "no";
     return null;
   };
+  const list = (v: unknown): string | null =>
+    Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === "string" || typeof x === "number") ? v.join(", ") : null;
   for (const [key, value] of Object.entries(stats)) {
-    const direct = show(value);
+    const direct = show(value) ?? list(value);
     if (direct !== null) {
       rows.push({ label: humanKey(key), value: direct });
     } else if (value && typeof value === "object" && !Array.isArray(value)) {
       for (const [k2, v2] of Object.entries(value as Record<string, unknown>)) {
-        const inner = show(v2);
+        const inner = show(v2) ?? list(v2);
         if (inner !== null) rows.push({ label: `${humanKey(key)}: ${humanKey(k2).toLowerCase()}`, value: inner });
       }
     }
@@ -37,16 +39,38 @@ export default function Home() {
   const exampleSlug = specimen?.slug ?? "99213";
   const statRows = flattenStats(stats);
 
-  const figures: { value: string; label: string; share?: string }[] = [
-    { value: int(c.codes) ?? "0", label: "billing codes" },
-    { value: int(c.with_medicare_amount) ?? "0", label: "with a Medicare reference amount", share: percent(c.with_medicare_amount, c.codes) },
-    { value: int(c.with_any_hospital_price) ?? "0", label: "with hospital price data", share: percent(c.with_any_hospital_price, c.codes) },
-    { value: int(c.with_mue) ?? "0", label: "with an MUE unit limit", share: percent(c.with_mue, c.codes) },
-    { value: int(c.with_ncci_relationship) ?? "0", label: "with NCCI bundling relationships", share: percent(c.with_ncci_relationship, c.codes) },
-    { value: int(c.with_fair_range) ?? "0", label: "with a derived fair range", share: percent(c.with_fair_range, c.codes) },
-    { value: int(meta.hospitalsCount) ?? "0", label: "hospital price files sampled" },
-    { value: int(meta.sourcesCount) ?? "0", label: "source files, each with a retrieval date and SHA-256 hash" },
+  // Headline numbers come from stats.json. Where a key is absent, the same
+  // count taken from the records at build time stands in.
+  const st = (key: string): number | null => (isNum(stats[key]) ? (stats[key] as number) : null);
+  const total = st("codes_total") ?? c.codes;
+  const share = (n: number) => `${percent(n, total)} of codes`;
+  const cpt = st("codes_cpt");
+  const hcpcs = st("codes_hcpcs_level2");
+  const withMedicare = st("codes_with_medicare_amount") ?? c.with_medicare_amount;
+  const withPrices = st("codes_with_any_price_data") ?? c.with_any_hospital_price;
+  const withMue = st("codes_with_mue") ?? c.with_mue;
+  const withPtp = st("codes_with_ptp_pairs") ?? c.with_ncci_relationship;
+  const withFair = st("codes_with_fair_range") ?? c.with_fair_range;
+  const pairs = st("ptp_active_pairs");
+  const hospitalCount = st("hospitals") ?? meta.hospitalsCount;
+  const states = st("hospital_states");
+  const minHospitals = st("min_hospitals_for_fair_range");
+  const figures: { value: string; label: string; sub?: string }[] = [
+    { value: int(total) ?? "0", label: "billing codes", sub: cpt !== null && hcpcs !== null ? `${int(cpt)} CPT, ${int(hcpcs)} HCPCS Level II` : undefined },
+    { value: int(withMedicare) ?? "0", label: "with a Medicare reference amount", sub: share(withMedicare) },
+    { value: int(withPrices) ?? "0", label: "with hospital price data", sub: share(withPrices) },
+    { value: int(withMue) ?? "0", label: "with an MUE unit limit", sub: share(withMue) },
+    { value: int(withPtp) ?? "0", label: "in at least one NCCI edit pair", sub: share(withPtp) },
+    ...(pairs !== null ? [{ value: int(pairs) ?? "0", label: "active NCCI code pairs" }] : []),
+    { value: int(hospitalCount) ?? "0", label: "hospital price files sampled", sub: states !== null ? `across ${int(states)} states` : undefined },
+    {
+      value: int(withFair) ?? "0",
+      label: "with a published fair range",
+      sub: minHospitals !== null ? `needs ${int(minHospitals)} or more hospitals` : share(withFair),
+    },
   ];
+  const topSources = sources.filter((x) => !x.group);
+  const isHttp = (url: string | null | undefined): url is string => !!url && /^https?:\/\//.test(url);
 
   const bibtex = `@misc{${site.citationKey},
   title        = {${site.citationTitle}},
@@ -127,10 +151,8 @@ console.log(record.medicare, record.negotiated);`;
             {figures.map((f) => (
               <div className="figure" key={f.label}>
                 <div className="figure-value">{f.value}</div>
-                <div className="figure-label">
-                  {f.label}
-                  {f.share && <span className="figure-share"> ({f.share} of codes)</span>}
-                </div>
+                <div className="figure-label">{f.label}</div>
+                {f.sub && <div className="figure-share">{f.sub}</div>}
               </div>
             ))}
           </div>
@@ -139,7 +161,7 @@ console.log(record.medicare, record.negotiated);`;
               {isoDate(meta.retrievedFirst) === isoDate(meta.retrievedLast)
                 ? `Source files retrieved on ${isoDate(meta.retrievedFirst)}.`
                 : `Source files retrieved between ${isoDate(meta.retrievedFirst)} and ${isoDate(meta.retrievedLast)}.`}{" "}
-              The counts above are taken from the records in this build.
+              The figures are read from <a href="/api/v1/stats.json">stats.json</a>.
             </p>
           )}
           {statRows.length > 0 && (
@@ -177,13 +199,15 @@ console.log(record.medicare, record.negotiated);`;
             The dataset is a compilation, not a survey. These are the public files it is built from. The{" "}
             <Link href="/sources">Sources page</Link> lists the retrieval date and SHA-256 hash of each one.
           </p>
-          {sources.length > 0 ? (
+          {topSources.length > 0 ? (
             <ul className="source-list">
-              {sources.map((s) => (
+              {topSources.map((s) => (
                 <li key={s.id}>
                   <span>
-                    {s.url ? <a href={s.url}>{s.title ?? s.id}</a> : (s.title ?? s.id)}
-                    {s.publisher && <span className="who"> {s.publisher}</span>}
+                    {isHttp(s.url) ? <a href={s.url}>{s.title ?? s.id}</a> : <Link href="/sources#hospitals">{s.title ?? s.id}</Link>}
+                    <span className="who block">
+                      {[s.publisher, (s.members?.length ?? 0) > 0 ? `${int(s.members?.length)} files` : null].filter(Boolean).join(", ")}
+                    </span>
                   </span>
                   <span className="ver num">{s.version_or_quarter}</span>
                 </li>
@@ -204,8 +228,8 @@ console.log(record.medicare, record.negotiated);`;
             codes billed together when one is a component of the other.
           </p>
           <p className="prose-line">
-            Hospital prices come from a sample of hospital files, listed on the Sources page. They describe that sample and are not
-            national estimates. The fair range is a derived reference, explained in the{" "}
+            Hospital prices come from a sample of {int(hospitalCount)} hospital files, listed on the{" "}
+            <Link href="/sources#hospitals">Sources page</Link>. They describe that sample and are not national estimates. The fair range is a derived reference, explained in the{" "}
             <Link href="/methodology">methodology</Link>, and not a statement of what any patient owes.
           </p>
         </div>

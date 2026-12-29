@@ -31,6 +31,18 @@ const schema: [string, string, string][] = [
   ["provenance", "array", "The source files that contributed to the record."],
 ];
 
+// One line per supporting table, written from its column headings.
+const supporting: Record<string, string> = {
+  "medicare_rates.csv":
+    "Medicare rates per code from each fee schedule, before one is chosen as the reference amount: the CLFS rate, the OPPS payment rate with its status indicator and APC, and the PFS amount with its setting, total RVU and conversion factor.",
+  "mue_values.csv": "The MUE value and adjudication indicator per code for practitioner, outpatient hospital and DME supplier claims.",
+  "ncci_ptp_pairs.csv.gz":
+    "Every active NCCI procedure-to-procedure pair (column 1 and column 2 code) with the modifier indicator and effective date for the practitioner and hospital outpatient edits. The record arrays bundled_into and bundles are cut from this table.",
+  "hospital_prices.csv.gz": "One row per hospital file and code: the median gross charge, cash price and negotiated rate in that file, with the number of rows behind each.",
+  "sampling_frame_results.csv": "The hospital sampling frame: every site that was checked for a cms-hpt.txt index file, and what came back.",
+  "mrf_skips.json": "Hospital price files that were attempted and not used, each with the reason.",
+};
+
 export default function DownloadPage() {
   const meta = getMeta();
   const noticeHtml = renderInlineBlock(meta.notice ?? defaultNotice);
@@ -48,9 +60,11 @@ export default function DownloadPage() {
       info: meta.files.csv,
     },
     {
-      name: "medbill-bench.ts",
-      href: "/downloads/medbill-bench.ts",
-      desc: "TypeScript drop-in: a typed PROCEDURES array and a lookup by code, ready to import into an application.",
+      name: meta.files.ts.name,
+      href: `/downloads/${meta.files.ts.name}`,
+      desc: meta.files.ts.shipped
+        ? "TypeScript drop-in: a typed PROCEDURES table for the CareReceipt bill-checking engine, with fair ranges, unit limits and bundling parents taken from this dataset. The comment at the top of the file states how each field is filled."
+        : "TypeScript drop-in: a typed PROCEDURES array and a lookup by code, ready to import into an application.",
       info: meta.files.ts,
     },
   ];
@@ -59,8 +73,8 @@ export default function DownloadPage() {
       <div className="page-head">
         <h1>Download</h1>
         <p>
-          Three forms of the same dataset. The files are static and the links are stable for this version, so they can be fetched
-          directly from scripts.
+          The dataset as JSON, as CSV and as a TypeScript table. The files are static and the links are stable for this version, so
+          they can be fetched directly from scripts.
         </p>
       </div>
 
@@ -90,11 +104,34 @@ export default function DownloadPage() {
               </li>
             ))}
           </ul>
-          <p className="note">
-            Supporting files: <a href="/api/v1/sources.json">sources.json</a>, <a href="/api/v1/hospitals.json">hospitals.json</a> and{" "}
-            <a href="/api/v1/stats.json">stats.json</a>. To rebuild everything from the CMS files, follow the README in the{" "}
-            <a href={site.repoUrl}>repository</a>.
+        </div>
+      </section>
+
+      <section className="section" id="supporting">
+        <h2>Supporting tables</h2>
+        <div className="section-body">
+          <p className="prose-line">
+            The intermediate tables the records are built from, and the three small files that describe the build. To rebuild
+            everything from the CMS files, follow the README in the <a href={site.repoUrl}>repository</a>.
           </p>
+          <ul className="file-list compact">
+            {[
+              { name: "sources.json", href: "/api/v1/sources.json", desc: "Every source file with its URL, retrieval time, version and SHA-256 hash." },
+              { name: "hospitals.json", href: "/api/v1/hospitals.json", desc: "The sampled hospitals and their price files." },
+              { name: "stats.json", href: "/api/v1/stats.json", desc: "Counts and coverage for this build." },
+              ...meta.extras.map((x) => ({ name: x.name, href: `/downloads/${x.name}`, desc: supporting[x.name] ?? "", bytes: x.bytes })),
+            ].map((f) => (
+              <li key={f.name}>
+                <div>
+                  <div className="file-name">
+                    <a href={f.href}>{f.name}</a>
+                    {"bytes" in f && typeof f.bytes === "number" && <span className="file-size"> {bytes(f.bytes)}</span>}
+                  </div>
+                  {f.desc && <p className="file-desc">{f.desc}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

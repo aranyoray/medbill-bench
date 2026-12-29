@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { IndexRow } from "@/lib/types";
-import { int, isNum, usd } from "@/lib/format";
+import { int, usdTable } from "@/lib/format";
 
 const COL = { code: 0, sys: 1, name: 2, cat: 3, medicare: 4, cash: 5, gross: 6, negotiated: 7, fair: 8, mue: 9, ptp: 10, slug: 11 } as const;
 
@@ -79,7 +79,8 @@ function writeUrl(v: View) {
   window.history.replaceState(window.history.state, "", qs ? `?${qs}` : window.location.pathname);
 }
 
-const money = (v: number | null) => (isNum(v) ? usd(v) : null);
+const money = (v: number | null) => usdTable(v);
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
 function Cell({ value, label }: { value: string | null; label?: string }) {
   return (

@@ -36,11 +36,19 @@ function None({ children = "No data" }: { children?: React.ReactNode }) {
   return <span className="none">{children}</span>;
 }
 
+const isHttp = (url: string | null | undefined): url is string => !!url && /^https?:\/\//.test(url);
+
+// Where a source's title should lead: the file itself when it has a web
+// address, otherwise its entry on the Sources page.
+function sourceHref(s: Source): string {
+  return isHttp(s.url) ? s.url : `/sources#source-${s.id}`;
+}
+
 function SourceLink({ id, sources }: { id: string | null | undefined; sources: Source[] }) {
   if (!id) return <None>Not recorded</None>;
   const s = sources.find((x) => x.id === id);
   if (!s) return <>{id}</>;
-  return s.url ? <a href={s.url}>{s.title ?? s.id}</a> : <>{s.title ?? s.id}</>;
+  return <a href={sourceHref(s)}>{s.title ?? s.id}</a>;
 }
 
 function RelatedList({ entries, names }: { entries: Related[]; names: Record<string, [string, string]> }) {
@@ -123,6 +131,12 @@ export default async function CodePage({ params }: Params) {
             <dt>Category</dt>
             <dd>{r.category ?? <None>Not recorded</None>}</dd>
           </div>
+          {!r.short_name && (
+            <div>
+              <dt>Name</dt>
+              <dd className="plain">None published in the public source files</dd>
+            </div>
+          )}
           {meta.isFixture && (
             <div>
               <dt>Status</dt>
@@ -149,7 +163,7 @@ export default async function CodePage({ params }: Params) {
                     <tr>
                       <th scope="col">Measure</th>
                       <th scope="col" className="r">
-                        n
+                        Hospitals
                       </th>
                       <th scope="col" className="r">
                         Minimum
@@ -178,7 +192,7 @@ export default async function CodePage({ params }: Params) {
                           <th scope="row" data-label="Measure">
                             {label}
                           </th>
-                          <td className="r" data-label="n">
+                          <td className="r" data-label="Hospitals">
                             {ok && isNum(d.n) ? int(d.n) : <None>n/a</None>}
                           </td>
                           <td className="r" data-label="Minimum">
@@ -303,26 +317,29 @@ export default async function CodePage({ params }: Params) {
       <section className="section" id="ncci">
         <h2>NCCI relationships</h2>
         <div className="section-body">
-          <h3>
-            {r.code} is a component of {into.length > 0 ? `${int(into.length)} ${into.length === 1 ? "code" : "codes"}` : "no listed code"}
-          </h3>
+          <h3>{r.code} is a component of</h3>
           {into.length > 0 ? (
             <RelatedList entries={into} names={names} />
           ) : (
             <p className="note">No procedure-to-procedure edit lists this code as a component of another.</p>
           )}
-          <h3>
-            {bundles.length > 0 ? `${int(bundles.length)} ${bundles.length === 1 ? "code is a component" : "codes are components"}` : "No listed code is a component"}{" "}
-            of {r.code}
-          </h3>
+          <h3>These are components of {r.code}</h3>
           {bundles.length > 0 ? (
             <RelatedList entries={bundles} names={names} />
           ) : (
             <p className="note">No procedure-to-procedure edit lists another code as a component of this one.</p>
           )}
-          {isNum(r.ptp_pair_count) && (
+          {isNum(r.ptp_pair_count) && r.ptp_pair_count > 0 && (
             <p className="note">
-              Procedure-to-procedure edit pairs involving this code in the source files: <span className="num">{int(r.ptp_pair_count)}</span>.
+              This code appears in <span className="num">{int(r.ptp_pair_count)}</span> active edit{" "}
+              {r.ptp_pair_count === 1 ? "pair" : "pairs"}.
+              {r.ptp_pair_count > into.length + bundles.length && (
+                <>
+                  {" "}
+                  Each list above holds at most {int(Math.max(into.length, bundles.length))} codes. Every pair is in the{" "}
+                  <Link href="/download#supporting">pair table on the Download page</Link>.
+                </>
+              )}
             </p>
           )}
         </div>
@@ -338,19 +355,22 @@ export default async function CodePage({ params }: Params) {
                   <th scope="col">Source file</th>
                   <th scope="col">Version</th>
                   <th scope="col">Retrieved</th>
-                  <th scope="col">Detail</th>
+                  <th scope="col">Reproducibility</th>
                 </tr>
               </thead>
               <tbody>
                 {provRows.map((p) => (
                   <tr key={p.key}>
-                    <td data-label="Source file" className="url">
-                      {p.source?.url ? <a href={p.source.url}>{p.source.title ?? p.id}</a> : (p.source?.title ?? p.id ?? <None>Not recorded</None>)}
-                    </td>
+                    <th scope="row" data-label="Source file" className="url">
+                      {p.source ? <a href={sourceHref(p.source)}>{p.source.title ?? p.id}</a> : (p.id ?? <None>Not recorded</None>)}
+                    </th>
                     <td data-label="Version">{p.source?.version_or_quarter ?? <None>n/a</None>}</td>
-                    <td data-label="Retrieved">{isoDate(p.source?.retrieved_utc) ?? <None>n/a</None>}</td>
-                    <td data-label="Detail">
-                      {p.extra.length > 0 ? p.extra.map(([k, v]) => `${humanKey(k)}: ${String(v)}`).join("; ") : <None>n/a</None>}
+                    <td data-label="Retrieved" className="nowrap">
+                      {isoDate(p.source?.retrieved_utc) ?? <None>n/a</None>}
+                    </td>
+                    <td data-label="Hash">
+                      {p.source ? <Link href={`/sources#source-${p.source.id}`}>Hash and file details</Link> : <None>n/a</None>}
+                      {p.extra.length > 0 && <span className="sub">{p.extra.map(([k, v]) => `${humanKey(k)}: ${String(v)}`).join("; ")}</span>}
                     </td>
                   </tr>
                 ))}
@@ -360,7 +380,7 @@ export default async function CodePage({ params }: Params) {
             <p className="note">No provenance entries are recorded for this code.</p>
           )}
           <p className="note">
-            Hashes for every source file are on the <Link href="/sources">Sources page</Link>.
+            The <Link href="/sources">Sources page</Link> lists every file with its SHA-256 hash.
           </p>
         </div>
       </section>

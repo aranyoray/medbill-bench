@@ -16,7 +16,8 @@ export default function BrowsePage() {
         <h1>Browse codes</h1>
         <p>
           All {int(meta.counts.codes)} codes in the benchmark. Search by code or name, filter, and select a column heading to sort.
-          Amounts are US dollars; medians are across the sampled hospital files.
+          Amounts are US dollars; medians are across the sampled hospital files. A code has a name only where the public source
+          files give one, so most CPT codes are listed by number alone.
         </p>
       </div>
       <BrowseTable initialRows={meta.firstRows} total={meta.counts.codes} categories={meta.categories} systems={meta.systems} />

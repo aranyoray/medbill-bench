@@ -13,6 +13,12 @@ export function usd(v: unknown): string | null {
   return isNum(v) ? usd2.format(v) : null;
 }
 
+// For dense table columns: cents up to $100,000, whole dollars above it.
+export function usdTable(v: unknown): string | null {
+  if (!isNum(v)) return null;
+  return Math.abs(v) >= 100000 ? usd0.format(v) : usd2.format(v);
+}
+
 export function usdWhole(v: unknown): string | null {
   return isNum(v) ? usd0.format(v) : null;
 }

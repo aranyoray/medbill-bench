@@ -184,12 +184,17 @@ if (fs.existsSync(path.join(SRC, "benchmark.csv"))) {
 
 // ---------------------------------------------------------------- TypeScript drop-in
 
-// If the pipeline ships its own .ts file, serve that one untouched.
-const tsOut = path.join(DOWNLOADS, "medbill-bench.ts");
-const shipped = ["medbill-bench.ts", "benchmark.ts", "procedures.ts"]
-  .flatMap((f) => [path.join(SRC, f), path.join(ROOT, "dist", f), path.join(ROOT, "export", f)])
-  .find((f) => fs.existsSync(f));
-if (shipped && !isFixture) {
+// If the pipeline ships its own .ts file, serve that one untouched and under
+// its own name. Otherwise write a plain table from the records.
+const shipped = isFixture
+  ? undefined
+  : fs
+      .readdirSync(SRC)
+      .filter((f) => f.endsWith(".ts"))
+      .map((f) => path.join(SRC, f))[0];
+const tsName = shipped ? path.basename(shipped) : "medbill-bench.ts";
+const tsOut = path.join(DOWNLOADS, tsName);
+if (shipped) {
   fs.copyFileSync(shipped, tsOut);
 } else {
   const rows = records.map((r) => ({
@@ -242,6 +247,20 @@ if (shipped && !isFixture) {
   fs.writeFileSync(tsOut, header.concat(body, footer).join("\n"));
 }
 
+// Every other file the pipeline leaves in data/ is offered as a supporting
+// download, unchanged.
+const core = new Set(["benchmark.json", "benchmark.csv", "sources.json", "hospitals.json", "stats.json", "METHODOLOGY.md"]);
+const extras = isFixture
+  ? []
+  : fs
+      .readdirSync(SRC)
+      .filter((f) => !core.has(f) && !f.endsWith(".ts") && !f.startsWith(".") && fs.statSync(path.join(SRC, f)).isFile())
+      .sort()
+      .map((f) => {
+        fs.copyFileSync(path.join(SRC, f), path.join(DOWNLOADS, f));
+        return { name: f, ...fileInfo(path.join(DOWNLOADS, f)) };
+      });
+
 // ---------------------------------------------------------------- lookup files for the pages
 
 const shards = new Map();
@@ -270,12 +289,17 @@ const ranked = records
   .map((r, i) => ({ slug: slugs[i], s: score(r), n: (num(r.cash_price?.n) ?? 0) + (num(r.negotiated?.n) ?? 0), code: String(r.code) }))
   .sort((a, b) => b.s - a.s || b.n - a.n || a.code.localeCompare(b.code));
 
-// The home page shows one whole record as an example. Prefer a familiar,
-// well-covered code; fall back to the best-covered record in the file.
-const preferred = ["99213", "80053", "85025", "71046", "93000"];
-const bestScore = ranked[0]?.s ?? 0;
+// The home page shows one whole record as an example: a named code with all
+// three price distributions and a published fair range, a familiar one if possible.
+const complete = (r) =>
+  !!r && !!r.short_name && distOk(r.cash_price) && distOk(r.gross_charge) && distOk(r.negotiated) && num(r.fair_typical) != null && num(r.medicare?.amount) != null;
+const byCode = new Map(records.map((r, i) => [String(r.code), { r, slug: slugs[i] }]));
+const preferred = ["80053", "85025", "80061", "36415", "71046", "93000", "99213"];
 const specimen =
-  preferred.map((c) => ranked.find((x) => x.code === c && x.s >= Math.min(bestScore, 6))).find(Boolean)?.slug ?? ranked[0]?.slug ?? null;
+  preferred.map((c) => byCode.get(c)).find((x) => x && complete(x.r))?.slug ??
+  ranked.find((x) => complete(byCode.get(x.code)?.r))?.slug ??
+  ranked[0]?.slug ??
+  null;
 
 // Methodology text and the trademark notice. The pipeline may put the notice in
 // its own file; otherwise it is taken from the matching METHODOLOGY.md section.
@@ -335,9 +359,10 @@ const meta = {
   files: {
     json: fileInfo(benchmarkOut),
     csv: fileInfo(csvOut),
-    ts: fileInfo(tsOut),
+    ts: { name: tsName, shipped: !!shipped, ...fileInfo(tsOut) },
     index: fileInfo(path.join(API, "index.json")),
   },
+  extras,
   firstRows: indexRows.slice(0, 40),
 };
 fs.writeFileSync(path.join(GEN, "meta.json"), JSON.stringify(meta));

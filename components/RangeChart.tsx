@@ -91,6 +91,15 @@ export function RangeChart({ rows, reference, title }: Props) {
 
   const refPos = reference ? pos(reference.value) : null;
 
+  // Labels dropped when the plot is narrow. A log axis keeps every second
+  // tick counting back from the top one; a linear axis keeps both ends and
+  // an exact midpoint.
+  const minorTick = (i: number): boolean => {
+    const last = ticks.length - 1;
+    if (scale === "log") return (last - i) % 2 === 1;
+    return !(i === 0 || i === last || (ticks.length % 2 === 1 && i === last / 2));
+  };
+
   return (
     <div className="chart" role="group" aria-label={title}>
       <div className="chart-tools">
@@ -132,7 +141,7 @@ export function RangeChart({ rows, reference, title }: Props) {
             isNum(r.p50) ? `${midName.toLowerCase()} ${usd(r.p50)}` : null,
             isNum(r.p10) && isNum(r.p90) ? `${lowName.toLowerCase()} ${usd(r.p10)}, ${highName.toLowerCase()} ${usd(r.p90)}` : null,
             isNum(r.min) && isNum(r.max) ? `minimum ${usd(r.min)}, maximum ${usd(r.max)}` : null,
-            isNum(r.n) ? `${int(r.n)} observations` : null,
+            isNum(r.n) ? `${int(r.n)} ${r.n === 1 ? "hospital" : "hospitals"}` : null,
           ].filter(Boolean);
           const anchor = isNum(r.p50) ? pos(r.p50) : isNum(r.p10) ? pos(r.p10) : 50;
           const tipStyle = anchor < 30 ? { left: 0 } : anchor > 70 ? { right: 0 } : { left: `${anchor}%`, transform: "translateX(-50%)" };
@@ -141,7 +150,11 @@ export function RangeChart({ rows, reference, title }: Props) {
             <div className="chart-row" key={r.key}>
               <div className="chart-label">
                 {r.label}
-                {isNum(r.n) && <small>n = {int(r.n)}</small>}
+                {isNum(r.n) && (
+                  <small>
+                    {int(r.n)} {r.n === 1 ? "hospital" : "hospitals"}
+                  </small>
+                )}
               </div>
               <div
                 className={`track${r.kind === "range" ? " derived" : ""}${isActive ? " is-active" : ""}`}
@@ -201,7 +214,7 @@ export function RangeChart({ rows, reference, title }: Props) {
                       )}
                       {isNum(r.n) && (
                         <>
-                          <dt>Observations</dt>
+                          <dt>Hospitals</dt>
                           <dd>{int(r.n)}</dd>
                         </>
                       )}
@@ -229,7 +242,7 @@ export function RangeChart({ rows, reference, title }: Props) {
           {ticks.map((t, i) => (
             <span
               key={t}
-              className={`tick${i === 0 ? " first" : i === ticks.length - 1 ? " last" : ticks.length % 2 === 1 && i === (ticks.length - 1) / 2 ? "" : " minor"}`}
+              className={`tick${i === 0 ? " first" : i === ticks.length - 1 ? " last" : ""}${minorTick(i) ? " minor" : ""}`}
               style={{ left: `${pos(t)}%` }}
             >
               {usdTick(t)}

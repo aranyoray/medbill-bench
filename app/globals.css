@@ -573,8 +573,10 @@ main {
 }
 
 .figure-share {
+  margin-top: 2px;
   color: var(--ink-3);
   font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
 .source-list {
@@ -594,6 +596,12 @@ main {
 .source-list .who {
   color: var(--ink-2);
   font-size: 0.875rem;
+}
+
+.source-list .who.block {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
 }
 
 .source-list .ver {
@@ -718,6 +726,66 @@ main {
 
 .data-table .nowrap {
   white-space: nowrap;
+}
+
+.data-table .sub,
+.data-table .line {
+  display: block;
+}
+
+.data-table .sub {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.sources-table {
+  font-size: 0.8125rem;
+}
+
+.sources-table tr.group > * {
+  background: var(--stripe);
+}
+
+.sources-table tr.group > :first-child,
+.sources-table tr.member > :first-child {
+  padding-left: 10px;
+}
+
+.sources-table tr.member > :first-child {
+  padding-left: 26px;
+  font-weight: 500;
+}
+
+.sources-table .hash {
+  max-width: none;
+}
+
+/* Fixed column shares keep the long licence text from squeezing the file names. */
+@media (min-width: 701px) {
+  .sources-table {
+    table-layout: fixed;
+  }
+
+  .cols-files th:nth-child(1) { width: 27%; }
+  .cols-files th:nth-child(2) { width: 12%; }
+  .cols-files th:nth-child(3) { width: 13%; }
+  .cols-files th:nth-child(4) { width: 11%; }
+  .cols-files th:nth-child(5) { width: 19%; }
+  .cols-files th:nth-child(6) { width: 18%; }
+
+  .cols-hospitals th:nth-child(1) { width: 27%; }
+  .cols-hospitals th:nth-child(2) { width: 11%; }
+  .cols-hospitals th:nth-child(3) { width: 11%; }
+  .cols-hospitals th:nth-child(4) { width: 8%; }
+  .cols-hospitals th:nth-child(5) { width: 8%; }
+  .cols-hospitals th:nth-child(6) { width: 8%; }
+  .cols-hospitals th:nth-child(7) { width: 10%; }
+  .cols-hospitals th:nth-child(8) { width: 17%; }
 }
 
 /* Fact boxes: a small label over a value, ruled like the boxes of a claim form. */
@@ -1390,6 +1458,11 @@ main {
   font-weight: 600;
 }
 
+.record-meta dd.plain {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
 .rel-list {
   list-style: none;
   padding: 0;
@@ -1615,6 +1688,20 @@ details.more[open] > summary {
 .file-name {
   font-size: 1rem;
   font-weight: 650;
+}
+
+.file-list.compact > li {
+  padding-block: 11px;
+}
+
+.file-list.compact .file-name {
+  font-size: 0.9375rem;
+}
+
+.file-size {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .file-desc {
@@ -2039,6 +2126,26 @@ details.more[open] > summary {
     color: var(--ink-3);
     font-size: 0.8125rem;
     font-weight: 400;
+  }
+
+  /* The row heading names the block, so it needs no label of its own. */
+  .reflow tbody tr > th[scope="row"] {
+    display: block;
+    padding-bottom: 5px;
+    font-size: 0.9375rem;
+  }
+
+  .reflow tbody tr > th[scope="row"]::before {
+    content: none;
+  }
+
+  .reflow caption {
+    display: block;
+    width: 100%;
+  }
+
+  .reflow tbody tr > * {
+    grid-template-columns: 116px minmax(0, 1fr);
   }
 
   .reflow .hash {
