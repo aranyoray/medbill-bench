@@ -1,9 +1,9 @@
 medbill-bench
 An open benchmark of US medical procedure prices and coding edits.
 
-Licence: CC0 1.0 Universal for the compiled facts, the scripts and the
-documentation. See LICENSE for the legal text and DATA-LICENSE.md for the
-full statement of third-party rights.
+Licence: CC0 1.0 Universal for the compiled facts under data/ and the
+documentation. MIT License for the code. See LICENSE for both legal texts
+and DATA-LICENSE.md for the full statement of third-party rights.
 
 CPT(R) is a registered trademark of the American Medical Association.
 CPT codes, descriptions and other data are copyright American Medical

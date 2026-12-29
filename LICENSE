@@ -1,15 +1,52 @@
-medbill-bench is dedicated to the public domain under CC0 1.0 Universal.
+medbill-bench licence
 
-This dedication covers the compiled facts under data/, the scripts under
-scripts/ and the documentation, to the extent the compilers hold rights in
-them. It does not cover rights held by others. In particular, CPT(R) is a
-registered trademark of the American Medical Association, CPT descriptors
-are not included in this repository, and anyone who needs them must license
-them from the American Medical Association. See DATA-LICENSE.md and NOTICE.
+This repository holds two kinds of material under two licences.
 
-The legal text of CC0 1.0 Universal follows.
+1. Code: the build scripts in scripts/ and the website (app/, components/,
+   lib/ and the configuration files). MIT License, part A below.
 
-------------------------------------------------------------------------
+2. Data and documentation: every file under data/, METHODOLOGY.md,
+   DATA-LICENSE.md and NOTICE. CC0 1.0 Universal, part B below. The compiled
+   facts are dedicated to the public domain to the extent the compilers hold
+   any right in them.
+
+Neither licence covers rights held by others. CPT(R) is a registered trademark
+of the American Medical Association, and CPT codes, descriptions and other data
+are copyright American Medical Association. This repository contains no CPT
+descriptors (long, short or consumer friendly). Anyone who needs CPT
+descriptors must license them from the American Medical Association. The
+source files the dataset is compiled from keep their own terms, listed per file
+in data/sources.json. See DATA-LICENSE.md and NOTICE.
+
+===============================================================================
+PART A. MIT License (code)
+===============================================================================
+
+MIT License
+
+Copyright (c) 2026 MedBill Bench contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+PART B. CC0 1.0 Universal (data and documentation)
+===============================================================================
 
 Creative Commons Legal Code
 

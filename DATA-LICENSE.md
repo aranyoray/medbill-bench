@@ -2,7 +2,11 @@
 
 ## What is released
 
-Everything in this repository (the files under `data/`, the build scripts under `scripts/` and the documentation) is released under **CC0 1.0 Universal**. The full legal text is in `LICENSE`. To the extent the compilers hold any copyright or database right in the selection, arrangement or computation of these facts, that right is waived worldwide.
+The compiled dataset (every file under `data/`) and the documentation are released under **CC0 1.0 Universal**. To the extent the compilers hold any copyright or database right in the selection, arrangement or computation of these facts, that right is waived worldwide.
+
+The code (the build scripts under `scripts/` and the website) is released under the **MIT License**.
+
+Both legal texts are in `LICENSE`.
 
 CC0 covers only what the compilers can give away. It does not, and cannot, waive rights that belong to anyone else. Those rights are listed below.
 
