@@ -48,7 +48,7 @@ source files do not cover the code.
 | --- | --- | --- |
 | `code` | string | The billing code as it appears in the CMS files. |
 | `code_system` | string | The code set the code belongs to. |
-| `short_name` | string | A short working label. Never the CPT long descriptor. |
+| `short_name` | string | The CMS short description for HCPCS Level II codes. Always `null` for CPT codes: no CPT descriptor is included. |
 | `category` | string | Broad service group. |
 | `medicare.amount` | number | Medicare reference amount, US dollars. |
 | `medicare.basis` | string | Which fee schedule or payment rule the amount comes from. |
@@ -65,7 +65,7 @@ source files do not cover the code.
 | `bundled_into` | array | Codes this code is a component of under the NCCI procedure-to-procedure edits. At most 25 are listed. |
 | `bundles` | array | Codes that are components of this code. At most 25 are listed. |
 | `ptp_pair_count` | number | Number of active procedure-to-procedure edit pairs involving the code. The full pair table is `data/ncci_ptp_pairs.csv.gz`. |
-| `fair_low`, `fair_typical`, `fair_high` | number | Derived reference range, US dollars. Published only when enough hospitals list the code. |
+| `fair_low`, `fair_typical`, `fair_high` | number | The 10th, 50th and 90th percentile of the cash price, US dollars. Published only when at least 10 sampled hospitals list a cash price for the code. |
 | `fair_basis` | string | The rule used to derive the fair range, or the reason it is not published. |
 | `provenance` | array | The source files that contributed to the record. |
 
@@ -104,11 +104,11 @@ flat = pd.read_csv(f"{BASE}/benchmark.csv")
 
 ### The dataset
 
-The pipeline is plain Python (3.10 or newer) with three packages.
+The pipeline is plain Python 3 with two packages.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install requests ijson openpyxl
+.venv/bin/pip install -r requirements.txt
 
 .venv/bin/python scripts/build.py            # every stage, resuming where it stopped
 .venv/bin/python scripts/build.py cms        # 1. download the CMS reference files
@@ -172,18 +172,27 @@ site.config.ts           name, URLs, citation and licence text
 
 ## Licence
 
-- Code: MIT, see `LICENSE`.
-- Compiled dataset (`data/`): CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-- Source files keep their own terms, listed per file in `data/sources.json`. CMS
-  files are works of the US federal government.
+- Code (`scripts/`, the website and its configuration): MIT.
+- Data and documentation (`data/`, `METHODOLOGY.md`, `DATA-LICENSE.md`, `NOTICE`):
+  CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+- Both legal texts are in `LICENSE`. Source files keep their own terms, listed per
+  file in `data/sources.json`.
+
+Neither licence covers rights held by others. `DATA-LICENSE.md` is the full
+statement of third-party rights and `NOTICE` is the short form that the site
+carries at the foot of every page.
 
 ### CPT notice
 
-CPT is a registered trademark of the American Medical Association (AMA). CPT
-codes and descriptors are copyright of the AMA, all rights reserved. This
-repository lists codes as they appear in public CMS files and labels them with
-its own short working names. It does not contain CPT long descriptors. Anyone
-who needs the full CPT descriptors must obtain them under licence from the AMA.
+CPT is a registered trademark of the American Medical Association. CPT codes,
+descriptions and other data are copyright American Medical Association. All
+rights reserved.
+
+This dataset includes CPT code numbers as identifiers only. It includes no CPT
+descriptors of any kind (long, short or consumer friendly), so `short_name` is
+`null` for every CPT code. HCPCS Level II codes carry the CMS short description.
+Users who need CPT descriptors must license them from the American Medical
+Association. The AMA has not reviewed or endorsed this dataset.
 
 MedBill Bench is an independent research artifact. It is not affiliated with or
 endorsed by CMS or the AMA, and it is not billing, legal or medical advice.

@@ -134,7 +134,11 @@ export default async function CodePage({ params }: Params) {
           {!r.short_name && (
             <div>
               <dt>Name</dt>
-              <dd className="plain">None published in the public source files</dd>
+              <dd className="plain">
+                {r.code_system === "CPT"
+                  ? "Not included. CPT descriptors are copyright of the American Medical Association."
+                  : "None in this dataset"}
+              </dd>
             </div>
           )}
           {meta.isFixture && (
@@ -251,27 +255,37 @@ export default async function CodePage({ params }: Params) {
             </div>
           </dl>
           <h3>Fair range</h3>
-          <dl className="fields">
-            <div className="field">
-              <dt>Low</dt>
-              <dd>{usd(r.fair_low) ?? <None />}</dd>
-            </div>
-            <div className="field">
-              <dt>Typical</dt>
-              <dd>{usd(r.fair_typical) ?? <None />}</dd>
-            </div>
-            <div className="field">
-              <dt>High</dt>
-              <dd>{usd(r.fair_high) ?? <None />}</dd>
-            </div>
-            <div className="field wide">
-              <dt>Basis</dt>
-              <dd className="text">{r.fair_basis ?? <None />}</dd>
-            </div>
-          </dl>
+          {r.fair_low == null && r.fair_typical == null && r.fair_high == null ? (
+            <dl className="fields">
+              <div className="field wide">
+                <dt>Not published for this code</dt>
+                <dd className="text">{r.fair_basis?.replace(/^not published:\s*/i, "") ?? "No basis recorded"}</dd>
+              </div>
+            </dl>
+          ) : (
+            <dl className="fields">
+              <div className="field">
+                <dt>Low</dt>
+                <dd>{usd(r.fair_low) ?? <None />}</dd>
+              </div>
+              <div className="field">
+                <dt>Typical</dt>
+                <dd>{usd(r.fair_typical) ?? <None />}</dd>
+              </div>
+              <div className="field">
+                <dt>High</dt>
+                <dd>{usd(r.fair_high) ?? <None />}</dd>
+              </div>
+              <div className="field wide">
+                <dt>Basis</dt>
+                <dd className="text">{r.fair_basis ?? <None />}</dd>
+              </div>
+            </dl>
+          )}
           <p className="note">
-            The fair range is derived from the values above by the rule named in its basis. See the{" "}
-            <Link href="/methodology">methodology</Link> for how each basis is computed.
+            The fair range is the 10th, 50th and 90th percentile of the cash price, published only when enough sampled hospitals
+            list one for the code. The basis line states the count. See the <Link href="/methodology">methodology</Link> for the
+            rule.
           </p>
         </div>
       </section>

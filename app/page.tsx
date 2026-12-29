@@ -23,7 +23,7 @@ function flattenStats(stats: Record<string, unknown>): { label: string; value: s
     } else if (value && typeof value === "object" && !Array.isArray(value)) {
       for (const [k2, v2] of Object.entries(value as Record<string, unknown>)) {
         const inner = show(v2) ?? list(v2);
-        if (inner !== null) rows.push({ label: `${humanKey(key)}: ${humanKey(k2).toLowerCase()}`, value: inner });
+        if (inner !== null) rows.push({ label: `${humanKey(key)}: ${k2.replace(/_/g, " ")}`, value: inner });
       }
     }
   }
@@ -43,7 +43,9 @@ export default function Home() {
   // count taken from the records at build time stands in.
   const st = (key: string): number | null => (isNum(stats[key]) ? (stats[key] as number) : null);
   const total = st("codes_total") ?? c.codes;
-  const share = (n: number) => `${percent(n, total)} of codes`;
+  // A share that would round up to 100% is given as a count instead.
+  const share = (n: number) =>
+    n < total && Math.round((n / total) * 100) >= 100 ? `all but ${int(total - n)} codes` : `${percent(n, total)} of codes`;
   const cpt = st("codes_cpt");
   const hcpcs = st("codes_hcpcs_level2");
   const withMedicare = st("codes_with_medicare_amount") ?? c.with_medicare_amount;
@@ -229,8 +231,9 @@ console.log(record.medicare, record.negotiated);`;
           </p>
           <p className="prose-line">
             Hospital prices come from a sample of {int(hospitalCount)} hospital files, listed on the{" "}
-            <Link href="/sources#hospitals">Sources page</Link>. They describe that sample and are not national estimates. The fair range is a derived reference, explained in the{" "}
-            <Link href="/methodology">methodology</Link>, and not a statement of what any patient owes.
+            <Link href="/sources#hospitals">Sources page</Link>. They describe that sample and are not national estimates. The fair range is the 10th to 90th percentile of the cash
+            prices those hospitals list for a code, as set out in the <Link href="/methodology">methodology</Link>. It is not a
+            statement of what any patient owes.
           </p>
         </div>
       </section>
@@ -340,13 +343,17 @@ console.log(record.medicare, record.negotiated);`;
         <h2>Licence</h2>
         <div className="section-body">
           <p className="prose-line">
-            The compiled dataset is released under <a href={site.dataLicenceUrl}>{site.dataLicence}</a>. The code that builds it and this
-            site is released under the {site.codeLicence} licence. The underlying CMS files are works of the US federal government; the
-            licence of each source file is listed on the <Link href="/sources">Sources page</Link>.
+            The data files and the documentation are dedicated to the public domain under{" "}
+            <a href={site.dataLicenceUrl}>{site.dataLicence}</a>. The code that builds them and this site is released under the{" "}
+            {site.codeLicence} licence. Both texts are in the{" "}
+            <a href={`${site.repoUrl}/blob/main/LICENSE`}>LICENSE file</a>.
           </p>
           <p className="prose-line">
-            CPT codes are a separate matter: see the trademark and licensing notice at the foot of every page and on the{" "}
-            <Link href="/download">Download page</Link>.
+            Neither licence covers rights held by others. CPT code numbers appear here as identifiers only, with no CPT descriptors;
+            the trademark and licensing notice is at the foot of every page and on the <Link href="/download#notice">Download page</Link>,
+            and the full statement of third-party rights is in{" "}
+            <a href={`${site.repoUrl}/blob/main/DATA-LICENSE.md`}>DATA-LICENSE.md</a>. Each source file keeps its own terms, listed on
+            the <Link href="/sources">Sources page</Link>.
           </p>
         </div>
       </section>

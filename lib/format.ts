@@ -63,7 +63,17 @@ export function isoMinute(v: unknown): string | null {
 }
 
 // "codes_with_medicare_amount" to "Codes with medicare amount".
+const ACRONYMS = new Set(["cpt", "hcpcs", "mue", "ptp", "ncci", "cms", "utc", "clfs", "opps", "pfs", "mrf", "npi", "ccn", "dme", "hpt", "txt", "apc"]);
+
+// Field names from the data files as readable labels: "codes_with_mue" to
+// "Codes with MUE".
 export function humanKey(key: string): string {
-  const s = key.replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+  const words = key
+    .replace(/[_-]+/g, " ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .trim()
+    .split(/\s+/)
+    .map((w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w === "level2" ? "Level II" : w));
+  const s = words.join(" ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }

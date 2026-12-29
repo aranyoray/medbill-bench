@@ -5,7 +5,7 @@ import { TabBar, TopNav } from "@/components/Nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getMeta } from "@/lib/data";
 import { renderInlineBlock } from "@/lib/markdown";
-import { defaultNotice, site } from "@/site.config";
+import { defaultNotice, noticeBody, site } from "@/site.config";
 import "./globals.css";
 
 const serif = STIX_Two_Text({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
@@ -37,7 +37,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("mb-theme");if(t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const meta = getMeta();
-  const noticeHtml = renderInlineBlock(meta.notice ?? defaultNotice);
+  const noticeHtml = renderInlineBlock(noticeBody(meta.notice ?? defaultNotice));
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 CMS or the AMA. It is not billing, legal or medical advice.
               </p>
               <p>
-                Data: {site.dataLicence}. Code: {site.codeLicence}. Version {site.version}.
+                Data and documentation: {site.dataLicence}. Code: {site.codeLicence}. Version {site.version}.
               </p>
               <ul className="footer-links">
                 <li>

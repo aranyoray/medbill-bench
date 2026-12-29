@@ -14,10 +14,18 @@ export const site = {
   citationTitle:
     "MedBill Bench: An Open Benchmark of US Medical Billing Codes Compiled from Public CMS Files",
   codeLicence: "MIT",
-  dataLicence: "CC BY 4.0",
-  dataLicenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+  dataLicence: "CC0 1.0",
+  dataLicenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
 };
 
 // Used only when the data pipeline has not supplied its own notice.
 export const defaultNotice =
-  "CPT is a registered trademark of the American Medical Association (AMA). CPT codes and descriptors are copyright of the AMA, all rights reserved. MedBill Bench lists codes as they appear in public CMS files and labels them with its own short working names. It does not reproduce CPT long descriptors. Anyone who needs the full CPT descriptors must obtain them under licence from the AMA.";
+  "CPT is a registered trademark of the American Medical Association. CPT codes, descriptions and other data are copyright American Medical Association. All rights reserved. This dataset includes CPT code numbers as identifiers only. It includes no CPT descriptors of any kind. Users who need CPT descriptors must license them from the American Medical Association.";
+
+// Paragraphs of the pipeline's notice, without any title lines that come
+// before the first paragraph about rights.
+export function noticeBody(notice: string): string {
+  const paragraphs = notice.split(/\n\s*\n/);
+  const first = paragraphs.findIndex((p) => /CPT|AMA|licen[cs]e|copyright|trademark/i.test(p));
+  return paragraphs.slice(first === -1 ? 0 : first).join("\n\n");
+}

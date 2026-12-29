@@ -729,7 +729,8 @@ main {
 }
 
 .data-table .sub,
-.data-table .line {
+.data-table .line,
+.data-table .stack {
   display: block;
 }
 
@@ -778,13 +779,13 @@ main {
   .cols-files th:nth-child(5) { width: 19%; }
   .cols-files th:nth-child(6) { width: 18%; }
 
-  .cols-hospitals th:nth-child(1) { width: 27%; }
+  .cols-hospitals th:nth-child(1) { width: 25%; }
   .cols-hospitals th:nth-child(2) { width: 11%; }
-  .cols-hospitals th:nth-child(3) { width: 11%; }
+  .cols-hospitals th:nth-child(3) { width: 10%; }
   .cols-hospitals th:nth-child(4) { width: 8%; }
   .cols-hospitals th:nth-child(5) { width: 8%; }
-  .cols-hospitals th:nth-child(6) { width: 8%; }
-  .cols-hospitals th:nth-child(7) { width: 10%; }
+  .cols-hospitals th:nth-child(6) { width: 10.5%; }
+  .cols-hospitals th:nth-child(7) { width: 10.5%; }
   .cols-hospitals th:nth-child(8) { width: 17%; }
 }
 
@@ -1659,6 +1660,14 @@ details.more[open] > summary {
   border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
+}
+
+/* File names and field names in tables stay whole; the table scrolls instead. */
+
+.prose td code,
+.prose th code {
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 
 .prose thead th {

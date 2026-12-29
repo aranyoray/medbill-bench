@@ -14,16 +14,25 @@ function None({ children = "n/a" }: { children?: React.ReactNode }) {
 
 const isHttp = (url: string | null | undefined): url is string => !!url && /^https?:\/\//.test(url);
 
+// Hospitals write the update date of their file as either 2026-07-23 or
+// 7/23/2026 (month first). Both are shown in the first form.
+function fileDate(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim());
+  if (us) return `${us[3]}-${us[1].padStart(2, "0")}-${us[2].padStart(2, "0")}`;
+  return isoDate(value) ?? value;
+}
+
 // Date on one line, time of day under it, both in UTC.
 function Retrieved({ value }: { value: string | null | undefined }) {
   const date = isoDate(value);
   if (!date) return <None />;
   const time = /[T ](\d{2}:\d{2})/.exec(value ?? "")?.[1];
   return (
-    <>
+    <span className="stack">
       <span className="nowrap">{date}</span>
       {time && <span className="sub">{time} UTC</span>}
-    </>
+    </span>
   );
 }
 
@@ -166,13 +175,17 @@ export default function SourcesPage() {
                       </th>
                       <td data-label="Location">{[h.city, h.state].filter(Boolean).join(", ") || <None />}</td>
                       <td data-label="CCN or NPI">
-                        {ids.length > 0
-                          ? ids.map((x) => (
+                        {ids.length > 0 ? (
+                          <span className="stack">
+                            {ids.map((x) => (
                               <span key={x} className="line">
                                 {x}
                               </span>
-                            ))
-                          : <None />}
+                            ))}
+                          </span>
+                        ) : (
+                          <None />
+                        )}
                       </td>
                       <td data-label="Codes priced" className="r">
                         {int(h.codes_with_prices) ?? <None />}
@@ -180,8 +193,8 @@ export default function SourcesPage() {
                       <td data-label="Rows used" className="r">
                         {int(h.rows_used) ?? <None />}
                       </td>
-                      <td data-label="File updated" className="nowrap">
-                        {h.mrf_last_updated_on ?? <None />}
+                      <td data-label="File updated" className="nowrap" title={h.mrf_last_updated_on ?? undefined}>
+                        {fileDate(h.mrf_last_updated_on) ?? <None />}
                       </td>
                       <td data-label="Retrieved" title={h.retrieved_utc ?? undefined}>
                         <Retrieved value={h.retrieved_utc} />

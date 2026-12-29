@@ -279,7 +279,7 @@ export function BrowseTable({ initialRows, total, categories, systems }: Props) 
             inputMode="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder="For example 99213 or metabolic panel"
+            placeholder="For example 99213 or wheelchair"
             value={view.q}
             onChange={(e) => set({ q: e.target.value })}
           />
