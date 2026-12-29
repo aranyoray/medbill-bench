@@ -379,25 +379,26 @@ def load_hcpcs_names() -> tuple[dict, int]:
 # --------------------------------------------------------------------------
 # Hospital sample
 # --------------------------------------------------------------------------
-ADDR_RE = re.compile(r"([A-Za-z][A-Za-z .'\-]*?),?\s+([A-Z]{2}),?\s+(\d{5})(?:-\d{4})?\b")
+STATE_ZIP_RE = re.compile(r"\b([A-Z]{2}),?\s+(\d{5})(?:-\d{4})?\s*$")
 
 
 def parse_address(addr: str | None):
-    """Returns (street_number, city, state, zip5) from the first address in the MRF header."""
+    """Returns (street_number, city, state, zip5) from the first address in the MRF header.
+
+    The city is read only when a comma separates it from the street; otherwise it is None.
+    """
     if not addr:
         return None, None, None, None
-    first = re.split(r"\s*\|\s*", addr)[0]
-    m = ADDR_RE.search(first)
+    first = re.split(r"\s*\|\s*", addr)[0].strip()
+    m = STATE_ZIP_RE.search(first)
     if not m:
         return None, None, None, None
-    before = first[:m.start()].rstrip(", ")
-    city_part = m.group(1).strip()
-    if "," in before or not before:
-        city = city_part
-    else:
-        city = city_part        # address had no comma before the city; keep the matched words
+    parts = [x.strip() for x in first[:m.start()].split(",") if x.strip()]
+    city = parts[-1] if len(parts) >= 2 else None
+    if city and (re.search(r"\d", city) or len(city) > 40):
+        city = None
     num = re.match(r"\s*(\d+)", first)
-    return (num.group(1) if num else None), clean_text(city), m.group(2), m.group(3)
+    return (num.group(1) if num else None), clean_text(city), m.group(1), m.group(2)
 
 
 def norm_name(s: str) -> str:
@@ -832,7 +833,7 @@ def skip_class(reason: str | None) -> str:
                           ("no cms template header", "not in the CMS template layout"),
                           ("no code|i", "not in the CMS template layout"), ("no standard charge", "not in the CMS template layout"),
                           ("no usable", "no usable CPT or HCPCS rows"), ("malformed", "malformed file"),
-                          ("time limit", "parse time limit"), ("too slow", "download too slow"),
+                          ("time limit", "per-file time limit"), ("too slow", "download too slow"),
                           ("unexpected error", "connection dropped or unexpected error"), ("same file", "duplicate of another sampled file")):
         if needle in r:
             return label
@@ -1021,8 +1022,9 @@ export const BUNDLED_INTO: Record<string, string[]> = {json.dumps(bundled, inden
 def check_outputs() -> None:
     """Fail loudly if a banned character or word reached a published file."""
     bad = []
-    targets = [p for p in list(DATA.glob("*")) + list(ROOT.glob("*.md")) + list(ROOT.glob("LICENSE*"))
-               + list(ROOT.glob("NOTICE*")) + list((ROOT / "scripts").glob("*")) if p.is_file()]
+    own = [ROOT / "METHODOLOGY.md", ROOT / "DATA-LICENSE.md", ROOT / "LICENSE", ROOT / "NOTICE"]
+    own += [ROOT / "scripts" / n for n in ("build.py", "common.py", "discover.py", "mrf.py", "hospital_candidates.csv")]
+    targets = [p for p in list(DATA.glob("*")) + own if p.is_file()]
     for p in targets:
         opener = gzip.open if p.suffix == ".gz" else open
         with opener(p, "rt", encoding="utf-8", errors="replace") as f:
@@ -1031,6 +1033,22 @@ def check_outputs() -> None:
             bad.append(f"{p.name}: dash character")
         if WORD_FILTER in text.lower():
             bad.append(f"{p.name}: filtered word")
+    keys = ["code", "code_system", "short_name", "category", "medicare", "cash_price", "gross_charge", "negotiated",
+            "mue", "bundled_into", "bundles", "ptp_pair_count", "fair_low", "fair_typical", "fair_high", "fair_basis",
+            "provenance"]
+    sub = {"medicare": ["amount", "basis", "source_id", "year"],
+           "mue": ["practitioner", "outpatient_hospital", "dme", "adjudication_indicator", "source_id"],
+           **{k: ["n", "min", "p10", "p50", "p90", "max"] for k in ("cash_price", "gross_charge", "negotiated")}}
+    source_ids = {x["id"] for x in read_json(DATA / "sources.json")}
+    seen = set()
+    for r in read_json(DATA / "benchmark.json"):
+        if list(r) != keys or any(list(r[k]) != v for k, v in sub.items()):
+            bad.append(f"benchmark.json: record {r.get('code')} does not match the record shape")
+            break
+        if r["code"] in seen or not set(r["provenance"]) <= source_ids:
+            bad.append(f"benchmark.json: record {r['code']} is duplicated or cites an unknown source")
+            break
+        seen.add(r["code"])
     if bad:
         raise SystemExit("check_outputs failed: " + "; ".join(bad))
 
@@ -1046,7 +1064,7 @@ def main(argv: list[str]) -> None:
         discover.main(force)
     if stage in ("all", "mrf"):
         import mrf
-        mrf.main()
+        mrf.main([a for a in argv if a.startswith("--")])
     if stage in ("all", "assemble"):
         stage_assemble(from_archive="--from-archive" in argv)
 

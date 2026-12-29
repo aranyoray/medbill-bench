@@ -40,12 +40,13 @@ import requests
 
 from common import EXTRACTS, TMP, UA, WORK, read_json, utc_now, write_json
 
-MAX_FILE_BYTES = 150 * 1024 * 1024       # skip any MRF larger than this as served
+# skip any MRF larger than this as served; MEDBILL_MAX_MB overrides it for a targeted pass
+MAX_FILE_BYTES = int(os.environ.get("MEDBILL_MAX_MB", "150")) * 1024 * 1024
 TOTAL_BYTE_BUDGET = 22 * 1024 ** 3       # stop sampling before 25 GB of downloads
 TARGET_HOSPITALS = 150                   # stop once this many files parse
 MAX_PER_DOMAIN = 2                       # at most two locations per health system site
-PARSE_TIMEOUT_S = 1500
-DOWNLOAD_TIMEOUT_S = 600                 # give up on a file that is still downloading after this
+PARSE_TIMEOUT_S = 2400                   # wall clock limit for one file, download and parse together
+DOWNLOAD_TIMEOUT_S = 1500                # give up on a file that is still downloading after this
 WORKERS = 16
 
 STATUS_DIR = WORK / "mrf_status"
@@ -362,6 +363,20 @@ def parse_file(path: Path, acc: Acc) -> dict:
     opener = gzip.open if kind == "gzip" else open
     with opener(path, "rb") as f:
         head = f.read(4096)
+    if kind == "gzip" and head[:2] == b"PK":
+        # a zip archive served with gzip transfer encoding: unwrap it once, then parse the zip
+        inner = path.with_suffix(".inner")
+        try:
+            with gzip.open(path, "rb") as src, open(inner, "wb") as dst:
+                while True:
+                    block = src.read(1 << 20)
+                    if not block:
+                        break
+                    dst.write(block)
+            return parse_file(inner, acc)
+        finally:
+            if inner.exists():
+                inner.unlink()
     if kind == "gzip":
         kind = "json" if head.lstrip(b"\xef\xbb\xbf \t\r\n")[:1] in (b"{", b"[") else "csv"
         container = "gzip"
@@ -421,7 +436,7 @@ def download(url: str, dest: Path) -> dict:
 
 
 def _alarm(signum, frame):
-    raise Skip(f"parse time limit of {PARSE_TIMEOUT_S} s reached")
+    raise Skip(f"time limit of {PARSE_TIMEOUT_S} s for one file reached")
 
 
 def process(job: dict) -> dict:
@@ -486,7 +501,7 @@ def build_queue() -> list[dict]:
             if not u.lower().startswith("http") or u in seen:
                 continue
             seen.add(u)
-            picks.append({"hid": hid_for(u), "domain": r["domain"], "state_hint": r["state_hint"],
+            picks.append({"hid": hid_for(u), "rank": len(picks), "domain": r["domain"], "state_hint": r["state_hint"],
                           "location_name": e.get("location_name", ""), "mrf_url": u,
                           "source_page_url": e.get("source_page_url")})
             if len(picks) >= MAX_PER_DOMAIN:
@@ -511,17 +526,43 @@ def build_queue() -> list[dict]:
     return queue
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    """Options, all optional:
+      --only-sites=a.org,b.org   work only on these sites of the frame
+      --retry-sites=a.org,b.org  forget earlier skips for these sites and try them again
+      --retry-reason=REGEX       forget earlier skips whose reason matches and try them again
+      --target=N                 stop after N parsed hospitals instead of TARGET_HOSPITALS
+      --max-per-site=N           take at most N locations per site instead of MAX_PER_DOMAIN
+    The size limit for a pass is set with the MEDBILL_MAX_MB environment variable.
+    """
+    opts = dict(a[2:].split("=", 1) for a in (argv or []) if a.startswith("--") and "=" in a)
+    target = int(opts.get("target", TARGET_HOSPITALS))
     STATUS_DIR.mkdir(parents=True, exist_ok=True)
     EXTRACTS.mkdir(parents=True, exist_ok=True)
     queue = build_queue()
+    if "only-sites" in opts:
+        keep = set(opts["only-sites"].split(","))
+        queue = [j for j in queue if j["domain"] in keep]
+    if "max-per-site" in opts:
+        queue = [j for j in queue if j["rank"] < int(opts["max-per-site"])]
     done = {p.stem: read_json(p) for p in STATUS_DIR.glob("*.json")}
+    retry_sites = set(opts.get("retry-sites", "").split(",")) - {""}
+    retry_re = re.compile(opts["retry-reason"]) if "retry-reason" in opts else None
+    for hid, s in list(done.items()):
+        if not s or s.get("ok"):
+            continue
+        if s["domain"] in retry_sites or (retry_re and retry_re.search(s.get("skip_reason") or "")):
+            # keep the bytes of the abandoned attempt in the download ledger
+            with open(WORK / "interrupted_bytes.txt", "a") as f:
+                f.write(f"{s.get('bytes', 0)}\n")
+            (STATUS_DIR / f"{hid}.json").unlink()
+            del done[hid]
     total_bytes = sum((s or {}).get("bytes", 0) for s in done.values())
     n_ok = sum(1 for s in done.values() if s and s.get("ok"))
     todo = [j for j in queue if j["hid"] not in done]
     print(f"mrf: queue {len(queue)}, already attempted {len(done)} ({n_ok} ok, "
-          f"{total_bytes / 1e9:.2f} GB), remaining {len(todo)}", flush=True)
-    if n_ok >= TARGET_HOSPITALS or not todo:
+          f"{total_bytes / 1e9:.2f} GB), remaining {len(todo)}, size limit {MAX_FILE_BYTES / 1e6:.0f} MB", flush=True)
+    if n_ok >= target or not todo:
         return
     ctx = mp.get_context("spawn")
     with ctx.Pool(WORKERS, maxtasksperchild=1) as pool:
@@ -534,7 +575,7 @@ def main() -> None:
                 if total_bytes + len(pending) * MAX_FILE_BYTES >= TOTAL_BYTE_BUDGET:
                     stop = True
                     break
-                if n_ok + len(pending) >= TARGET_HOSPITALS:
+                if n_ok + len(pending) >= target:
                     break
                 job = next(it, None)
                 if job is None:
@@ -558,10 +599,10 @@ def main() -> None:
                 else:
                     still.append(p)
             pending = still
-            if n_ok >= TARGET_HOSPITALS and not pending:
+            if n_ok >= target and not pending:
                 break
     print(f"mrf: done. {n_ok} hospitals parsed, {total_bytes / 1e9:.2f} GB downloaded in total", flush=True)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
