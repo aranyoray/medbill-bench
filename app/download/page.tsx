@@ -111,7 +111,7 @@ export default function DownloadPage() {
         <h2>Bill-audit task</h2>
         <div className="section-body">
           <p className="prose-line">
-            1,500 synthetic hospital bills with planted errors, a scorer and two rule-based baselines, for testing software that
+            1,500 generated hospital bills with planted errors, a scorer and two rule-based baselines, for testing software that
             checks bills. The files and their formats are in the{" "}
             <a href={`${site.repoUrl}/tree/main/task`}>task folder of the repository</a>, and the method is on the{" "}
             <Link href="/methodology">methodology page</Link>.

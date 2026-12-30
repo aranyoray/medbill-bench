@@ -1,6 +1,6 @@
 # Bill-audit task
 
-A test for software that checks itemised hospital bills: 1,500 synthetic bills
+A test for software that checks itemised hospital bills: 1,500 generated bills
 with planted errors, a scorer, and two rule-based baselines.
 
 The bills are made up. No patient data is involved. Every price on them is a
@@ -85,7 +85,7 @@ find overcharges without the hospital's own list.
 
 ## Limits
 
-- The bills are synthetic. Lines are drawn at random from one hospital's price
+- The bills are generated. Lines are drawn at random from one hospital's price
   list, so the mix of services is not what a real visit looks like.
 - Error rates are set by the generator. They say nothing about how often real
   bills are wrong.

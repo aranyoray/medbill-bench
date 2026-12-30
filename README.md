@@ -57,14 +57,14 @@ one with its URL, retrieval time and SHA-256 hash.
 | `data/sampling_frame_results.csv` | The hospital sampling frame and what each site returned. |
 | `data/mrf_skips.json` | Hospital price files that were attempted and not used, with the reason. |
 | `data/carereceipt_procedures.ts` | TypeScript drop-in: a typed `PROCEDURES` table for the CareReceipt bill-checking engine. |
-| `task/` | The bill-audit task: 1,500 synthetic bills with planted errors, a scorer and baselines. See `task/README.md`. |
+| `task/` | The bill-audit task: 1,500 generated bills with planted errors, a scorer and baselines. See `task/README.md`. |
 | `METHODOLOGY.md` | How every value is compiled and derived. |
 
 ## Bill-audit task
 
 `task/` holds a test for bill-checking software: 500 development and 1,000 test
 bills with planted duplicate, unbundled, over-unit and overcharged lines, a
-scorer, and two rule-based baselines. The bills are synthetic. Their prices are
+scorer, and two rule-based baselines. The bills are generated. Their prices are
 real hospitals' listed gross charges, and the errors follow the NCCI and MUE
 rules in this dataset.
 

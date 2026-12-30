@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the MedBill Bench bill-audit task.
 
-Writes synthetic itemised hospital bills with known, planted errors. Every
+Writes generated itemised hospital bills with known, planted errors. Every
 price is a real hospital's listed gross charge from data/hospital_prices.csv.gz,
 and every planted error is defined by a public rule in this dataset (NCCI
 procedure-to-procedure edits, MUE unit limits) or by the hospital's own list.
