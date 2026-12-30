@@ -200,7 +200,23 @@ Where the dataset cannot support a field, the previous hand-built value is kept 
 
 Stages: `cms` downloads the reference files, `discover` reads `cms-hpt.txt` on each site, `mrf` streams the hospital files, `assemble` writes `data/`. Each stage skips work that is already under `work/`. Hospitals replace their files during the year, so a from-scratch run on a later day samples different files and will not match the published hashes; `--from-archive` rebuilds the published numbers from `data/hospital_prices.csv.gz` and the cached CMS files.
 
-## 16. Limits
+## 16. Bill-audit task
+
+`task/generate.py` writes 500 development and 1,000 test bills from the published data, with a fixed seed. No patient data is used.
+
+**Bills.** Each bill takes one sampled hospital that lists a gross charge for at least 150 common codes. A common code is one with a published fair range. Codes with an outpatient hospital MUE of 0 are left out. A bill gets 4 to 12 correct lines on one or two dates, each charged at that hospital's median listed gross charge times the units. Correct lines never repeat a code, never form an NCCI pair, and stay within the MUE.
+
+**Lines that look wrong and are not.** With probability 0.25 each: a repeat that carries modifier 91, 76 or 77; a pair under a modifier-indicator-1 edit whose component carries modifier 59, XU or XS; a line with units exactly at the MUE.
+
+**Planted errors.** 35% of bills get none. The others get one to three, of different types: `duplicate` (a line repeated on its date with no modifier), `unbundled` (the column 2 code of a hospital outpatient PTP edit billed on the same date as its column 1 code, with indicator 0, or with indicator 1 and no modifier), `units` (1 to 3 units above the outpatient hospital MUE) and `overcharge` (a unit price 1.5 to 4 times the hospital's listed gross charge). An error is never planted on a line that already carries one.
+
+**Scoring.** A prediction is correct when bill, line and type match a label. `task/score.py` reports precision, recall and F1 by type and micro-averaged, and the share of error-free bills that were flagged.
+
+**Baselines.** `task/baseline.py` applies the duplicate, PTP and MUE rules, and one of two price rules: unit price above the national p90 gross charge (`national`), or more than 25% above the hospital's own listed gross charge (`hospital`). Results are in `task/baseline_results.json`. `hospital` scores 100% by construction and shows that the labels and the rules agree. The counts are in `task/summary.json`.
+
+**Limits.** Services are drawn at random from a price list and do not resemble a real visit. Error rates are the generator's. Test labels are public.
+
+## 17. Limits
 
 - The hospital sample is purposive and capped by file size, which leaves out the largest files. Large academic centres publish the largest files and are under-represented.
 - Two hospitals of one system often share a chargemaster. They count as two hospitals.

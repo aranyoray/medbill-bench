@@ -57,7 +57,22 @@ one with its URL, retrieval time and SHA-256 hash.
 | `data/sampling_frame_results.csv` | The hospital sampling frame and what each site returned. |
 | `data/mrf_skips.json` | Hospital price files that were attempted and not used, with the reason. |
 | `data/carereceipt_procedures.ts` | TypeScript drop-in: a typed `PROCEDURES` table for the CareReceipt bill-checking engine. |
+| `task/` | The bill-audit task: 1,500 synthetic bills with planted errors, a scorer and baselines. See `task/README.md`. |
 | `METHODOLOGY.md` | How every value is compiled and derived. |
+
+## Bill-audit task
+
+`task/` holds a test for bill-checking software: 500 development and 1,000 test
+bills with planted duplicate, unbundled, over-unit and overcharged lines, a
+scorer, and two rule-based baselines. The bills are synthetic. Their prices are
+real hospitals' listed gross charges, and the errors follow the NCCI and MUE
+rules in this dataset.
+
+    python3 task/score.py task/labels_test.jsonl my_predictions.jsonl
+
+On the test split a rule-based checker finds every structural error. Judging
+price from national figures alone reaches an F1 of 20.4 on overcharges and 63.8
+overall. Details, file formats and limits are in `task/README.md`.
 
 ## Record schema
 
@@ -222,7 +237,7 @@ endorsed by CMS or the AMA, and it is not billing, legal or medical advice.
 ```bibtex
 @misc{medbillbench2026,
   title        = {MedBill Bench: An Open Benchmark of US Medical Billing Codes Compiled from Public CMS Files},
-  author       = {{MedBill Bench contributors}},
+  author       = {Nigam, Anvesha and Taneja, Vittesh and Kumar, Shreyas},
   year         = {2026},
   version      = {1.0},
   howpublished = {\url{https://medbill-bench.vercel.app}},

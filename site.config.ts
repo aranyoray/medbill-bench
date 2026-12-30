@@ -10,7 +10,9 @@ export const site = {
   // Set to the paper's URL (DOI or IEEE Xplore page) once it is public.
   paperUrl: null as string | null,
   citationKey: "medbillbench2026",
-  citationAuthor: "{MedBill Bench contributors}",
+  // BibTeX form, then the form printed in the plain citation.
+  citationAuthor: "Nigam, Anvesha and Taneja, Vittesh and Kumar, Shreyas",
+  citationAuthorPlain: "A. Nigam, V. Taneja, and S. Kumar",
   citationTitle:
     "MedBill Bench: An Open Benchmark of US Medical Billing Codes Compiled from Public CMS Files",
   codeLicence: "MIT",

@@ -107,6 +107,18 @@ export default function DownloadPage() {
         </div>
       </section>
 
+      <section className="section" id="task">
+        <h2>Bill-audit task</h2>
+        <div className="section-body">
+          <p className="prose-line">
+            1,500 synthetic hospital bills with planted errors, a scorer and two rule-based baselines, for testing software that
+            checks bills. The files and their formats are in the{" "}
+            <a href={`${site.repoUrl}/tree/main/task`}>task folder of the repository</a>, and the method is on the{" "}
+            <Link href="/methodology">methodology page</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className="section" id="supporting">
         <h2>Supporting tables</h2>
         <div className="section-body">

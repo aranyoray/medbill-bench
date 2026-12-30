@@ -323,7 +323,7 @@ console.log(record.medicare, record.negotiated);`;
         <h2>How to cite</h2>
         <div className="section-body">
           <p className="prose-line">
-            {site.citationAuthor.replace(/[{}]/g, "")}, &ldquo;{site.citationTitle},&rdquo; version {site.version}, {site.year}. [Online].
+            {site.citationAuthorPlain}, &ldquo;{site.citationTitle},&rdquo; version {site.version}, {site.year}. [Online].
             Available: <a href={site.url}>{site.url}</a>
           </p>
           <CodeBlock title="BibTeX" code={bibtex} />

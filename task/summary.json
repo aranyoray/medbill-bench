@@ -1,0 +1,30 @@
+{
+  "seed": 20261230,
+  "hospitals_used": 179,
+  "splits": {
+    "dev": {
+      "bills": 500,
+      "lines": 5187,
+      "bills_without_errors": 174,
+      "errors": {
+        "duplicate": 163,
+        "unbundled": 142,
+        "units": 139,
+        "overcharge": 137
+      },
+      "errors_total": 581
+    },
+    "test": {
+      "bills": 1000,
+      "lines": 10276,
+      "bills_without_errors": 351,
+      "errors": {
+        "duplicate": 287,
+        "unbundled": 311,
+        "units": 291,
+        "overcharge": 289
+      },
+      "errors_total": 1178
+    }
+  }
+}
