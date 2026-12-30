@@ -6,7 +6,7 @@ export const site = {
   version: "1.0",
   year: 2026,
   url: "https://medbill-bench.vercel.app",
-  repoUrl: "https://github.com/aranyoray/medbill-bench",
+  repoUrl: "https://github.com/nigamanvesha/medbill-bench",
   // Set to the paper's URL (DOI or IEEE Xplore page) once it is public.
   paperUrl: null as string | null,
   citationKey: "medbillbench2026",

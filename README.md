@@ -241,6 +241,6 @@ endorsed by CMS or the AMA, and it is not billing, legal or medical advice.
   year         = {2026},
   version      = {1.0},
   howpublished = {\url{https://medbill-bench.vercel.app}},
-  note         = {Data and code: \url{https://github.com/aranyoray/medbill-bench}}
+  note         = {Data and code: \url{https://github.com/nigamanvesha/medbill-bench}}
 }
 ```
