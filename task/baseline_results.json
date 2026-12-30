@@ -25,23 +25,23 @@
       "fn": 0
     },
     "overcharge": {
-      "precision": 12.4,
-      "recall": 60.6,
-      "f1": 20.6,
-      "tp": 83,
-      "fp": 585,
-      "fn": 54
+      "precision": 12.6,
+      "recall": 59.9,
+      "f1": 20.8,
+      "tp": 82,
+      "fp": 571,
+      "fn": 55
     },
     "all": {
-      "precision": 47.4,
-      "recall": 90.7,
-      "f1": 62.3,
-      "tp": 527,
-      "fp": 585,
-      "fn": 54
+      "precision": 47.9,
+      "recall": 90.5,
+      "f1": 62.7,
+      "tp": 526,
+      "fp": 571,
+      "fn": 55
     },
     "clean_bills": 174,
-    "clean_bills_flagged_pct": 46.0
+    "clean_bills_flagged_pct": 45.4
   },
   "hospital_dev": {
     "duplicate": {
@@ -113,23 +113,23 @@
       "fn": 0
     },
     "overcharge": {
-      "precision": 12.7,
-      "recall": 52.6,
-      "f1": 20.4,
-      "tp": 152,
-      "fp": 1046,
-      "fn": 137
+      "precision": 12.8,
+      "recall": 52.9,
+      "f1": 20.6,
+      "tp": 153,
+      "fp": 1044,
+      "fn": 136
     },
     "all": {
-      "precision": 49.9,
-      "recall": 88.4,
+      "precision": 50.0,
+      "recall": 88.5,
       "f1": 63.8,
-      "tp": 1041,
-      "fp": 1046,
-      "fn": 137
+      "tp": 1042,
+      "fp": 1044,
+      "fn": 136
     },
     "clean_bills": 351,
-    "clean_bills_flagged_pct": 42.5
+    "clean_bills_flagged_pct": 41.6
   },
   "hospital_test": {
     "duplicate": {

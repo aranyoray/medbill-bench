@@ -71,7 +71,7 @@ rules in this dataset.
     python3 task/score.py task/labels_test.jsonl my_predictions.jsonl
 
 On the test split a rule-based checker finds every structural error. Judging
-price from national figures alone reaches an F1 of 20.4 on overcharges and 63.8
+price from national figures alone reaches an F1 of 20.6 on overcharges and 63.8
 overall. Details, file formats and limits are in `task/README.md`.
 
 ## Record schema

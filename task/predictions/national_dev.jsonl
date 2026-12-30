@@ -14,7 +14,7 @@
 {"bill_id": "dev-0014", "errors": [{"line": 4, "type": "unbundled"}]}
 {"bill_id": "dev-0015", "errors": [{"line": 1, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
 {"bill_id": "dev-0016", "errors": [{"line": 1, "type": "units"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "duplicate"}, {"line": 7, "type": "overcharge"}]}
-{"bill_id": "dev-0017", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "units"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
+{"bill_id": "dev-0017", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "units"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0018", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "duplicate"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 10, "type": "unbundled"}, {"line": 11, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0019", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}]}
 {"bill_id": "dev-0020", "errors": [{"line": 3, "type": "unbundled"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 10, "type": "duplicate"}, {"line": 12, "type": "overcharge"}]}
@@ -33,29 +33,29 @@
 {"bill_id": "dev-0033", "errors": [{"line": 2, "type": "units"}, {"line": 5, "type": "unbundled"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0034", "errors": [{"line": 1, "type": "units"}, {"line": 14, "type": "unbundled"}]}
 {"bill_id": "dev-0035", "errors": [{"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
-{"bill_id": "dev-0036", "errors": [{"line": 1, "type": "unbundled"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "units"}, {"line": 10, "type": "overcharge"}]}
+{"bill_id": "dev-0036", "errors": [{"line": 1, "type": "unbundled"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "units"}, {"line": 10, "type": "overcharge"}, {"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0037", "errors": [{"line": 4, "type": "unbundled"}, {"line": 9, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 14, "type": "duplicate"}]}
 {"bill_id": "dev-0038", "errors": [{"line": 8, "type": "units"}, {"line": 10, "type": "unbundled"}]}
 {"bill_id": "dev-0039", "errors": [{"line": 3, "type": "overcharge"}, {"line": 5, "type": "units"}]}
 {"bill_id": "dev-0040", "errors": [{"line": 5, "type": "duplicate"}]}
 {"bill_id": "dev-0041", "errors": [{"line": 2, "type": "unbundled"}, {"line": 5, "type": "overcharge"}]}
 {"bill_id": "dev-0042", "errors": [{"line": 3, "type": "overcharge"}, {"line": 5, "type": "duplicate"}, {"line": 6, "type": "unbundled"}]}
-{"bill_id": "dev-0043", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "units"}, {"line": 2, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 10, "type": "unbundled"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
+{"bill_id": "dev-0043", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 10, "type": "unbundled"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0044", "errors": []}
 {"bill_id": "dev-0045", "errors": []}
 {"bill_id": "dev-0046", "errors": [{"line": 7, "type": "units"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "duplicate"}, {"line": 11, "type": "unbundled"}]}
 {"bill_id": "dev-0047", "errors": [{"line": 2, "type": "unbundled"}]}
 {"bill_id": "dev-0048", "errors": [{"line": 2, "type": "overcharge"}, {"line": 5, "type": "unbundled"}, {"line": 5, "type": "overcharge"}, {"line": 8, "type": "overcharge"}]}
-{"bill_id": "dev-0049", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
+{"bill_id": "dev-0049", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0050", "errors": [{"line": 7, "type": "units"}]}
-{"bill_id": "dev-0051", "errors": [{"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
+{"bill_id": "dev-0051", "errors": []}
 {"bill_id": "dev-0052", "errors": []}
 {"bill_id": "dev-0053", "errors": [{"line": 4, "type": "units"}, {"line": 5, "type": "duplicate"}, {"line": 6, "type": "unbundled"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0054", "errors": [{"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0055", "errors": [{"line": 2, "type": "units"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 8, "type": "unbundled"}]}
-{"bill_id": "dev-0056", "errors": [{"line": 3, "type": "overcharge"}, {"line": 9, "type": "unbundled"}]}
+{"bill_id": "dev-0056", "errors": [{"line": 9, "type": "unbundled"}]}
 {"bill_id": "dev-0057", "errors": []}
-{"bill_id": "dev-0058", "errors": [{"line": 3, "type": "units"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
+{"bill_id": "dev-0058", "errors": [{"line": 3, "type": "units"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
 {"bill_id": "dev-0059", "errors": [{"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}]}
 {"bill_id": "dev-0060", "errors": [{"line": 2, "type": "overcharge"}]}
 {"bill_id": "dev-0061", "errors": [{"line": 4, "type": "duplicate"}, {"line": 13, "type": "units"}]}
@@ -64,7 +64,7 @@
 {"bill_id": "dev-0064", "errors": []}
 {"bill_id": "dev-0065", "errors": [{"line": 1, "type": "units"}, {"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "duplicate"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}]}
 {"bill_id": "dev-0066", "errors": [{"line": 5, "type": "overcharge"}]}
-{"bill_id": "dev-0067", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
+{"bill_id": "dev-0067", "errors": [{"line": 2, "type": "overcharge"}, {"line": 4, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0068", "errors": [{"line": 4, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "unbundled"}]}
 {"bill_id": "dev-0069", "errors": [{"line": 2, "type": "units"}, {"line": 7, "type": "duplicate"}, {"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0070", "errors": [{"line": 3, "type": "unbundled"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "duplicate"}, {"line": 7, "type": "overcharge"}]}
@@ -72,7 +72,7 @@
 {"bill_id": "dev-0072", "errors": []}
 {"bill_id": "dev-0073", "errors": []}
 {"bill_id": "dev-0074", "errors": [{"line": 1, "type": "overcharge"}]}
-{"bill_id": "dev-0075", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "unbundled"}, {"line": 2, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
+{"bill_id": "dev-0075", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "unbundled"}, {"line": 2, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
 {"bill_id": "dev-0076", "errors": []}
 {"bill_id": "dev-0077", "errors": []}
 {"bill_id": "dev-0078", "errors": []}
@@ -90,7 +90,7 @@
 {"bill_id": "dev-0090", "errors": [{"line": 1, "type": "overcharge"}]}
 {"bill_id": "dev-0091", "errors": [{"line": 3, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0092", "errors": [{"line": 4, "type": "overcharge"}, {"line": 7, "type": "unbundled"}]}
-{"bill_id": "dev-0093", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "unbundled"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "duplicate"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
+{"bill_id": "dev-0093", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "unbundled"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "duplicate"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0094", "errors": [{"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 12, "type": "duplicate"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0095", "errors": [{"line": 6, "type": "overcharge"}]}
 {"bill_id": "dev-0096", "errors": [{"line": 3, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
@@ -114,7 +114,7 @@
 {"bill_id": "dev-0114", "errors": [{"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}]}
 {"bill_id": "dev-0115", "errors": [{"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0116", "errors": [{"line": 1, "type": "units"}]}
-{"bill_id": "dev-0117", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
+{"bill_id": "dev-0117", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0118", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "units"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0119", "errors": [{"line": 2, "type": "unbundled"}, {"line": 11, "type": "duplicate"}]}
 {"bill_id": "dev-0120", "errors": []}
@@ -140,7 +140,7 @@
 {"bill_id": "dev-0140", "errors": [{"line": 2, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "unbundled"}, {"line": 8, "type": "overcharge"}]}
 {"bill_id": "dev-0141", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}]}
 {"bill_id": "dev-0142", "errors": [{"line": 2, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 7, "type": "duplicate"}, {"line": 7, "type": "overcharge"}]}
-{"bill_id": "dev-0143", "errors": [{"line": 3, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 15, "type": "unbundled"}]}
+{"bill_id": "dev-0143", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 15, "type": "unbundled"}]}
 {"bill_id": "dev-0144", "errors": [{"line": 5, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0145", "errors": [{"line": 5, "type": "overcharge"}, {"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0146", "errors": [{"line": 8, "type": "overcharge"}]}
@@ -180,7 +180,7 @@
 {"bill_id": "dev-0180", "errors": [{"line": 6, "type": "units"}]}
 {"bill_id": "dev-0181", "errors": []}
 {"bill_id": "dev-0182", "errors": [{"line": 5, "type": "overcharge"}, {"line": 9, "type": "overcharge"}]}
-{"bill_id": "dev-0183", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
+{"bill_id": "dev-0183", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
 {"bill_id": "dev-0184", "errors": []}
 {"bill_id": "dev-0185", "errors": [{"line": 1, "type": "unbundled"}]}
 {"bill_id": "dev-0186", "errors": []}
@@ -213,17 +213,17 @@
 {"bill_id": "dev-0213", "errors": [{"line": 3, "type": "overcharge"}, {"line": 4, "type": "unbundled"}]}
 {"bill_id": "dev-0214", "errors": [{"line": 15, "type": "unbundled"}]}
 {"bill_id": "dev-0215", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
-{"bill_id": "dev-0216", "errors": [{"line": 6, "type": "units"}, {"line": 11, "type": "overcharge"}, {"line": 14, "type": "duplicate"}]}
+{"bill_id": "dev-0216", "errors": [{"line": 6, "type": "units"}, {"line": 14, "type": "duplicate"}]}
 {"bill_id": "dev-0217", "errors": [{"line": 9, "type": "overcharge"}]}
 {"bill_id": "dev-0218", "errors": [{"line": 11, "type": "duplicate"}]}
 {"bill_id": "dev-0219", "errors": [{"line": 3, "type": "units"}]}
 {"bill_id": "dev-0220", "errors": []}
-{"bill_id": "dev-0221", "errors": [{"line": 1, "type": "overcharge"}, {"line": 5, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "unbundled"}, {"line": 14, "type": "overcharge"}]}
+{"bill_id": "dev-0221", "errors": [{"line": 5, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "unbundled"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0222", "errors": [{"line": 4, "type": "duplicate"}, {"line": 5, "type": "unbundled"}]}
 {"bill_id": "dev-0223", "errors": [{"line": 12, "type": "units"}]}
 {"bill_id": "dev-0224", "errors": []}
 {"bill_id": "dev-0225", "errors": [{"line": 2, "type": "units"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 6, "type": "unbundled"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
-{"bill_id": "dev-0226", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}]}
+{"bill_id": "dev-0226", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0227", "errors": [{"line": 2, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0228", "errors": [{"line": 2, "type": "unbundled"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0229", "errors": [{"line": 6, "type": "overcharge"}]}
@@ -231,7 +231,7 @@
 {"bill_id": "dev-0231", "errors": []}
 {"bill_id": "dev-0232", "errors": [{"line": 9, "type": "overcharge"}, {"line": 10, "type": "duplicate"}]}
 {"bill_id": "dev-0233", "errors": [{"line": 2, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
-{"bill_id": "dev-0234", "errors": [{"line": 7, "type": "overcharge"}, {"line": 12, "type": "duplicate"}]}
+{"bill_id": "dev-0234", "errors": [{"line": 12, "type": "duplicate"}]}
 {"bill_id": "dev-0235", "errors": [{"line": 9, "type": "unbundled"}]}
 {"bill_id": "dev-0236", "errors": [{"line": 11, "type": "duplicate"}]}
 {"bill_id": "dev-0237", "errors": []}
@@ -247,7 +247,7 @@
 {"bill_id": "dev-0247", "errors": [{"line": 2, "type": "overcharge"}]}
 {"bill_id": "dev-0248", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "units"}]}
 {"bill_id": "dev-0249", "errors": [{"line": 1, "type": "unbundled"}, {"line": 5, "type": "duplicate"}]}
-{"bill_id": "dev-0250", "errors": [{"line": 4, "type": "overcharge"}, {"line": 8, "type": "unbundled"}, {"line": 12, "type": "duplicate"}]}
+{"bill_id": "dev-0250", "errors": [{"line": 4, "type": "overcharge"}, {"line": 8, "type": "unbundled"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "duplicate"}]}
 {"bill_id": "dev-0251", "errors": [{"line": 3, "type": "units"}, {"line": 5, "type": "duplicate"}]}
 {"bill_id": "dev-0252", "errors": []}
 {"bill_id": "dev-0253", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "unbundled"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "units"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
@@ -258,7 +258,7 @@
 {"bill_id": "dev-0258", "errors": [{"line": 3, "type": "units"}, {"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0259", "errors": [{"line": 9, "type": "duplicate"}, {"line": 11, "type": "units"}]}
 {"bill_id": "dev-0260", "errors": []}
-{"bill_id": "dev-0261", "errors": [{"line": 2, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
+{"bill_id": "dev-0261", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0262", "errors": [{"line": 4, "type": "units"}, {"line": 7, "type": "unbundled"}, {"line": 8, "type": "duplicate"}, {"line": 9, "type": "overcharge"}]}
 {"bill_id": "dev-0263", "errors": [{"line": 1, "type": "units"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}]}
 {"bill_id": "dev-0264", "errors": [{"line": 7, "type": "units"}]}
@@ -268,13 +268,13 @@
 {"bill_id": "dev-0268", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "units"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0269", "errors": [{"line": 12, "type": "duplicate"}, {"line": 13, "type": "units"}]}
 {"bill_id": "dev-0270", "errors": [{"line": 2, "type": "duplicate"}]}
-{"bill_id": "dev-0271", "errors": [{"line": 7, "type": "overcharge"}, {"line": 10, "type": "duplicate"}]}
+{"bill_id": "dev-0271", "errors": [{"line": 4, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 10, "type": "duplicate"}]}
 {"bill_id": "dev-0272", "errors": []}
 {"bill_id": "dev-0273", "errors": []}
-{"bill_id": "dev-0274", "errors": [{"line": 1, "type": "overcharge"}, {"line": 6, "type": "overcharge"}]}
+{"bill_id": "dev-0274", "errors": [{"line": 1, "type": "overcharge"}]}
 {"bill_id": "dev-0275", "errors": []}
 {"bill_id": "dev-0276", "errors": [{"line": 7, "type": "unbundled"}, {"line": 9, "type": "duplicate"}, {"line": 13, "type": "units"}]}
-{"bill_id": "dev-0277", "errors": [{"line": 3, "type": "overcharge"}]}
+{"bill_id": "dev-0277", "errors": []}
 {"bill_id": "dev-0278", "errors": [{"line": 9, "type": "unbundled"}]}
 {"bill_id": "dev-0279", "errors": [{"line": 4, "type": "overcharge"}, {"line": 9, "type": "duplicate"}, {"line": 12, "type": "unbundled"}, {"line": 18, "type": "overcharge"}]}
 {"bill_id": "dev-0280", "errors": [{"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
@@ -284,7 +284,7 @@
 {"bill_id": "dev-0284", "errors": [{"line": 2, "type": "units"}, {"line": 4, "type": "duplicate"}, {"line": 8, "type": "unbundled"}]}
 {"bill_id": "dev-0285", "errors": [{"line": 5, "type": "overcharge"}]}
 {"bill_id": "dev-0286", "errors": [{"line": 1, "type": "overcharge"}, {"line": 5, "type": "duplicate"}]}
-{"bill_id": "dev-0287", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "units"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
+{"bill_id": "dev-0287", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "units"}, {"line": 5, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
 {"bill_id": "dev-0288", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "unbundled"}, {"line": 13, "type": "overcharge"}, {"line": 14, "type": "units"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0289", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 13, "type": "duplicate"}, {"line": 13, "type": "overcharge"}]}
 {"bill_id": "dev-0290", "errors": [{"line": 5, "type": "overcharge"}]}
@@ -308,11 +308,11 @@
 {"bill_id": "dev-0308", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}]}
 {"bill_id": "dev-0309", "errors": [{"line": 4, "type": "unbundled"}, {"line": 7, "type": "duplicate"}]}
 {"bill_id": "dev-0310", "errors": [{"line": 4, "type": "unbundled"}, {"line": 6, "type": "units"}, {"line": 9, "type": "overcharge"}]}
-{"bill_id": "dev-0311", "errors": [{"line": 1, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 11, "type": "duplicate"}]}
-{"bill_id": "dev-0312", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "duplicate"}, {"line": 7, "type": "overcharge"}]}
+{"bill_id": "dev-0311", "errors": [{"line": 1, "type": "units"}, {"line": 11, "type": "duplicate"}]}
+{"bill_id": "dev-0312", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0313", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "duplicate"}, {"line": 6, "type": "overcharge"}]}
 {"bill_id": "dev-0314", "errors": [{"line": 4, "type": "unbundled"}, {"line": 8, "type": "units"}]}
-{"bill_id": "dev-0315", "errors": [{"line": 2, "type": "unbundled"}, {"line": 7, "type": "duplicate"}, {"line": 14, "type": "overcharge"}]}
+{"bill_id": "dev-0315", "errors": [{"line": 2, "type": "unbundled"}, {"line": 7, "type": "duplicate"}]}
 {"bill_id": "dev-0316", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "units"}, {"line": 8, "type": "overcharge"}]}
 {"bill_id": "dev-0317", "errors": [{"line": 3, "type": "overcharge"}, {"line": 10, "type": "unbundled"}]}
 {"bill_id": "dev-0318", "errors": [{"line": 4, "type": "units"}, {"line": 7, "type": "duplicate"}]}
@@ -335,14 +335,14 @@
 {"bill_id": "dev-0335", "errors": []}
 {"bill_id": "dev-0336", "errors": []}
 {"bill_id": "dev-0337", "errors": [{"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 13, "type": "duplicate"}, {"line": 13, "type": "overcharge"}]}
-{"bill_id": "dev-0338", "errors": []}
+{"bill_id": "dev-0338", "errors": [{"line": 4, "type": "overcharge"}]}
 {"bill_id": "dev-0339", "errors": [{"line": 3, "type": "unbundled"}]}
 {"bill_id": "dev-0340", "errors": [{"line": 12, "type": "duplicate"}]}
 {"bill_id": "dev-0341", "errors": []}
 {"bill_id": "dev-0342", "errors": [{"line": 1, "type": "units"}, {"line": 2, "type": "unbundled"}, {"line": 3, "type": "overcharge"}, {"line": 10, "type": "duplicate"}]}
 {"bill_id": "dev-0343", "errors": [{"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 7, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 11, "type": "duplicate"}]}
 {"bill_id": "dev-0344", "errors": [{"line": 5, "type": "duplicate"}, {"line": 6, "type": "units"}]}
-{"bill_id": "dev-0345", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "unbundled"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 11, "type": "overcharge"}]}
+{"bill_id": "dev-0345", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "unbundled"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0346", "errors": [{"line": 3, "type": "duplicate"}, {"line": 8, "type": "units"}]}
 {"bill_id": "dev-0347", "errors": [{"line": 5, "type": "unbundled"}]}
 {"bill_id": "dev-0348", "errors": [{"line": 3, "type": "units"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
@@ -351,7 +351,7 @@
 {"bill_id": "dev-0351", "errors": [{"line": 3, "type": "unbundled"}, {"line": 11, "type": "units"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0352", "errors": [{"line": 2, "type": "units"}, {"line": 7, "type": "duplicate"}]}
 {"bill_id": "dev-0353", "errors": [{"line": 2, "type": "unbundled"}, {"line": 8, "type": "duplicate"}]}
-{"bill_id": "dev-0354", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "units"}]}
+{"bill_id": "dev-0354", "errors": [{"line": 4, "type": "units"}]}
 {"bill_id": "dev-0355", "errors": [{"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}]}
 {"bill_id": "dev-0356", "errors": [{"line": 1, "type": "overcharge"}]}
 {"bill_id": "dev-0357", "errors": [{"line": 1, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 8, "type": "overcharge"}]}
@@ -359,20 +359,20 @@
 {"bill_id": "dev-0359", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "duplicate"}, {"line": 4, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 9, "type": "unbundled"}]}
 {"bill_id": "dev-0360", "errors": [{"line": 5, "type": "overcharge"}, {"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0361", "errors": [{"line": 4, "type": "duplicate"}, {"line": 11, "type": "overcharge"}]}
-{"bill_id": "dev-0362", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
+{"bill_id": "dev-0362", "errors": [{"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0363", "errors": [{"line": 6, "type": "units"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "unbundled"}, {"line": 10, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
 {"bill_id": "dev-0364", "errors": [{"line": 8, "type": "duplicate"}]}
 {"bill_id": "dev-0365", "errors": []}
 {"bill_id": "dev-0366", "errors": [{"line": 7, "type": "duplicate"}]}
 {"bill_id": "dev-0367", "errors": [{"line": 12, "type": "overcharge"}]}
-{"bill_id": "dev-0368", "errors": [{"line": 2, "type": "unbundled"}, {"line": 3, "type": "overcharge"}, {"line": 8, "type": "overcharge"}]}
-{"bill_id": "dev-0369", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 8, "type": "duplicate"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
+{"bill_id": "dev-0368", "errors": [{"line": 2, "type": "unbundled"}, {"line": 8, "type": "overcharge"}]}
+{"bill_id": "dev-0369", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "duplicate"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0370", "errors": []}
 {"bill_id": "dev-0371", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 6, "type": "units"}, {"line": 13, "type": "duplicate"}]}
 {"bill_id": "dev-0372", "errors": []}
 {"bill_id": "dev-0373", "errors": []}
 {"bill_id": "dev-0374", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
-{"bill_id": "dev-0375", "errors": [{"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}]}
+{"bill_id": "dev-0375", "errors": [{"line": 2, "type": "overcharge"}]}
 {"bill_id": "dev-0376", "errors": [{"line": 2, "type": "unbundled"}, {"line": 5, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 11, "type": "duplicate"}, {"line": 12, "type": "units"}]}
 {"bill_id": "dev-0377", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}]}
 {"bill_id": "dev-0378", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
@@ -387,8 +387,8 @@
 {"bill_id": "dev-0387", "errors": [{"line": 7, "type": "units"}]}
 {"bill_id": "dev-0388", "errors": [{"line": 4, "type": "unbundled"}, {"line": 9, "type": "duplicate"}]}
 {"bill_id": "dev-0389", "errors": []}
-{"bill_id": "dev-0390", "errors": [{"line": 5, "type": "overcharge"}, {"line": 8, "type": "units"}, {"line": 15, "type": "overcharge"}]}
-{"bill_id": "dev-0391", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "unbundled"}, {"line": 10, "type": "overcharge"}]}
+{"bill_id": "dev-0390", "errors": [{"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 8, "type": "units"}, {"line": 15, "type": "overcharge"}]}
+{"bill_id": "dev-0391", "errors": [{"line": 1, "type": "overcharge"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "unbundled"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0392", "errors": [{"line": 4, "type": "unbundled"}, {"line": 7, "type": "overcharge"}]}
 {"bill_id": "dev-0393", "errors": []}
 {"bill_id": "dev-0394", "errors": [{"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 13, "type": "duplicate"}, {"line": 13, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
@@ -409,7 +409,7 @@
 {"bill_id": "dev-0409", "errors": [{"line": 5, "type": "duplicate"}]}
 {"bill_id": "dev-0410", "errors": [{"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0411", "errors": [{"line": 2, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 12, "type": "unbundled"}]}
-{"bill_id": "dev-0412", "errors": [{"line": 1, "type": "unbundled"}, {"line": 8, "type": "units"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "duplicate"}]}
+{"bill_id": "dev-0412", "errors": [{"line": 1, "type": "unbundled"}, {"line": 8, "type": "units"}, {"line": 12, "type": "duplicate"}]}
 {"bill_id": "dev-0413", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0414", "errors": [{"line": 7, "type": "unbundled"}]}
 {"bill_id": "dev-0415", "errors": [{"line": 11, "type": "duplicate"}]}
@@ -446,9 +446,9 @@
 {"bill_id": "dev-0446", "errors": [{"line": 2, "type": "units"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "duplicate"}]}
 {"bill_id": "dev-0447", "errors": [{"line": 1, "type": "overcharge"}, {"line": 5, "type": "overcharge"}]}
 {"bill_id": "dev-0448", "errors": [{"line": 4, "type": "overcharge"}, {"line": 6, "type": "duplicate"}, {"line": 7, "type": "overcharge"}]}
-{"bill_id": "dev-0449", "errors": [{"line": 2, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
+{"bill_id": "dev-0449", "errors": [{"line": 2, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
 {"bill_id": "dev-0450", "errors": [{"line": 7, "type": "duplicate"}, {"line": 8, "type": "overcharge"}]}
-{"bill_id": "dev-0451", "errors": [{"line": 5, "type": "overcharge"}, {"line": 7, "type": "overcharge"}]}
+{"bill_id": "dev-0451", "errors": [{"line": 7, "type": "overcharge"}]}
 {"bill_id": "dev-0452", "errors": [{"line": 5, "type": "duplicate"}]}
 {"bill_id": "dev-0453", "errors": [{"line": 8, "type": "overcharge"}]}
 {"bill_id": "dev-0454", "errors": []}
@@ -462,7 +462,7 @@
 {"bill_id": "dev-0462", "errors": []}
 {"bill_id": "dev-0463", "errors": [{"line": 4, "type": "units"}, {"line": 5, "type": "duplicate"}, {"line": 8, "type": "unbundled"}]}
 {"bill_id": "dev-0464", "errors": [{"line": 1, "type": "units"}, {"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}]}
-{"bill_id": "dev-0465", "errors": [{"line": 6, "type": "overcharge"}, {"line": 9, "type": "overcharge"}]}
+{"bill_id": "dev-0465", "errors": []}
 {"bill_id": "dev-0466", "errors": [{"line": 11, "type": "unbundled"}]}
 {"bill_id": "dev-0467", "errors": [{"line": 1, "type": "overcharge"}, {"line": 9, "type": "duplicate"}]}
 {"bill_id": "dev-0468", "errors": [{"line": 5, "type": "units"}]}
@@ -470,14 +470,14 @@
 {"bill_id": "dev-0470", "errors": [{"line": 6, "type": "overcharge"}]}
 {"bill_id": "dev-0471", "errors": [{"line": 2, "type": "units"}, {"line": 4, "type": "duplicate"}]}
 {"bill_id": "dev-0472", "errors": []}
-{"bill_id": "dev-0473", "errors": [{"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 11, "type": "unbundled"}]}
+{"bill_id": "dev-0473", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 11, "type": "unbundled"}]}
 {"bill_id": "dev-0474", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 4, "type": "overcharge"}]}
-{"bill_id": "dev-0475", "errors": [{"line": 2, "type": "units"}, {"line": 2, "type": "overcharge"}]}
+{"bill_id": "dev-0475", "errors": [{"line": 2, "type": "units"}, {"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}]}
 {"bill_id": "dev-0476", "errors": [{"line": 5, "type": "overcharge"}, {"line": 7, "type": "units"}]}
 {"bill_id": "dev-0477", "errors": [{"line": 4, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}]}
 {"bill_id": "dev-0478", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "unbundled"}, {"line": 13, "type": "duplicate"}]}
 {"bill_id": "dev-0479", "errors": [{"line": 5, "type": "duplicate"}, {"line": 7, "type": "units"}, {"line": 12, "type": "unbundled"}]}
-{"bill_id": "dev-0480", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
+{"bill_id": "dev-0480", "errors": [{"line": 2, "type": "overcharge"}, {"line": 3, "type": "overcharge"}, {"line": 5, "type": "overcharge"}, {"line": 6, "type": "overcharge"}, {"line": 7, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 12, "type": "overcharge"}, {"line": 13, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}
 {"bill_id": "dev-0481", "errors": [{"line": 5, "type": "unbundled"}]}
 {"bill_id": "dev-0482", "errors": [{"line": 3, "type": "overcharge"}, {"line": 8, "type": "duplicate"}, {"line": 9, "type": "unbundled"}, {"line": 9, "type": "overcharge"}, {"line": 11, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
 {"bill_id": "dev-0483", "errors": [{"line": 1, "type": "overcharge"}, {"line": 3, "type": "duplicate"}]}
@@ -492,7 +492,7 @@
 {"bill_id": "dev-0492", "errors": [{"line": 5, "type": "units"}, {"line": 7, "type": "overcharge"}, {"line": 10, "type": "overcharge"}, {"line": 12, "type": "overcharge"}]}
 {"bill_id": "dev-0493", "errors": [{"line": 6, "type": "duplicate"}]}
 {"bill_id": "dev-0494", "errors": [{"line": 2, "type": "overcharge"}, {"line": 7, "type": "units"}, {"line": 10, "type": "duplicate"}, {"line": 10, "type": "overcharge"}, {"line": 13, "type": "overcharge"}]}
-{"bill_id": "dev-0495", "errors": [{"line": 6, "type": "overcharge"}, {"line": 9, "type": "overcharge"}, {"line": 10, "type": "duplicate"}, {"line": 11, "type": "units"}, {"line": 11, "type": "overcharge"}]}
+{"bill_id": "dev-0495", "errors": [{"line": 9, "type": "overcharge"}, {"line": 10, "type": "duplicate"}, {"line": 11, "type": "units"}, {"line": 11, "type": "overcharge"}]}
 {"bill_id": "dev-0496", "errors": [{"line": 6, "type": "unbundled"}, {"line": 11, "type": "duplicate"}]}
 {"bill_id": "dev-0497", "errors": [{"line": 3, "type": "overcharge"}, {"line": 8, "type": "overcharge"}, {"line": 10, "type": "overcharge"}]}
 {"bill_id": "dev-0498", "errors": [{"line": 1, "type": "overcharge"}, {"line": 4, "type": "unbundled"}, {"line": 4, "type": "overcharge"}, {"line": 14, "type": "overcharge"}]}

@@ -62,7 +62,7 @@ Test split, 1,000 bills, 10,276 lines, 1,178 errors. Reproduce with
 
 | Baseline | Duplicate F1 | Unbundled F1 | Units F1 | Overcharge F1 | All: P | All: R | All: F1 | Clean bills flagged |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `national` | 100.0 | 100.0 | 100.0 | 20.4 | 49.9 | 88.4 | 63.8 | 42.5% |
+| `national` | 100.0 | 100.0 | 100.0 | 20.6 | 50.0 | 88.5 | 63.8 | 41.6% |
 | `hospital` | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 0.0% |
 
 `national` knows only the national figures in `benchmark.json`: it calls a

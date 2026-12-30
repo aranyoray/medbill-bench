@@ -278,13 +278,13 @@
  },
  {
   "id": "hpt_mrf_sample_2026",
-  "title": "Hospital price transparency machine-readable files, sample of 184 hospitals",
+  "title": "Hospital price transparency machine-readable files, sample of 199 hospitals",
   "publisher": "Individual hospitals, listed in data/hospitals.json",
   "url": "data/hospitals.json",
   "landing_page": "https://github.com/CMSgov/hospital-price-transparency",
-  "retrieved_utc": "2026-12-29T15:28:44Z",
-  "version_or_quarter": "files live on 2026-12-29",
-  "sha256": "ec8316a357002d05c4ed7c56e1d71fd44b7980d50f5bb8ef000641b2915a96ec",
+  "retrieved_utc": "2026-12-30T14:19:37Z",
+  "version_or_quarter": "files live between 2026-12-29 and 2026-12-30",
+  "sha256": "0b39b643d51c9cefe2e52adf8fbdded517b2c72528c68df084042fcd96f4adfc",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "members": [
    "hpt_mrf_da4a4c6c33",
@@ -307,9 +307,12 @@
    "hpt_mrf_0e5ae17010",
    "hpt_mrf_f47e927a0f",
    "hpt_mrf_f08f31b7cf",
+   "hpt_mrf_aab9dada82",
+   "hpt_mrf_58f84a104f",
    "hpt_mrf_df70fb2c64",
    "hpt_mrf_5e607b8789",
    "hpt_mrf_aee2bdfb32",
+   "hpt_mrf_b8d9a0d5d3",
    "hpt_mrf_5060e11bd5",
    "hpt_mrf_64a1c64a19",
    "hpt_mrf_a51e2e1c3d",
@@ -332,6 +335,7 @@
    "hpt_mrf_3a3963f09f",
    "hpt_mrf_51805a0476",
    "hpt_mrf_0effb34609",
+   "hpt_mrf_23ec2e74db",
    "hpt_mrf_8442facdd3",
    "hpt_mrf_2258ea1dcb",
    "hpt_mrf_4ae371a42b",
@@ -349,6 +353,7 @@
    "hpt_mrf_e5ffbd7498",
    "hpt_mrf_37dfe9818b",
    "hpt_mrf_3e18b2de72",
+   "hpt_mrf_34075549ce",
    "hpt_mrf_7ae2b5a47e",
    "hpt_mrf_8e9d31a72c",
    "hpt_mrf_020ec2d0ce",
@@ -379,7 +384,9 @@
    "hpt_mrf_d7fae9c8e6",
    "hpt_mrf_d015d108e0",
    "hpt_mrf_0e208b0157",
+   "hpt_mrf_f6b77adb0e",
    "hpt_mrf_f4d1038ac3",
+   "hpt_mrf_4ea9e32fac",
    "hpt_mrf_240435f82d",
    "hpt_mrf_dc12d50589",
    "hpt_mrf_e55f43c133",
@@ -394,6 +401,7 @@
    "hpt_mrf_184d4c78f6",
    "hpt_mrf_6b4da427dc",
    "hpt_mrf_7c3154cee7",
+   "hpt_mrf_97a2a9d18c",
    "hpt_mrf_6a87cfaea4",
    "hpt_mrf_5fa9d5ee76",
    "hpt_mrf_ff48f88ea9",
@@ -411,8 +419,11 @@
    "hpt_mrf_323e7b0319",
    "hpt_mrf_6233a48581",
    "hpt_mrf_57e13fe863",
+   "hpt_mrf_a29e9deafc",
    "hpt_mrf_1a59be69db",
    "hpt_mrf_709d5836aa",
+   "hpt_mrf_a736b0023f",
+   "hpt_mrf_44c9487ae7",
    "hpt_mrf_5679bcd8d1",
    "hpt_mrf_a362aa6074",
    "hpt_mrf_0964a32c65",
@@ -427,6 +438,7 @@
    "hpt_mrf_ca99595607",
    "hpt_mrf_2bba31b305",
    "hpt_mrf_5ad6807a80",
+   "hpt_mrf_31dfec776e",
    "hpt_mrf_3f84ac0226",
    "hpt_mrf_79f7d627fe",
    "hpt_mrf_5db4c1d8d8",
@@ -447,6 +459,7 @@
    "hpt_mrf_0cfe8a44ef",
    "hpt_mrf_6767b510cd",
    "hpt_mrf_6996bab1db",
+   "hpt_mrf_b5b31842eb",
    "hpt_mrf_dae06f5aec",
    "hpt_mrf_47d853b0ad",
    "hpt_mrf_a696c8ae46",
@@ -468,8 +481,10 @@
    "hpt_mrf_69045bc4eb",
    "hpt_mrf_e909a7ec65",
    "hpt_mrf_0bc2bcf237",
+   "hpt_mrf_5921eaba04",
    "hpt_mrf_26c775c360",
    "hpt_mrf_76013b5cce",
+   "hpt_mrf_411599ddf5",
    "hpt_mrf_b1db49e4fc"
   ],
   "sha256_note": "sha256 of the sorted member sha256 strings joined together"
@@ -735,6 +750,32 @@
   "group": "hpt_mrf_sample_2026"
  },
  {
+  "id": "hpt_mrf_aab9dada82",
+  "title": "Standard charges machine-readable file, Ronald Reagan UCLA Medical Center",
+  "publisher": "Ronald Reagan UCLA Medical Center",
+  "url": "https://www.uclahealth.org/sites/default/files/cms-hpt/956006143_ronald-reagan-ucla-medical-center_standardcharges.json",
+  "landing_page": "https://www.uclahealth.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:49:26Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-03-29",
+  "sha256": "97215d1ec3a3c1ec872d65a6f36a744ba14b7628c311471044e5280b9251c5a6",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 499979594,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_58f84a104f",
+  "title": "Standard charges machine-readable file, Stanford Health Care",
+  "publisher": "Stanford Health Care",
+  "url": "https://stanfordhealthcare.org/content/dam/SHC/patientsandvisitors/pricingtransparency/946174066_stanford-health-care_standardcharges.json",
+  "landing_page": "https://www.stanfordhealthcare.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:59:07Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-04-01",
+  "sha256": "0b2bca16f8d971e98ea865d6047584b949a63b5c7e017ce0082b4a0511e62915",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 165329906,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
   "id": "hpt_mrf_df70fb2c64",
   "title": "Standard charges machine-readable file, Ucsf Medical Center",
   "publisher": "Ucsf Medical Center",
@@ -771,6 +812,19 @@
   "sha256": "8c758f586bdf7f41dcd785f8a3f106764cdb33cbe7a1bab5e72637834b9b063c",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 13490349,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_b8d9a0d5d3",
+  "title": "Standard charges machine-readable file, Aspen Valley Hospital District",
+  "publisher": "Aspen Valley Hospital District",
+  "url": "https://aspen-valley-health-cms-hpt.s3.us-east-1.amazonaws.com/840720309_Aspen-Valley-Hospital-District_standardcharges.csv",
+  "landing_page": "https://www.aspenhospital.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:41Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-03-26",
+  "sha256": "9495fb96705e57837d10903b849cf24d96140b88bffe7481710e9595ad712360",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 327625319,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -1060,6 +1114,19 @@
   "group": "hpt_mrf_sample_2026"
  },
  {
+  "id": "hpt_mrf_23ec2e74db",
+  "title": "Standard charges machine-readable file, St Luke's Regional Medical Center, LTD",
+  "publisher": "St Luke's Regional Medical Center, LTD",
+  "url": "https://assets.slhs.org/download/assets/820161600_St-Lukes-Regional-Medical-Center-LTD_standardcharges.csv/58d75b022a1e11f1b53a0a82e5b91713",
+  "landing_page": "https://www.stlukesonline.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:49:26Z",
+  "version_or_quarter": "template 3.0.0 last updated 3/25/2026",
+  "sha256": "5348f07d8986369fe6ea623b1964e0d8f174b256a5095384d1a98ee42c3c472f",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 481358442,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
   "id": "hpt_mrf_8442facdd3",
   "title": "Standard charges machine-readable file, WEISER VALLEY HOSPITAL DISTRICT",
   "publisher": "WEISER VALLEY HOSPITAL DISTRICT",
@@ -1278,6 +1345,19 @@
   "sha256": "83732f748c1059016b6d7b8a563934a38a36be18a444d63826881906a62c8d66",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 52615957,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_34075549ce",
+  "title": "Standard charges machine-readable file, Saint Luke’s of Allen County",
+  "publisher": "Saint Luke’s of Allen County",
+  "url": "https://www.saintlukeskc.org/hpt/1/843362602_AllenCountyRegionalHospital_standardcharges.json",
+  "landing_page": "https://www.saintlukeskc.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:44Z",
+  "version_or_quarter": "template 3.0.0 last updated 2025-12-31",
+  "sha256": "4fc22c3e55eb1477adfa3514b3c281a349011e4fe0c9e4c8c644c8edb173c84a",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 250814653,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -1671,6 +1751,19 @@
   "group": "hpt_mrf_sample_2026"
  },
  {
+  "id": "hpt_mrf_f6b77adb0e",
+  "title": "Standard charges machine-readable file, Childrens Health Care",
+  "publisher": "Childrens Health Care",
+  "url": "https://www.childrensmn.org/applications/pricetransparency/411754276_childrens-health-care_standardcharges.csv",
+  "landing_page": "https://www.childrensmn.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:44Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-05-07",
+  "sha256": "1acbce9fa3caa761e7b6cefb1814fcef16339939207e7936e894df6eabf752de",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 159023486,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
   "id": "hpt_mrf_f4d1038ac3",
   "title": "Standard charges machine-readable file, Cuyuna Regional Medical Center",
   "publisher": "Cuyuna Regional Medical Center",
@@ -1681,6 +1774,19 @@
   "sha256": "98618f80c1127e6527da2b39642d103abac144038e5570498d58583610d59d65",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 6497248,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_4ea9e32fac",
+  "title": "Standard charges machine-readable file, Essentia Health Ada",
+  "publisher": "Essentia Health Ada",
+  "url": "https://www.essentiahealth.org/standard-charges/200479568_Essentia-Ada_standardcharges.csv",
+  "landing_page": "https://www.essentiahealth.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:12:26Z",
+  "version_or_quarter": "template 3.0.0 last updated 1/1/2027",
+  "sha256": "f15afe61678bad560690cc9b69b79abc202a6b6add7032630c085ee840760d4c",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 567971560,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -1863,6 +1969,19 @@
   "sha256": "2ace19dcd4fc038f420d2f736d36b60cccf0bb50b4330ec389a8bed73c560791",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 54979528,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_97a2a9d18c",
+  "title": "Standard charges machine-readable file, Novant Health Ballantyne Medical Center LLC",
+  "publisher": "Novant Health Ballantyne Medical Center LLC",
+  "url": "https://www2.novanthealth.org/Public_Files/regulatory/863305323_novant-health-ballantyne-medical-center-llc-dba-novant-health-ballantyne-medical-center_standardcharges.json",
+  "landing_page": "https://www.novanthealth.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:48Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-03-30",
+  "sha256": "8042ab5a90f9c21e963bcc03a7c0ad508370b570a4c7dd45051c8114255495b2",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 284079743,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -2087,6 +2206,19 @@
   "group": "hpt_mrf_sample_2026"
  },
  {
+  "id": "hpt_mrf_a29e9deafc",
+  "title": "Standard charges machine-readable file, Renown South Meadows Medical Center",
+  "publisher": "Renown South Meadows Medical Center",
+  "url": "https://renown.pt.panaceainc.com/MRFDownload/renown/rehabilitation-hospital",
+  "landing_page": "https://www.renown.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:54:54Z",
+  "version_or_quarter": "template 3.0.0 last updated 3/27/2026",
+  "sha256": "1495283521315b97886290518df6789532c8529c22510c15de0ff96098bd1525",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 161640651,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
   "id": "hpt_mrf_1a59be69db",
   "title": "Standard charges machine-readable file, Alice Hyde Medical Center",
   "publisher": "Alice Hyde Medical Center",
@@ -2110,6 +2242,32 @@
   "sha256": "a8ca550c42dc2b00f556eb7cf2d4c24e68baf9332690c0f390e96d822311bab0",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 33085935,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_a736b0023f",
+  "title": "Standard charges machine-readable file, Memorial Hospital for Cancer and Allied Diseases",
+  "publisher": "Memorial Hospital for Cancer and Allied Diseases",
+  "url": "https://www.mskcc.org/hpt/1/131924236_memorial-hospital-for-cancer-and-allied-diseases-nyc_standardcharges.json",
+  "landing_page": "https://www.mskcc.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:15:00Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-12-01",
+  "sha256": "987f60891b687f369c8dd6b1d74b07ab88c0e0cd9fa5be83194f0ce601e8a855",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 335259709,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_44c9487ae7",
+  "title": "Standard charges machine-readable file, Montefiore Medical Center",
+  "publisher": "Montefiore Medical Center",
+  "url": "https://assets.montefioreeinstein.org/patient-information/131740114_montefiore-medical-center_standardcharges.csv",
+  "landing_page": "https://www.montefiore.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:31Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-09-28",
+  "sha256": "fc5770f9df12be6df98eed9174d3551bfa7feb769a1eee341064a760e7dd714c",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 547541001,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -2292,6 +2450,19 @@
   "sha256": "44dd7be52aa1112d34c3749e2e7ae74c4b1ffe07bf1fbb8fa1026ddd4dfab40e",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 81375888,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_31dfec776e",
+  "title": "Standard charges machine-readable file, GOOD SAMARITAN HOSPITAL CORVALLIS",
+  "publisher": "GOOD SAMARITAN HOSPITAL CORVALLIS",
+  "url": "https://samaritanhealth.pt.panaceainc.com/MRFDownload/samaritanhealth/goodsamaritan",
+  "landing_page": "https://www.samhealth.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:14:34Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-01-31",
+  "sha256": "1854fb5e8757913022ea36578391075c66a36cfe3b49f48970aa6ba88e86840b",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 533856980,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -2552,6 +2723,19 @@
   "sha256": "4c9fd4e87e5d21095398b60c0fd9c3d24219ff25e99b1913c7f6a8e52eae6f81",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 66945881,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_b5b31842eb",
+  "title": "Standard charges machine-readable file, Baylor University Medical Center",
+  "publisher": "Baylor University Medical Center",
+  "url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/751837454_baylor-university-medical-center_standardcharges.csv",
+  "landing_page": "https://www.bswhealth.com/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T14:19:37Z",
+  "version_or_quarter": "template 3.0.0 last updated 2026-10-29",
+  "sha256": "c7b93e5499110d8d5bdad39be8be0074ad7528560dad3dda3f3ee4cfb604f0c2",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 592995407,
   "group": "hpt_mrf_sample_2026"
  },
  {
@@ -2828,6 +3012,19 @@
   "group": "hpt_mrf_sample_2026"
  },
  {
+  "id": "hpt_mrf_5921eaba04",
+  "title": "Standard charges machine-readable file, University of Wisconsin Hospital and Clinics Authority",
+  "publisher": "University of Wisconsin Hospital and Clinics Authority",
+  "url": "https://bynder.uwhealth.org/m/35d806d784d4cdbd/original/391835630_University-of-Wisconsin-Hospital-and-Clinics-Authority_standardcharges.csv",
+  "landing_page": "https://www.uwhealth.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:49:28Z",
+  "version_or_quarter": "template 3.0.0 last updated 4/1/2026",
+  "sha256": "6f78cf22979b9debb87992050a2391b17bb3d76a0136ab736879f0c774042df0",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 166447016,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
   "id": "hpt_mrf_26c775c360",
   "title": "Standard charges machine-readable file, Appalachian Regional Healthcare, Inc.",
   "publisher": "Appalachian Regional Healthcare, Inc.",
@@ -2851,6 +3048,19 @@
   "sha256": "c15e9658f7dd7a893d9e957163a58b1cf62363c0d23221865507a5bc7dab909f",
   "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
   "bytes": 78990110,
+  "group": "hpt_mrf_sample_2026"
+ },
+ {
+  "id": "hpt_mrf_411599ddf5",
+  "title": "Standard charges machine-readable file, West Virginia University Hospitals, Inc.",
+  "publisher": "West Virginia University Hospitals, Inc.",
+  "url": "https://wvumedicine.org/wp-content/uploads/2026/10/550643304_West-Virginia-University-Hospitals-Inc._standardcharges.csv",
+  "landing_page": "https://www.wvumedicine.org/cms-hpt.txt",
+  "retrieved_utc": "2026-12-30T13:49:28Z",
+  "version_or_quarter": "template 3.0.0 last updated 7/10/2026",
+  "sha256": "d077723a3867e2c53c3890133cc0b1097e7f6662a952fce25813834377fb5fac",
+  "licence": "Published by the hospital under the federal Hospital Price Transparency rule (45 CFR 180.50), which requires free public access without barriers. Only codes and dollar amounts are used.",
+  "bytes": 253030232,
   "group": "hpt_mrf_sample_2026"
  },
  {
